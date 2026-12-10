@@ -1,0 +1,11 @@
+name: jaffle_shop
+config-version: 2
+version: "0.1"
+profile: jaffle_shop
+
+model-paths: ["models"]
+target-path: "target"
+
+models:
+  jaffle_shop:
+    +materialized: table

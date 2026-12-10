@@ -1,0 +1,701 @@
+{
+  "codeowners": [
+    "domains/engagement/decisions/session-timeout.md",
+    "domains/engagement/gotchas.md",
+    "domains/engagement/guides/sessionization.md",
+    "domains/engagement/guides/wau-again.md",
+    "domains/engagement/tables/db.s.events.md",
+    "domains/sales/gotchas.md",
+    "domains/sales/tables/db.s.accounts.md",
+    "runbooks/events-late.md",
+    "shared/guides/bad-fields.md",
+    "shared/guides/wrong-place.md",
+    "shared/policies/pii-handling.md",
+    "shared/routing/decks.md"
+  ],
+  "codeowners_file": "CODEOWNERS",
+  "codeowners_url": "https://github.com/example-org/context/blob/main/CODEOWNERS",
+  "docs": {
+    "domains/engagement/decisions/session-timeout.md": {
+      "domain": null,
+      "identity": "",
+      "lifecycle": {
+        "covering": [],
+        "held": null,
+        "on_content_change": "flag",
+        "requires": [
+          "human_verified"
+        ],
+        "stamp": null,
+        "stamp_covers": false,
+        "stamped": false,
+        "status": "stable",
+        "uncovered": null
+      },
+      "owners": [],
+      "related_assets": [],
+      "related_documents": [],
+      "terms": [],
+      "urn": "urn:li:document:github.example-org.context.domains.engagement.decisions.session-timeout-759652a09b93f2ec"
+    },
+    "domains/engagement/domain.md": {
+      "domain": null,
+      "identity": "",
+      "lifecycle": {
+        "covering": [],
+        "held": null,
+        "on_content_change": "flag",
+        "requires": [
+          "human_verified"
+        ],
+        "stamp": null,
+        "stamp_covers": false,
+        "stamped": false,
+        "status": "stable",
+        "uncovered": null
+      },
+      "owners": [
+        "urn:li:corpuser:lead@example.com"
+      ],
+      "related_assets": [],
+      "related_documents": [],
+      "terms": [],
+      "urn": "urn:li:document:github.example-org.context.domains.engagement.domain-01b747cc92302809"
+    },
+    "domains/engagement/gotchas.md": {
+      "domain": null,
+      "identity": "",
+      "lifecycle": {
+        "covering": [],
+        "held": null,
+        "on_content_change": "flag",
+        "requires": [
+          "human_verified"
+        ],
+        "stamp": null,
+        "stamp_covers": false,
+        "stamped": false,
+        "status": "stable",
+        "uncovered": null
+      },
+      "owners": [],
+      "related_assets": [],
+      "related_documents": [],
+      "terms": [],
+      "urn": "urn:li:document:github.example-org.context.domains.engagement.gotchas-35fcc45f212b148f"
+    },
+    "domains/engagement/guides/mau.md": {
+      "domain": null,
+      "identity": "",
+      "lifecycle": {
+        "covering": [
+          [
+            "analyst@example.com",
+            1790899200000,
+            "2026-10-02"
+          ]
+        ],
+        "held": null,
+        "on_content_change": "flag",
+        "requires": [
+          "human_verified"
+        ],
+        "stamp": {
+          "actor": "analyst@example.com",
+          "at": 1790899200000,
+          "day": "2026-10-02"
+        },
+        "stamp_covers": true,
+        "stamped": true,
+        "status": "stable",
+        "uncovered": null
+      },
+      "owners": [
+        "urn:li:corpuser:analyst@example.com"
+      ],
+      "related_assets": [
+        "urn:li:dataset:(urn:li:dataPlatform:snowflake,db.s.events,PROD)"
+      ],
+      "related_documents": [
+        "urn:li:document:github.example-org.context.domains.engagement.domain-01b747cc92302809",
+        "urn:li:document:github.example-org.context.domains.engagement.guides.sessionization-3c05966389404886",
+        "urn:li:document:github.example-org.context.domains.engagement.tables.db.s.events-1b0a38a5466dc4f2"
+      ],
+      "terms": [
+        "urn:li:glossaryTerm:engagement.active_user"
+      ],
+      "urn": "urn:li:document:github.example-org.context.domains.engagement.guides.mau-75d27e3db432d282"
+    },
+    "domains/engagement/guides/sessionization.md": {
+      "domain": null,
+      "identity": "",
+      "lifecycle": {
+        "covering": [],
+        "held": null,
+        "on_content_change": "flag",
+        "requires": [
+          "human_verified"
+        ],
+        "stamp": null,
+        "stamp_covers": false,
+        "stamped": false,
+        "status": "draft",
+        "uncovered": null
+      },
+      "owners": [],
+      "related_assets": [
+        "urn:li:dataset:(urn:li:dataPlatform:snowflake,db.s.events,PROD)"
+      ],
+      "related_documents": [
+        "urn:li:document:github.example-org.context.domains.engagement.decisions.session-timeout-759652a09b93f2ec",
+        "urn:li:document:github.example-org.context.domains.engagement.tables.db.s.events-1b0a38a5466dc4f2"
+      ],
+      "terms": [],
+      "urn": "urn:li:document:github.example-org.context.domains.engagement.guides.sessionization-3c05966389404886"
+    },
+    "domains/engagement/guides/wau-again.md": {
+      "domain": null,
+      "identity": "",
+      "lifecycle": {
+        "covering": [],
+        "held": null,
+        "on_content_change": "flag",
+        "requires": [
+          "human_verified"
+        ],
+        "stamp": null,
+        "stamp_covers": false,
+        "stamped": false,
+        "status": "stable",
+        "uncovered": null
+      },
+      "owners": [],
+      "related_assets": [],
+      "related_documents": [],
+      "terms": [],
+      "urn": "urn:li:document:github.example-org.context.domains.engagement.guides.wau-again-522196ffabfd00b1"
+    },
+    "domains/engagement/tables/db.s.events.md": {
+      "domain": null,
+      "identity": "",
+      "lifecycle": {
+        "covering": [
+          [
+            "lead@example.com",
+            1789430400000,
+            "2026-09-15"
+          ]
+        ],
+        "held": null,
+        "on_content_change": "flag",
+        "requires": [
+          "human_verified"
+        ],
+        "stamp": {
+          "actor": "lead@example.com",
+          "at": 1789430400000,
+          "day": "2026-09-15"
+        },
+        "stamp_covers": true,
+        "stamped": true,
+        "status": "stable",
+        "uncovered": null
+      },
+      "owners": [],
+      "related_assets": [
+        "urn:li:dataset:(urn:li:dataPlatform:snowflake,db.s.events,PROD)"
+      ],
+      "related_documents": [],
+      "terms": [],
+      "urn": "urn:li:document:github.example-org.context.domains.engagement.tables.db.s.events-1b0a38a5466dc4f2"
+    },
+    "domains/sales/domain.md": {
+      "domain": null,
+      "identity": "",
+      "lifecycle": {
+        "covering": [],
+        "held": null,
+        "on_content_change": "flag",
+        "requires": [
+          "human_verified"
+        ],
+        "stamp": null,
+        "stamp_covers": false,
+        "stamped": false,
+        "status": "stable",
+        "uncovered": null
+      },
+      "owners": [],
+      "related_assets": [],
+      "related_documents": [],
+      "terms": [],
+      "urn": "urn:li:document:github.example-org.context.domains.sales.domain-14e9815d6da14812"
+    },
+    "domains/sales/gotchas.md": {
+      "domain": null,
+      "identity": "",
+      "lifecycle": {
+        "covering": [],
+        "held": null,
+        "on_content_change": "flag",
+        "requires": [
+          "human_verified"
+        ],
+        "stamp": null,
+        "stamp_covers": false,
+        "stamped": false,
+        "status": "stable",
+        "uncovered": null
+      },
+      "owners": [],
+      "related_assets": [],
+      "related_documents": [],
+      "terms": [],
+      "urn": "urn:li:document:github.example-org.context.domains.sales.gotchas-2b7cffe078e45d3b"
+    },
+    "domains/sales/tables/db.s.accounts.md": {
+      "domain": null,
+      "identity": "",
+      "lifecycle": {
+        "covering": [],
+        "held": null,
+        "on_content_change": "flag",
+        "requires": [
+          "human_verified"
+        ],
+        "stamp": null,
+        "stamp_covers": false,
+        "stamped": false,
+        "status": "stable",
+        "uncovered": null
+      },
+      "owners": [],
+      "related_assets": [
+        "urn:li:dataset:(urn:li:dataPlatform:snowflake,db.s.accounts,PROD)"
+      ],
+      "related_documents": [],
+      "terms": [],
+      "urn": "urn:li:document:github.example-org.context.domains.sales.tables.db.s.accounts-e8be70cf6c5524df"
+    },
+    "runbooks/events-late.md": {
+      "domain": null,
+      "identity": "",
+      "lifecycle": {
+        "covering": [],
+        "held": null,
+        "on_content_change": "flag",
+        "requires": [
+          "human_verified"
+        ],
+        "stamp": null,
+        "stamp_covers": false,
+        "stamped": false,
+        "status": "stable",
+        "uncovered": null
+      },
+      "owners": [],
+      "related_assets": [],
+      "related_documents": [],
+      "terms": [],
+      "urn": "urn:li:document:github.example-org.context.runbooks.events-late-6e3e3ae78a57cdb9"
+    },
+    "shared/guides/bad-fields.md": {
+      "domain": null,
+      "identity": "",
+      "lifecycle": {
+        "covering": [],
+        "held": null,
+        "on_content_change": "flag",
+        "requires": [
+          "human_verified"
+        ],
+        "stamp": null,
+        "stamp_covers": false,
+        "stamped": false,
+        "status": "curated",
+        "uncovered": null
+      },
+      "owners": [],
+      "related_assets": [],
+      "related_documents": [],
+      "terms": [],
+      "urn": "urn:li:document:github.example-org.context.shared.guides.bad-fields-09fe7488677ec968"
+    },
+    "shared/guides/wrong-place.md": {
+      "domain": null,
+      "identity": "",
+      "lifecycle": {
+        "covering": [],
+        "held": null,
+        "on_content_change": "flag",
+        "requires": [
+          "human_verified"
+        ],
+        "stamp": null,
+        "stamp_covers": false,
+        "stamped": false,
+        "status": "stable",
+        "uncovered": null
+      },
+      "owners": [],
+      "related_assets": [],
+      "related_documents": [],
+      "terms": [],
+      "urn": "urn:li:document:github.example-org.context.shared.guides.wrong-place-6c84c295f5361a9a"
+    },
+    "shared/policies/pii-handling.md": {
+      "domain": null,
+      "identity": "",
+      "lifecycle": {
+        "covering": [],
+        "held": null,
+        "on_content_change": "flag",
+        "requires": [
+          "human_verified"
+        ],
+        "stamp": null,
+        "stamp_covers": false,
+        "stamped": false,
+        "status": "stable",
+        "uncovered": null
+      },
+      "owners": [],
+      "related_assets": [
+        "urn:li:dataset:(urn:li:dataPlatform:snowflake,db.s.accounts,PROD)"
+      ],
+      "related_documents": [
+        "urn:li:document:github.example-org.context.domains.sales.tables.db.s.accounts-e8be70cf6c5524df"
+      ],
+      "terms": [],
+      "urn": "urn:li:document:github.example-org.context.shared.policies.pii-handling-df29c3b1403ac903"
+    },
+    "shared/routing/decks.md": {
+      "domain": null,
+      "identity": "",
+      "lifecycle": {
+        "covering": [],
+        "held": null,
+        "on_content_change": "flag",
+        "requires": [
+          "human_verified"
+        ],
+        "stamp": null,
+        "stamp_covers": false,
+        "stamped": false,
+        "status": "stable",
+        "uncovered": null
+      },
+      "owners": [],
+      "related_assets": [],
+      "related_documents": [],
+      "terms": [],
+      "urn": "urn:li:document:github.example-org.context.shared.routing.decks-271434bf69b8dfb4"
+    }
+  },
+  "github_owners": {
+    "domains/engagement/decisions/session-timeout.md": [
+      "@example-org/engagement-owners"
+    ],
+    "domains/engagement/gotchas.md": [
+      "@example-org/engagement-owners"
+    ],
+    "domains/engagement/guides/mau.md": [
+      "@example-org/engagement-owners"
+    ],
+    "domains/engagement/guides/sessionization.md": [
+      "@example-org/engagement-owners"
+    ],
+    "domains/engagement/guides/wau-again.md": [
+      "@example-org/engagement-owners"
+    ],
+    "domains/engagement/tables/db.s.events.md": [
+      "@example-org/engagement-owners"
+    ],
+    "domains/sales/domain.md": [
+      "@example-org/sales-owners"
+    ],
+    "domains/sales/gotchas.md": [
+      "@example-org/sales-owners"
+    ],
+    "domains/sales/tables/db.s.accounts.md": [
+      "@example-org/sales-owners"
+    ],
+    "runbooks/events-late.md": [
+      "@example-org/context-admins"
+    ],
+    "shared/guides/bad-fields.md": [
+      "@example-org/context-admins"
+    ],
+    "shared/guides/wrong-place.md": [
+      "@example-org/context-admins"
+    ],
+    "shared/policies/pii-handling.md": [
+      "@example-org/context-admins"
+    ],
+    "shared/routing/decks.md": [
+      "@example-org/context-admins"
+    ]
+  },
+  "metrics": [
+    {
+      "ai_context": {
+        "synonyms": [
+          "MAU"
+        ]
+      },
+      "certification": {
+        "file": "domains/engagement/guides/mau.md",
+        "key": "metric:engagement.not_mau",
+        "lifecycle": {
+          "covering": [
+            [
+              "analyst@example.com",
+              1790899200000,
+              "2026-10-02"
+            ]
+          ],
+          "held": null,
+          "on_content_change": "flag",
+          "requires": [
+            "human_verified"
+          ],
+          "stamp": {
+            "actor": "analyst@example.com",
+            "at": 1790899200000,
+            "day": "2026-10-02"
+          },
+          "stamp_covers": true,
+          "stamped": true,
+          "status": "stable",
+          "uncovered": null
+        },
+        "name": "",
+        "urn": "urn:li:metric:(urn:li:dataPlatform:datahub,engagement,not_mau)"
+      },
+      "description": "# Monthly active users\n\nDistinct users with at least one qualifying event in the calendar month.\n\n## Rules\n\n- Count `user_id` from `db.s.events` where `is_internal = false`.\n\n## Cautions\n\n- Don't sum weekly actives: users repeat across weeks.",
+      "domain": null,
+      "expressions": [
+        [
+          "SNOWFLAKE",
+          "COUNT(DISTINCT events.user_id)"
+        ]
+      ],
+      "id": "not_mau",
+      "links": [
+        [
+          "https://github.com/example-org/context/blob/main/domains/engagement/guides/mau.md",
+          "Defined in git: domains/engagement/guides/mau.md"
+        ]
+      ],
+      "name": "Monthly active users",
+      "owners": [
+        "urn:li:corpuser:analyst@example.com"
+      ],
+      "path": "engagement",
+      "platform": "datahub",
+      "semantic_model": "urn:li:semanticModel:(urn:li:dataPlatform:datahub,engagement,engagement_pages)",
+      "terms": [
+        "urn:li:glossaryTerm:engagement.active_user"
+      ],
+      "upstream_datasets": [
+        "urn:li:dataset:(urn:li:dataPlatform:snowflake,db.s.events,PROD)"
+      ]
+    },
+    {
+      "ai_context": {
+        "instructions": "Count users with a qualifying event in the week."
+      },
+      "certification": {
+        "file": "domains/engagement/semantic/engagement.yaml",
+        "key": "metric:engagement.weekly_active_users",
+        "lifecycle": {
+          "covering": [
+            [
+              "growth@example.com",
+              1790812800000,
+              "2026-10-01"
+            ]
+          ],
+          "held": null,
+          "on_content_change": "flag",
+          "requires": [
+            "human_verified"
+          ],
+          "stamp": {
+            "actor": "growth@example.com",
+            "at": 1790812800000,
+            "day": "2026-10-01"
+          },
+          "stamp_covers": true,
+          "stamped": true,
+          "status": "stable",
+          "uncovered": null
+        },
+        "name": "weekly_active_users",
+        "urn": "urn:li:metric:(urn:li:dataPlatform:datahub,engagement,weekly_active_users)"
+      },
+      "description": "",
+      "domain": null,
+      "expressions": [
+        [
+          "ANSI_SQL",
+          "COUNT(DISTINCT events.user_id)"
+        ]
+      ],
+      "id": "weekly_active_users",
+      "links": [
+        [
+          "https://github.com/example-org/context/blob/main/domains/engagement/semantic/engagement.yaml",
+          "Defined in git: domains/engagement/semantic/engagement.yaml"
+        ]
+      ],
+      "name": "Weekly active users",
+      "owners": [
+        "urn:li:corpuser:growth@example.com"
+      ],
+      "path": "engagement",
+      "platform": "datahub",
+      "semantic_model": "urn:li:semanticModel:(urn:li:dataPlatform:datahub,engagement,engagement)",
+      "terms": [
+        "urn:li:glossaryTerm:engagement.active_user"
+      ],
+      "upstream_datasets": [
+        "urn:li:dataset:(urn:li:dataPlatform:snowflake,db.s.events,PROD)"
+      ]
+    },
+    {
+      "ai_context": null,
+      "certification": {
+        "file": "domains/sales/semantic/pipeline.yaml",
+        "key": "metric:sales.arr",
+        "lifecycle": {
+          "covering": [],
+          "held": null,
+          "on_content_change": "flag",
+          "requires": [
+            "human_verified"
+          ],
+          "stamp": null,
+          "stamp_covers": false,
+          "stamped": false,
+          "status": "stable",
+          "uncovered": null
+        },
+        "name": "arr",
+        "urn": "urn:li:metric:(urn:li:dataPlatform:datahub,sales,arr)"
+      },
+      "description": "",
+      "domain": null,
+      "expressions": [
+        [
+          "ANSI_SQL",
+          "SUM(accounts.arr_usd)"
+        ]
+      ],
+      "id": "arr",
+      "links": [
+        [
+          "https://github.com/example-org/context/blob/main/domains/sales/semantic/pipeline.yaml",
+          "Defined in git: domains/sales/semantic/pipeline.yaml"
+        ]
+      ],
+      "name": "arr",
+      "owners": [],
+      "path": "sales",
+      "platform": "datahub",
+      "semantic_model": "urn:li:semanticModel:(urn:li:dataPlatform:datahub,sales,pipeline)",
+      "terms": [],
+      "upstream_datasets": [
+        "urn:li:dataset:(urn:li:dataPlatform:snowflake,db.s.accounts,PROD)"
+      ]
+    }
+  ],
+  "models": [
+    {
+      "definition": "# An Apache Ossie 0.2.0.dev0 semantic model. ctx check validates it; ctx deploy publishes it\n# as a DataHub Semantic Model and each metric as a DataHub Metric.\nversion: \"0.2.0.dev0\"\nunknown_top_level: 1\nname: engagement\ndatasets:\n  # One per table the metrics read: source is the table's database.schema.table, linked to its DataHub\n  # dataset through sync.table_dataset_urn in ctx.yaml.\n  - name: events\n    source: db.s.events\n    custom_extensions:\n      - vendor_name: DATAHUB\n        data: |\n          platform: snowflake\nmetrics:\n  - name: weekly_active_users\n    # The measure: an aggregate over the model's datasets, fields named <dataset>.<field>, such as\n    # COUNT(DISTINCT accounts.account_id). A worked query belongs in ai_context.examples.\n    expression:\n      sql: COUNT(DISTINCT events.user_id)\n    ai_context: Count users with a qualifying event in the week.\n    custom_extensions:\n      # What DataHub needs and Ossie does not model: display_name, owners, glossary_terms, upstream_datasets.\n      - vendor_name: DATAHUB\n        data: |\n          display_name: Weekly active users\n          owners: [growth@example.com]\n          glossary_terms: [engagement.active_user]\n          verified: {by: \"human:growth@example.com\", at: \"2026-10-01T00:00:00Z\"}\n",
+      "description": "Semantic model in example-org/context/domains/engagement/semantic/engagement.yaml",
+      "domain": null,
+      "id": "engagement",
+      "links": [
+        [
+          "https://github.com/example-org/context/blob/main/domains/engagement/semantic/engagement.yaml",
+          "Defined in git: domains/engagement/semantic/engagement.yaml"
+        ]
+      ],
+      "name": "engagement",
+      "owners": [],
+      "path": "engagement",
+      "platform": "datahub",
+      "terms": []
+    },
+    {
+      "definition": null,
+      "description": "Metrics defined on pages in example-org/context, domain Engagement.",
+      "domain": null,
+      "id": "engagement_pages",
+      "links": [],
+      "name": "Engagement (defined on pages)",
+      "owners": [],
+      "path": "engagement",
+      "platform": "datahub",
+      "terms": []
+    },
+    {
+      "definition": "# An Apache Ossie 0.2.0.dev0 semantic model. ctx check validates it; ctx deploy publishes it\n# as a DataHub Semantic Model and each metric as a DataHub Metric.\nversion: \"0.2.0.dev0\"\nname: pipeline\ndatasets:\n  # One per table the metrics read: source is the table's database.schema.table, linked to its DataHub\n  # dataset through sync.table_dataset_urn in ctx.yaml.\n  - name: accounts\n    source: db.s.accounts\nmetrics:\n  - name: arr\n    # The measure: an aggregate over the model's datasets, fields named <dataset>.<field>, such as\n    # COUNT(DISTINCT accounts.account_id). A worked query belongs in ai_context.examples.\n    expression:\n      sql: SUM(accounts.arr_usd)\n    custom_extensions:\n      # What DataHub needs and Ossie does not model: display_name, owners, glossary_terms, upstream_datasets.\n      - vendor_name: DATAHUB\n        data: |\n          display_name: [unclosed\n          owners: [finance@example.com]\n",
+      "description": "Semantic model in example-org/context/domains/sales/semantic/pipeline.yaml",
+      "domain": null,
+      "id": "pipeline",
+      "links": [
+        [
+          "https://github.com/example-org/context/blob/main/domains/sales/semantic/pipeline.yaml",
+          "Defined in git: domains/sales/semantic/pipeline.yaml"
+        ]
+      ],
+      "name": "pipeline",
+      "owners": [],
+      "path": "sales",
+      "platform": "datahub",
+      "terms": []
+    }
+  ],
+  "owners": {
+    "domains/engagement/domain.md": {
+      "named": [
+        [
+          "lead@example.com",
+          "urn:li:corpuser:lead@example.com"
+        ]
+      ],
+      "unnamed": []
+    },
+    "domains/engagement/guides/mau.md": {
+      "named": [
+        [
+          "analyst@example.com",
+          "urn:li:corpuser:analyst@example.com"
+        ]
+      ],
+      "unnamed": []
+    },
+    "domains/engagement/semantic/engagement.yaml": {
+      "named": [
+        [
+          "growth@example.com",
+          "urn:li:corpuser:growth@example.com"
+        ]
+      ],
+      "unnamed": []
+    }
+  },
+  "self_links": {},
+  "table_links": {
+    "table:db.s.accounts": "urn:li:dataset:(urn:li:dataPlatform:snowflake,db.s.accounts,PROD)",
+    "table:db.s.events": "urn:li:dataset:(urn:li:dataPlatform:snowflake,db.s.events,PROD)"
+  },
+  "table_template": true,
+  "unresolved": [
+    "domain:engagement (no DataHub domain in .ctx/datahub.yaml; ctx reconcile --write links it)",
+    "domain:sales (no DataHub domain in .ctx/datahub.yaml; ctx reconcile --write links it)",
+    "guide:nowhere"
+  ]
+}

@@ -1,0 +1,105 @@
+$ ctx check --fix
+exit 1
+fixed index.md
+fixed domains/sales/index.md
+fixed shared/index.md
+error DEF002 Concept with two homes (1)
+  domains/engagement/guides/wau-again.md:7  metric:engagement.weekly_active_users is already defined in domains/engagement/semantic/engagement.yaml; a metric has one home
+  why: ctx explain DEF002
+error OKF001 Concept without frontmatter (1)
+  shared/guides/no-frontmatter.md  no frontmatter; every concept needs at least `type` (OKF §4.1)
+  why: ctx explain OKF001
+error OKF002 Frontmatter that does not parse (1)
+  shared/guides/broken-yaml.md:4  frontmatter is not valid YAML: mapping values are not allowed here (a value holding `: ` needs quotes: key: "a: b")
+  why: ctx explain OKF002
+error OKF005 status that is not an OKF lifecycle (1)
+  shared/guides/bad-fields.md:5  status: 'curated' is not an OKF lifecycle status (draft, stable, deprecated)
+  fix: ctx upgrade
+error OKF006 stale_after that is not an instant (1)
+  shared/guides/bad-fields.md:6  stale_after: '2027-01-31' must be an ISO 8601 datetime with a UTC offset, like 2027-01-31T00:00:00Z (OKF §5.5)
+  why: ctx explain OKF006
+error OKF007 verified or generated in the wrong shape (2)
+  shared/guides/bad-fields.md:8  generated: needs `by`, an actor (OKF §5.2)
+  shared/guides/bad-fields.md:7  verified: each event is {by: <actor>, at: <ISO datetime>} (OKF §5.2)
+  why: ctx explain OKF007
+error OSS002 Semantic model that breaks the Ossie schema (1)
+  domains/engagement/semantic/engagement.yaml  Ossie 0.2.0.dev0: Additional properties are not allowed ('unknown_top_level' was unexpected)
+  why: ctx explain OSS002
+error OSS003 Inline metric that is not an Ossie Metric (1)
+  domains/engagement/guides/mau.md:17  metric 'not_mau' must be the one metric the page defines: defines: [metric:engagement.not_mau]
+  why: ctx explain OSS003
+error OSS004 DataHub extension that does not parse (1)
+  domains/sales/semantic/pipeline.yaml  metric arr: DATAHUB extension data is not YAML: while parsing a flow sequence
+  in "<unicode string>", line 1, column 15:
+    display_name: [unclosed
+                  ^
+expected ',' or ']', but got ':'
+  in "<unicode string>", line 2, column 7:
+    owners: [finance@example.com]
+          ^
+  why: ctx explain OSS004
+error RDF001 Ontology that does not parse (1)
+  ontology/broken.ttl  not valid Turtle: at line 5 of <>:
+  why: ctx explain RDF001
+error REF001 Reference to a page that does not exist (1)
+  shared/guides/bad-fields.md:9  related: guide:nowhere is not a page in this repo
+  why: ctx explain REF001
+error SCH001 Frontmatter that breaks the profile schema (4)
+  domains/engagement/guides/wau-again.md  a Guide page needs `description:`; add it to the frontmatter (one line: which question the page answers)
+  shared/guides/bad-fields.md  a Guide page needs `description:`; add it to the frontmatter (one line: which question the page answers)
+  shared/guides/bad-fields.md:5  status: 'curated' is not one of ['draft', 'stable', 'deprecated']
+  shared/guides/bad-fields.md:8  generated: 'by' is a required property
+  why: ctx explain SCH001
+warning LAY001 Page outside the standard folders (1)
+  shared/guides/wrong-place.md  a runbook page belongs in runbooks/; move it to runbooks/wrong-place.md, or set layout: custom in ctx.yaml
+  why: ctx explain LAY001
+warning NEW001 Not written yet (2)
+  runbooks/events-late.md  the page has headings but no content yet
+  shared/policies/pii-handling.md  the page has headings but no content yet
+  why: ctx explain NEW001
+✗ 11 pages, 4 metrics, 2 semantic models, 2 evals: 16 errors, 3 warnings
+next: ctx upgrade
+
+=== added domains/sales/index.md
+# Domain
+
+* [Sales](domain.md)
+
+# Gotcha
+
+* [Sales gotchas](gotchas.md)
+
+# Subdirectories
+
+* [evals](evals/)
+* [semantic](semantic/)
+* [tables](tables/)
+
+=== changed index.md
+---
+okf_version: "0.2"
+---
+
+# Readme
+
+* [Example context context](README.md)
+
+# Subdirectories
+
+* [domains](domains/index.md)
+* [ontology](ontology/index.md)
+* [runbooks](runbooks/index.md)
+* [schemas](schemas/)
+* [semantic](semantic/index.md)
+* [shared](shared/index.md)
+
+=== added shared/index.md
+# Readme
+
+* [Shared](README.md)
+
+# Subdirectories
+
+* [guides](guides/)
+* [policies](policies/)
+* [routing](routing/)

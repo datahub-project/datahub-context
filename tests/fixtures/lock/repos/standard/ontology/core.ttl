@@ -1,0 +1,13 @@
+@prefix ex: <https://example.org/ontology#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+ex:Account a rdfs:Class ; rdfs:label "Account" .
+ex:User a rdfs:Class ; rdfs:label "User" .
+ex:belongsTo a rdf:Property ; rdfs:domain ex:User ; rdfs:range ex:Account .
+
+# Terms: DataHub's rdf source reads these as glossary terms; ctx reads them into nodes and does not publish them.
+<https://example.org/terms/sales/Order> a owl:Class ; rdfs:label "Order" ; rdfs:comment "A purchase." .
+<https://example.org/terms/sales/ARR> a skos:Concept ; skos:prefLabel "ARR" ; skos:definition "Annual recurring revenue." .

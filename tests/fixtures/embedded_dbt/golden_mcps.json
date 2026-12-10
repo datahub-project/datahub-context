@@ -1,0 +1,1912 @@
+[
+ {
+  "aspect": {
+   "json": {
+    "instance": "urn:li:dataPlatformInstance:(urn:li:dataPlatform:github,example-org/jaffle-shop)",
+    "platform": "urn:li:dataPlatform:github"
+   }
+  },
+  "aspectName": "dataPlatformInstance",
+  "changeType": "UPSERT",
+  "entityType": "document",
+  "entityUrn": "urn:li:document:github.example-org.jaffle-shop._repo-c1896243937607ac"
+ },
+ {
+  "aspect": {
+   "json": {
+    "contents": {
+     "text": ""
+    },
+    "created": {
+     "actor": "urn:li:corpuser:__ingestion",
+     "time": 0
+    },
+    "customProperties": {
+     "ctx_published_hash": "<sha>fdd647afaa78cc0d69c37ec6",
+     "github_branch": "main",
+     "github_repo": "example-org/jaffle-shop",
+     "import_source": "github",
+     "import_source_id": "github.example-org.jaffle-shop._repo",
+     "is_repo_root_document": "true"
+    },
+    "lastModified": {
+     "actor": "urn:li:corpuser:__ingestion",
+     "time": 0
+    },
+    "source": {
+     "externalId": "example-org/jaffle-shop",
+     "externalUrl": "https://github.com/example-org/jaffle-shop/blob/main/",
+     "sourceType": "EXTERNAL"
+    },
+    "status": {
+     "state": "PUBLISHED"
+    },
+    "title": "jaffle-shop"
+   }
+  },
+  "aspectName": "documentInfo",
+  "changeType": "UPSERT",
+  "entityType": "document",
+  "entityUrn": "urn:li:document:github.example-org.jaffle-shop._repo-c1896243937607ac"
+ },
+ {
+  "aspect": {
+   "json": {
+    "path": [
+     {
+      "id": "jaffle-shop",
+      "urn": "urn:li:document:github.example-org.jaffle-shop._repo-c1896243937607ac"
+     }
+    ]
+   }
+  },
+  "aspectName": "browsePathsV2",
+  "changeType": "UPSERT",
+  "entityType": "document",
+  "entityUrn": "urn:li:document:github.example-org.jaffle-shop.context.domains._dir-e8424c15e447ca94"
+ },
+ {
+  "aspect": {
+   "json": {
+    "instance": "urn:li:dataPlatformInstance:(urn:li:dataPlatform:github,example-org/jaffle-shop)",
+    "platform": "urn:li:dataPlatform:github"
+   }
+  },
+  "aspectName": "dataPlatformInstance",
+  "changeType": "UPSERT",
+  "entityType": "document",
+  "entityUrn": "urn:li:document:github.example-org.jaffle-shop.context.domains._dir-e8424c15e447ca94"
+ },
+ {
+  "aspect": {
+   "json": {
+    "contents": {
+     "text": ""
+    },
+    "created": {
+     "actor": "urn:li:corpuser:__ingestion",
+     "time": 0
+    },
+    "customProperties": {
+     "ctx_published_hash": "<sha>8a04735634e2a3b6e05cbd41",
+     "github_branch": "main",
+     "github_directory_path": "context/domains",
+     "github_repo": "example-org/jaffle-shop",
+     "import_source": "github",
+     "import_source_id": "github.example-org.jaffle-shop.context.domains._dir",
+     "is_folder_document": "true"
+    },
+    "lastModified": {
+     "actor": "urn:li:corpuser:__ingestion",
+     "time": 0
+    },
+    "parentDocument": {
+     "document": "urn:li:document:github.example-org.jaffle-shop._repo-c1896243937607ac"
+    },
+    "source": {
+     "externalId": "context/domains",
+     "externalUrl": "https://github.com/example-org/jaffle-shop/blob/main/context/domains",
+     "sourceType": "EXTERNAL"
+    },
+    "status": {
+     "state": "PUBLISHED"
+    },
+    "title": "domains"
+   }
+  },
+  "aspectName": "documentInfo",
+  "changeType": "UPSERT",
+  "entityType": "document",
+  "entityUrn": "urn:li:document:github.example-org.jaffle-shop.context.domains._dir-e8424c15e447ca94"
+ },
+ {
+  "aspect": {
+   "json": {
+    "removed": false
+   }
+  },
+  "aspectName": "status",
+  "changeType": "UPSERT",
+  "entityType": "document",
+  "entityUrn": "urn:li:document:github.example-org.jaffle-shop.context.domains._dir-e8424c15e447ca94"
+ },
+ {
+  "aspect": {
+   "json": {
+    "path": [
+     {
+      "id": "jaffle-shop",
+      "urn": "urn:li:document:github.example-org.jaffle-shop._repo-c1896243937607ac"
+     },
+     {
+      "id": "domains",
+      "urn": "urn:li:document:github.example-org.jaffle-shop.context.domains._dir-e8424c15e447ca94"
+     }
+    ]
+   }
+  },
+  "aspectName": "browsePathsV2",
+  "changeType": "UPSERT",
+  "entityType": "document",
+  "entityUrn": "urn:li:document:github.example-org.jaffle-shop.context.domains.customers._dir-fb256034ed08fafa"
+ },
+ {
+  "aspect": {
+   "json": {
+    "instance": "urn:li:dataPlatformInstance:(urn:li:dataPlatform:github,example-org/jaffle-shop)",
+    "platform": "urn:li:dataPlatform:github"
+   }
+  },
+  "aspectName": "dataPlatformInstance",
+  "changeType": "UPSERT",
+  "entityType": "document",
+  "entityUrn": "urn:li:document:github.example-org.jaffle-shop.context.domains.customers._dir-fb256034ed08fafa"
+ },
+ {
+  "aspect": {
+   "json": {
+    "contents": {
+     "text": ""
+    },
+    "created": {
+     "actor": "urn:li:corpuser:__ingestion",
+     "time": 0
+    },
+    "customProperties": {
+     "ctx_published_hash": "<sha>c8a4b0fafb028a640121b2c0",
+     "github_branch": "main",
+     "github_directory_path": "context/domains/customers",
+     "github_repo": "example-org/jaffle-shop",
+     "import_source": "github",
+     "import_source_id": "github.example-org.jaffle-shop.context.domains.customers._dir",
+     "is_folder_document": "true"
+    },
+    "lastModified": {
+     "actor": "urn:li:corpuser:__ingestion",
+     "time": 0
+    },
+    "parentDocument": {
+     "document": "urn:li:document:github.example-org.jaffle-shop.context.domains._dir-e8424c15e447ca94"
+    },
+    "source": {
+     "externalId": "context/domains/customers",
+     "externalUrl": "https://github.com/example-org/jaffle-shop/blob/main/context/domains/customers",
+     "sourceType": "EXTERNAL"
+    },
+    "status": {
+     "state": "PUBLISHED"
+    },
+    "title": "customers"
+   }
+  },
+  "aspectName": "documentInfo",
+  "changeType": "UPSERT",
+  "entityType": "document",
+  "entityUrn": "urn:li:document:github.example-org.jaffle-shop.context.domains.customers._dir-fb256034ed08fafa"
+ },
+ {
+  "aspect": {
+   "json": {
+    "removed": false
+   }
+  },
+  "aspectName": "status",
+  "changeType": "UPSERT",
+  "entityType": "document",
+  "entityUrn": "urn:li:document:github.example-org.jaffle-shop.context.domains.customers._dir-fb256034ed08fafa"
+ },
+ {
+  "aspect": {
+   "json": {
+    "path": [
+     {
+      "id": "jaffle-shop",
+      "urn": "urn:li:document:github.example-org.jaffle-shop._repo-c1896243937607ac"
+     },
+     {
+      "id": "domains",
+      "urn": "urn:li:document:github.example-org.jaffle-shop.context.domains._dir-e8424c15e447ca94"
+     },
+     {
+      "id": "customers",
+      "urn": "urn:li:document:github.example-org.jaffle-shop.context.domains.customers._dir-fb256034ed08fafa"
+     }
+    ]
+   }
+  },
+  "aspectName": "browsePathsV2",
+  "changeType": "UPSERT",
+  "entityType": "document",
+  "entityUrn": "urn:li:document:github.example-org.jaffle-shop.context.domains.customers.domain-28a77dc74a08e807"
+ },
+ {
+  "aspect": {
+   "json": {
+    "instance": "urn:li:dataPlatformInstance:(urn:li:dataPlatform:github,example-org/jaffle-shop)",
+    "platform": "urn:li:dataPlatform:github"
+   }
+  },
+  "aspectName": "dataPlatformInstance",
+  "changeType": "UPSERT",
+  "entityType": "document",
+  "entityUrn": "urn:li:document:github.example-org.jaffle-shop.context.domains.customers.domain-28a77dc74a08e807"
+ },
+ {
+  "aspect": {
+   "json": {
+    "contents": {
+     "text": "\n# Customers\n\nBusiness context, scope and owners for the Customers domain. Its pages are listed in index.md.\n"
+    },
+    "created": {
+     "actor": "urn:li:corpuser:__ingestion",
+     "time": 0
+    },
+    "customProperties": {
+     "content_hash": "<sha>cb73cc576d98902b28f8bb48",
+     "ctx_published_hash": "<sha>712ba50d87690ae64108dee1",
+     "extraction_algo_version": "2",
+     "fm.id": "domain:customers",
+     "fm.owners": "[\"TODO(owner)\"]",
+     "fm.title": "Customers",
+     "fm.type": "Domain",
+     "github_blob_sha": "<sha>",
+     "github_branch": "main",
+     "github_commit_sha": "<sha>",
+     "github_file_path": "context/domains/customers/domain.md",
+     "github_repo": "example-org/jaffle-shop",
+     "import_source": "github",
+     "import_source_id": "github.example-org.jaffle-shop.context.domains.customers.domain",
+     "source_content_hash": "<sha>ba74794a6e65dbd2ae54437d"
+    },
+    "lastModified": {
+     "actor": "urn:li:corpuser:__ingestion",
+     "time": 0
+    },
+    "parentDocument": {
+     "document": "urn:li:document:github.example-org.jaffle-shop.context.domains.customers._dir-fb256034ed08fafa"
+    },
+    "source": {
+     "externalId": "context/domains/customers/domain.md",
+     "externalUrl": "https://github.com/example-org/jaffle-shop/blob/main/context/domains/customers/domain.md",
+     "sourceType": "EXTERNAL"
+    },
+    "status": {
+     "state": "UNPUBLISHED"
+    },
+    "title": "Customers"
+   }
+  },
+  "aspectName": "documentInfo",
+  "changeType": "UPSERT",
+  "entityType": "document",
+  "entityUrn": "urn:li:document:github.example-org.jaffle-shop.context.domains.customers.domain-28a77dc74a08e807"
+ },
+ {
+  "aspect": {
+   "json": {
+    "domains": [
+     "urn:li:domain:customers"
+    ]
+   }
+  },
+  "aspectName": "domains",
+  "changeType": "UPSERT",
+  "entityType": "document",
+  "entityUrn": "urn:li:document:github.example-org.jaffle-shop.context.domains.customers.domain-28a77dc74a08e807"
+ },
+ {
+  "aspect": {
+   "json": {
+    "domains": [
+     "urn:li:domain:customers"
+    ]
+   }
+  },
+  "aspectName": "domains",
+  "changeType": "UPSERT",
+  "entityType": "document",
+  "entityUrn": "urn:li:document:github.example-org.jaffle-shop.context.domains.customers.domain-28a77dc74a08e807"
+ },
+ {
+  "aspect": {
+   "json": {
+    "bundle": {
+     "location": "https://github.com/example-org/jaffle-shop",
+     "okfVersion": "0.2",
+     "rootPath": "context"
+    },
+    "conceptId": "domains/customers/domain",
+    "declaredId": "domain:customers",
+    "raw": "---\nid: domain:customers\ntype: Domain\ntitle: Customers\nowners:\n- TODO(owner)\n---\n",
+    "revision": {
+     "blobSha": "<sha>",
+     "commit": "<sha>",
+     "ref": "main"
+    },
+    "type": "Domain"
+   }
+  },
+  "aspectName": "okfProperties",
+  "changeType": "UPSERT",
+  "entityType": "document",
+  "entityUrn": "urn:li:document:github.example-org.jaffle-shop.context.domains.customers.domain-28a77dc74a08e807"
+ },
+ {
+  "aspect": {
+   "json": {
+    "removed": false
+   }
+  },
+  "aspectName": "status",
+  "changeType": "UPSERT",
+  "entityType": "document",
+  "entityUrn": "urn:li:document:github.example-org.jaffle-shop.context.domains.customers.domain-28a77dc74a08e807"
+ },
+ {
+  "aspect": {
+   "json": {
+    "typeNames": [
+     "Domain"
+    ]
+   }
+  },
+  "aspectName": "subTypes",
+  "changeType": "UPSERT",
+  "entityType": "document",
+  "entityUrn": "urn:li:document:github.example-org.jaffle-shop.context.domains.customers.domain-28a77dc74a08e807"
+ },
+ {
+  "aspect": {
+   "json": {
+    "path": [
+     {
+      "id": "jaffle-shop",
+      "urn": "urn:li:document:github.example-org.jaffle-shop._repo-c1896243937607ac"
+     },
+     {
+      "id": "domains",
+      "urn": "urn:li:document:github.example-org.jaffle-shop.context.domains._dir-e8424c15e447ca94"
+     },
+     {
+      "id": "customers",
+      "urn": "urn:li:document:github.example-org.jaffle-shop.context.domains.customers._dir-fb256034ed08fafa"
+     }
+    ]
+   }
+  },
+  "aspectName": "browsePathsV2",
+  "changeType": "UPSERT",
+  "entityType": "document",
+  "entityUrn": "urn:li:document:github.example-org.jaffle-shop.context.domains.customers.gotchas-e45076357c9ee3c8"
+ },
+ {
+  "aspect": {
+   "json": {
+    "instance": "urn:li:dataPlatformInstance:(urn:li:dataPlatform:github,example-org/jaffle-shop)",
+    "platform": "urn:li:dataPlatform:github"
+   }
+  },
+  "aspectName": "dataPlatformInstance",
+  "changeType": "UPSERT",
+  "entityType": "document",
+  "entityUrn": "urn:li:document:github.example-org.jaffle-shop.context.domains.customers.gotchas-e45076357c9ee3c8"
+ },
+ {
+  "aspect": {
+   "json": {
+    "contents": {
+     "text": "\n# Customers gotchas\n\nCross-table gotchas for this domain. Table-specific gotchas live on each table page.\n"
+    },
+    "created": {
+     "actor": "urn:li:corpuser:__ingestion",
+     "time": 0
+    },
+    "customProperties": {
+     "content_hash": "<sha>a8f653edd26208fb1b3fb866",
+     "ctx_published_hash": "<sha>c1b19004cbf08ed2296e9333",
+     "extraction_algo_version": "2",
+     "fm.domain": "domain:customers",
+     "fm.id": "gotchas:customers",
+     "fm.title": "Customers gotchas",
+     "fm.type": "Gotcha",
+     "github_blob_sha": "<sha>",
+     "github_branch": "main",
+     "github_commit_sha": "<sha>",
+     "github_file_path": "context/domains/customers/gotchas.md",
+     "github_repo": "example-org/jaffle-shop",
+     "import_source": "github",
+     "import_source_id": "github.example-org.jaffle-shop.context.domains.customers.gotchas",
+     "source_content_hash": "<sha>96aefd63dd6f2c1b9382a6be"
+    },
+    "lastModified": {
+     "actor": "urn:li:corpuser:__ingestion",
+     "time": 0
+    },
+    "parentDocument": {
+     "document": "urn:li:document:github.example-org.jaffle-shop.context.domains.customers._dir-fb256034ed08fafa"
+    },
+    "source": {
+     "externalId": "context/domains/customers/gotchas.md",
+     "externalUrl": "https://github.com/example-org/jaffle-shop/blob/main/context/domains/customers/gotchas.md",
+     "sourceType": "EXTERNAL"
+    },
+    "status": {
+     "state": "UNPUBLISHED"
+    },
+    "title": "Customers gotchas"
+   }
+  },
+  "aspectName": "documentInfo",
+  "changeType": "UPSERT",
+  "entityType": "document",
+  "entityUrn": "urn:li:document:github.example-org.jaffle-shop.context.domains.customers.gotchas-e45076357c9ee3c8"
+ },
+ {
+  "aspect": {
+   "json": {
+    "domains": [
+     "urn:li:domain:customers"
+    ]
+   }
+  },
+  "aspectName": "domains",
+  "changeType": "UPSERT",
+  "entityType": "document",
+  "entityUrn": "urn:li:document:github.example-org.jaffle-shop.context.domains.customers.gotchas-e45076357c9ee3c8"
+ },
+ {
+  "aspect": {
+   "json": {
+    "domains": [
+     "urn:li:domain:customers"
+    ]
+   }
+  },
+  "aspectName": "domains",
+  "changeType": "UPSERT",
+  "entityType": "document",
+  "entityUrn": "urn:li:document:github.example-org.jaffle-shop.context.domains.customers.gotchas-e45076357c9ee3c8"
+ },
+ {
+  "aspect": {
+   "json": {
+    "bundle": {
+     "location": "https://github.com/example-org/jaffle-shop",
+     "okfVersion": "0.2",
+     "rootPath": "context"
+    },
+    "conceptId": "domains/customers/gotchas",
+    "declaredId": "gotchas:customers",
+    "raw": "---\nid: gotchas:customers\ntype: Gotcha\ntitle: Customers gotchas\ndomain: domain:customers\n---\n",
+    "revision": {
+     "blobSha": "<sha>",
+     "commit": "<sha>",
+     "ref": "main"
+    },
+    "type": "Gotcha"
+   }
+  },
+  "aspectName": "okfProperties",
+  "changeType": "UPSERT",
+  "entityType": "document",
+  "entityUrn": "urn:li:document:github.example-org.jaffle-shop.context.domains.customers.gotchas-e45076357c9ee3c8"
+ },
+ {
+  "aspect": {
+   "json": {
+    "removed": false
+   }
+  },
+  "aspectName": "status",
+  "changeType": "UPSERT",
+  "entityType": "document",
+  "entityUrn": "urn:li:document:github.example-org.jaffle-shop.context.domains.customers.gotchas-e45076357c9ee3c8"
+ },
+ {
+  "aspect": {
+   "json": {
+    "typeNames": [
+     "Gotcha"
+    ]
+   }
+  },
+  "aspectName": "subTypes",
+  "changeType": "UPSERT",
+  "entityType": "document",
+  "entityUrn": "urn:li:document:github.example-org.jaffle-shop.context.domains.customers.gotchas-e45076357c9ee3c8"
+ },
+ {
+  "aspect": {
+   "json": {
+    "path": [
+     {
+      "id": "jaffle-shop",
+      "urn": "urn:li:document:github.example-org.jaffle-shop._repo-c1896243937607ac"
+     },
+     {
+      "id": "domains",
+      "urn": "urn:li:document:github.example-org.jaffle-shop.context.domains._dir-e8424c15e447ca94"
+     },
+     {
+      "id": "customers",
+      "urn": "urn:li:document:github.example-org.jaffle-shop.context.domains.customers._dir-fb256034ed08fafa"
+     }
+    ]
+   }
+  },
+  "aspectName": "browsePathsV2",
+  "changeType": "UPSERT",
+  "entityType": "document",
+  "entityUrn": "urn:li:document:github.example-org.jaffle-shop.context.domains.customers.tables._dir-f74495f417e136ab"
+ },
+ {
+  "aspect": {
+   "json": {
+    "instance": "urn:li:dataPlatformInstance:(urn:li:dataPlatform:github,example-org/jaffle-shop)",
+    "platform": "urn:li:dataPlatform:github"
+   }
+  },
+  "aspectName": "dataPlatformInstance",
+  "changeType": "UPSERT",
+  "entityType": "document",
+  "entityUrn": "urn:li:document:github.example-org.jaffle-shop.context.domains.customers.tables._dir-f74495f417e136ab"
+ },
+ {
+  "aspect": {
+   "json": {
+    "contents": {
+     "text": ""
+    },
+    "created": {
+     "actor": "urn:li:corpuser:__ingestion",
+     "time": 0
+    },
+    "customProperties": {
+     "ctx_published_hash": "<sha>a2da563a39c39d9bfa1c2631",
+     "github_branch": "main",
+     "github_directory_path": "context/domains/customers/tables",
+     "github_repo": "example-org/jaffle-shop",
+     "import_source": "github",
+     "import_source_id": "github.example-org.jaffle-shop.context.domains.customers.tables._dir",
+     "is_folder_document": "true"
+    },
+    "lastModified": {
+     "actor": "urn:li:corpuser:__ingestion",
+     "time": 0
+    },
+    "parentDocument": {
+     "document": "urn:li:document:github.example-org.jaffle-shop.context.domains.customers._dir-fb256034ed08fafa"
+    },
+    "source": {
+     "externalId": "context/domains/customers/tables",
+     "externalUrl": "https://github.com/example-org/jaffle-shop/blob/main/context/domains/customers/tables",
+     "sourceType": "EXTERNAL"
+    },
+    "status": {
+     "state": "PUBLISHED"
+    },
+    "title": "tables"
+   }
+  },
+  "aspectName": "documentInfo",
+  "changeType": "UPSERT",
+  "entityType": "document",
+  "entityUrn": "urn:li:document:github.example-org.jaffle-shop.context.domains.customers.tables._dir-f74495f417e136ab"
+ },
+ {
+  "aspect": {
+   "json": {
+    "removed": false
+   }
+  },
+  "aspectName": "status",
+  "changeType": "UPSERT",
+  "entityType": "document",
+  "entityUrn": "urn:li:document:github.example-org.jaffle-shop.context.domains.customers.tables._dir-f74495f417e136ab"
+ },
+ {
+  "aspect": {
+   "json": {
+    "path": [
+     {
+      "id": "jaffle-shop",
+      "urn": "urn:li:document:github.example-org.jaffle-shop._repo-c1896243937607ac"
+     },
+     {
+      "id": "domains",
+      "urn": "urn:li:document:github.example-org.jaffle-shop.context.domains._dir-e8424c15e447ca94"
+     },
+     {
+      "id": "customers",
+      "urn": "urn:li:document:github.example-org.jaffle-shop.context.domains.customers._dir-fb256034ed08fafa"
+     },
+     {
+      "id": "tables",
+      "urn": "urn:li:document:github.example-org.jaffle-shop.context.domains.customers.tables._dir-f74495f417e136ab"
+     }
+    ]
+   }
+  },
+  "aspectName": "browsePathsV2",
+  "changeType": "UPSERT",
+  "entityType": "document",
+  "entityUrn": "urn:li:document:github.example-org.jaffle-shop.context.domains.customers.tables.jaffle_shop.main.customers-65e136e17ea1710a"
+ },
+ {
+  "aspect": {
+   "json": {
+    "instance": "urn:li:dataPlatformInstance:(urn:li:dataPlatform:github,example-org/jaffle-shop)",
+    "platform": "urn:li:dataPlatform:github"
+   }
+  },
+  "aspectName": "dataPlatformInstance",
+  "changeType": "UPSERT",
+  "entityType": "document",
+  "entityUrn": "urn:li:document:github.example-org.jaffle-shop.context.domains.customers.tables.jaffle_shop.main.customers-65e136e17ea1710a"
+ },
+ {
+  "aspect": {
+   "json": {
+    "contents": {
+     "text": "\n# customers\n\nOne row per customer, built by the dbt model `customers`. `customer_lifetime_value` sums the amount of all their\norders, whatever their status.\n\n## Gotchas\n\n- `customer_lifetime_value` includes returned orders; for net value, compute it from `orders` with a status filter.\n"
+    },
+    "created": {
+     "actor": "urn:li:corpuser:__ingestion",
+     "time": 0
+    },
+    "customProperties": {
+     "content_hash": "<sha>040ee94676be8ab9d02fa79e",
+     "ctx_published_hash": "<sha>88c12a47b6428129949fb136",
+     "extraction_algo_version": "2",
+     "fm.description": "One row per customer, with first and most recent order and lifetime value.",
+     "fm.domain": "domain:customers",
+     "fm.grain": "one row per customer",
+     "fm.hygiene_filter": "[]",
+     "fm.id": "table:jaffle_shop.main.customers",
+     "fm.join_keys": "[]",
+     "fm.owners": "[\"analytics@example.com\"]",
+     "fm.required_filters": "[]",
+     "fm.title": "customers",
+     "fm.type": "Table",
+     "github_blob_sha": "<sha>",
+     "github_branch": "main",
+     "github_commit_sha": "<sha>",
+     "github_file_path": "context/domains/customers/tables/jaffle_shop.main.customers.md",
+     "github_repo": "example-org/jaffle-shop",
+     "import_source": "github",
+     "import_source_id": "github.example-org.jaffle-shop.context.domains.customers.tables.jaffle_shop.main.customers",
+     "source_content_hash": "<sha>1329a99da7fe9c3686ac37cf"
+    },
+    "lastModified": {
+     "actor": "urn:li:corpuser:__ingestion",
+     "time": 0
+    },
+    "parentDocument": {
+     "document": "urn:li:document:github.example-org.jaffle-shop.context.domains.customers.tables._dir-f74495f417e136ab"
+    },
+    "relatedAssets": [
+     {
+      "asset": "urn:li:dataset:(urn:li:dataPlatform:duckdb,jaffle_shop.main.customers,PROD)"
+     }
+    ],
+    "source": {
+     "externalId": "context/domains/customers/tables/jaffle_shop.main.customers.md",
+     "externalUrl": "https://github.com/example-org/jaffle-shop/blob/main/context/domains/customers/tables/jaffle_shop.main.customers.md",
+     "sourceType": "EXTERNAL"
+    },
+    "status": {
+     "state": "PUBLISHED"
+    },
+    "title": "customers"
+   }
+  },
+  "aspectName": "documentInfo",
+  "changeType": "UPSERT",
+  "entityType": "document",
+  "entityUrn": "urn:li:document:github.example-org.jaffle-shop.context.domains.customers.tables.jaffle_shop.main.customers-65e136e17ea1710a"
+ },
+ {
+  "aspect": {
+   "json": {
+    "domains": [
+     "urn:li:domain:customers"
+    ]
+   }
+  },
+  "aspectName": "domains",
+  "changeType": "UPSERT",
+  "entityType": "document",
+  "entityUrn": "urn:li:document:github.example-org.jaffle-shop.context.domains.customers.tables.jaffle_shop.main.customers-65e136e17ea1710a"
+ },
+ {
+  "aspect": {
+   "json": {
+    "domains": [
+     "urn:li:domain:customers"
+    ]
+   }
+  },
+  "aspectName": "domains",
+  "changeType": "UPSERT",
+  "entityType": "document",
+  "entityUrn": "urn:li:document:github.example-org.jaffle-shop.context.domains.customers.tables.jaffle_shop.main.customers-65e136e17ea1710a"
+ },
+ {
+  "aspect": {
+   "json": {
+    "bundle": {
+     "location": "https://github.com/example-org/jaffle-shop",
+     "okfVersion": "0.2",
+     "rootPath": "context"
+    },
+    "conceptId": "domains/customers/tables/jaffle_shop.main.customers",
+    "declaredId": "table:jaffle_shop.main.customers",
+    "description": "One row per customer, with first and most recent order and lifetime value.",
+    "raw": "---\nid: table:jaffle_shop.main.customers\ntype: Table\ntitle: customers\ndescription: One row per customer, with first and most recent order and lifetime value.\ndomain: domain:customers\nowners: [analytics@example.com]\ngrain: one row per customer\nhygiene_filter: []\nrequired_filters: []\njoin_keys: []\n---\n",
+    "revision": {
+     "blobSha": "<sha>",
+     "commit": "<sha>",
+     "ref": "main"
+    },
+    "type": "Table"
+   }
+  },
+  "aspectName": "okfProperties",
+  "changeType": "UPSERT",
+  "entityType": "document",
+  "entityUrn": "urn:li:document:github.example-org.jaffle-shop.context.domains.customers.tables.jaffle_shop.main.customers-65e136e17ea1710a"
+ },
+ {
+  "aspect": {
+   "contentType": "application/json-patch+json",
+   "value": {
+    "arrayPrimaryKeys": {
+     "owners": [
+      "owner",
+      "type",
+      "typeUrn",
+      "attribution\u241fsource"
+     ]
+    },
+    "patch": [
+     {
+      "op": "add",
+      "path": "/owners/urn:li:corpuser:analytics@example.com/TECHNICAL_OWNER//",
+      "value": {
+       "attribution": {
+        "actor": "urn:li:corpuser:__datahub_system",
+        "sourceDetail": {
+         "bundle": "https://github.com/example-org/jaffle-shop",
+         "commit": "<sha>",
+         "conceptId": "domains/customers/tables/jaffle_shop.main.customers",
+         "key": "owners",
+         "mappingVersion": "6",
+         "origin": "okf",
+         "rootPath": "context"
+        },
+        "time": 0
+       },
+       "owner": "urn:li:corpuser:analytics@example.com",
+       "type": "TECHNICAL_OWNER"
+      }
+     }
+    ]
+   }
+  },
+  "aspectName": "ownership",
+  "changeType": "PATCH",
+  "entityType": "document",
+  "entityUrn": "urn:li:document:github.example-org.jaffle-shop.context.domains.customers.tables.jaffle_shop.main.customers-65e136e17ea1710a"
+ },
+ {
+  "aspect": {
+   "json": {
+    "removed": false
+   }
+  },
+  "aspectName": "status",
+  "changeType": "UPSERT",
+  "entityType": "document",
+  "entityUrn": "urn:li:document:github.example-org.jaffle-shop.context.domains.customers.tables.jaffle_shop.main.customers-65e136e17ea1710a"
+ },
+ {
+  "aspect": {
+   "json": {
+    "typeNames": [
+     "Table"
+    ]
+   }
+  },
+  "aspectName": "subTypes",
+  "changeType": "UPSERT",
+  "entityType": "document",
+  "entityUrn": "urn:li:document:github.example-org.jaffle-shop.context.domains.customers.tables.jaffle_shop.main.customers-65e136e17ea1710a"
+ },
+ {
+  "aspect": {
+   "json": {
+    "path": [
+     {
+      "id": "jaffle-shop",
+      "urn": "urn:li:document:github.example-org.jaffle-shop._repo-c1896243937607ac"
+     },
+     {
+      "id": "domains",
+      "urn": "urn:li:document:github.example-org.jaffle-shop.context.domains._dir-e8424c15e447ca94"
+     }
+    ]
+   }
+  },
+  "aspectName": "browsePathsV2",
+  "changeType": "UPSERT",
+  "entityType": "document",
+  "entityUrn": "urn:li:document:github.example-org.jaffle-shop.context.domains.sales._dir-d540f814adad444e"
+ },
+ {
+  "aspect": {
+   "json": {
+    "instance": "urn:li:dataPlatformInstance:(urn:li:dataPlatform:github,example-org/jaffle-shop)",
+    "platform": "urn:li:dataPlatform:github"
+   }
+  },
+  "aspectName": "dataPlatformInstance",
+  "changeType": "UPSERT",
+  "entityType": "document",
+  "entityUrn": "urn:li:document:github.example-org.jaffle-shop.context.domains.sales._dir-d540f814adad444e"
+ },
+ {
+  "aspect": {
+   "json": {
+    "contents": {
+     "text": ""
+    },
+    "created": {
+     "actor": "urn:li:corpuser:__ingestion",
+     "time": 0
+    },
+    "customProperties": {
+     "ctx_published_hash": "<sha>0a67e08d3a8dc61db73b3286",
+     "github_branch": "main",
+     "github_directory_path": "context/domains/sales",
+     "github_repo": "example-org/jaffle-shop",
+     "import_source": "github",
+     "import_source_id": "github.example-org.jaffle-shop.context.domains.sales._dir",
+     "is_folder_document": "true"
+    },
+    "lastModified": {
+     "actor": "urn:li:corpuser:__ingestion",
+     "time": 0
+    },
+    "parentDocument": {
+     "document": "urn:li:document:github.example-org.jaffle-shop.context.domains._dir-e8424c15e447ca94"
+    },
+    "source": {
+     "externalId": "context/domains/sales",
+     "externalUrl": "https://github.com/example-org/jaffle-shop/blob/main/context/domains/sales",
+     "sourceType": "EXTERNAL"
+    },
+    "status": {
+     "state": "PUBLISHED"
+    },
+    "title": "sales"
+   }
+  },
+  "aspectName": "documentInfo",
+  "changeType": "UPSERT",
+  "entityType": "document",
+  "entityUrn": "urn:li:document:github.example-org.jaffle-shop.context.domains.sales._dir-d540f814adad444e"
+ },
+ {
+  "aspect": {
+   "json": {
+    "removed": false
+   }
+  },
+  "aspectName": "status",
+  "changeType": "UPSERT",
+  "entityType": "document",
+  "entityUrn": "urn:li:document:github.example-org.jaffle-shop.context.domains.sales._dir-d540f814adad444e"
+ },
+ {
+  "aspect": {
+   "json": {
+    "path": [
+     {
+      "id": "jaffle-shop",
+      "urn": "urn:li:document:github.example-org.jaffle-shop._repo-c1896243937607ac"
+     },
+     {
+      "id": "domains",
+      "urn": "urn:li:document:github.example-org.jaffle-shop.context.domains._dir-e8424c15e447ca94"
+     },
+     {
+      "id": "sales",
+      "urn": "urn:li:document:github.example-org.jaffle-shop.context.domains.sales._dir-d540f814adad444e"
+     }
+    ]
+   }
+  },
+  "aspectName": "browsePathsV2",
+  "changeType": "UPSERT",
+  "entityType": "document",
+  "entityUrn": "urn:li:document:github.example-org.jaffle-shop.context.domains.sales.domain-0c104413cf56e4f0"
+ },
+ {
+  "aspect": {
+   "json": {
+    "instance": "urn:li:dataPlatformInstance:(urn:li:dataPlatform:github,example-org/jaffle-shop)",
+    "platform": "urn:li:dataPlatform:github"
+   }
+  },
+  "aspectName": "dataPlatformInstance",
+  "changeType": "UPSERT",
+  "entityType": "document",
+  "entityUrn": "urn:li:document:github.example-org.jaffle-shop.context.domains.sales.domain-0c104413cf56e4f0"
+ },
+ {
+  "aspect": {
+   "json": {
+    "contents": {
+     "text": "\n# Sales\n\nBusiness context, scope and owners for the Sales domain. Its pages are listed in index.md.\n"
+    },
+    "created": {
+     "actor": "urn:li:corpuser:__ingestion",
+     "time": 0
+    },
+    "customProperties": {
+     "content_hash": "<sha>e54c30617dffe9379ea9a250",
+     "ctx_published_hash": "<sha>5bc86ba013b2a3fa0e6f5683",
+     "extraction_algo_version": "2",
+     "fm.id": "domain:sales",
+     "fm.owners": "[\"TODO(owner)\"]",
+     "fm.title": "Sales",
+     "fm.type": "Domain",
+     "github_blob_sha": "<sha>",
+     "github_branch": "main",
+     "github_commit_sha": "<sha>",
+     "github_file_path": "context/domains/sales/domain.md",
+     "github_repo": "example-org/jaffle-shop",
+     "import_source": "github",
+     "import_source_id": "github.example-org.jaffle-shop.context.domains.sales.domain",
+     "source_content_hash": "<sha>8f012af1e73a7bdb5545d509"
+    },
+    "lastModified": {
+     "actor": "urn:li:corpuser:__ingestion",
+     "time": 0
+    },
+    "parentDocument": {
+     "document": "urn:li:document:github.example-org.jaffle-shop.context.domains.sales._dir-d540f814adad444e"
+    },
+    "source": {
+     "externalId": "context/domains/sales/domain.md",
+     "externalUrl": "https://github.com/example-org/jaffle-shop/blob/main/context/domains/sales/domain.md",
+     "sourceType": "EXTERNAL"
+    },
+    "status": {
+     "state": "UNPUBLISHED"
+    },
+    "title": "Sales"
+   }
+  },
+  "aspectName": "documentInfo",
+  "changeType": "UPSERT",
+  "entityType": "document",
+  "entityUrn": "urn:li:document:github.example-org.jaffle-shop.context.domains.sales.domain-0c104413cf56e4f0"
+ },
+ {
+  "aspect": {
+   "json": {
+    "domains": [
+     "urn:li:domain:sales"
+    ]
+   }
+  },
+  "aspectName": "domains",
+  "changeType": "UPSERT",
+  "entityType": "document",
+  "entityUrn": "urn:li:document:github.example-org.jaffle-shop.context.domains.sales.domain-0c104413cf56e4f0"
+ },
+ {
+  "aspect": {
+   "json": {
+    "domains": [
+     "urn:li:domain:sales"
+    ]
+   }
+  },
+  "aspectName": "domains",
+  "changeType": "UPSERT",
+  "entityType": "document",
+  "entityUrn": "urn:li:document:github.example-org.jaffle-shop.context.domains.sales.domain-0c104413cf56e4f0"
+ },
+ {
+  "aspect": {
+   "json": {
+    "bundle": {
+     "location": "https://github.com/example-org/jaffle-shop",
+     "okfVersion": "0.2",
+     "rootPath": "context"
+    },
+    "conceptId": "domains/sales/domain",
+    "declaredId": "domain:sales",
+    "raw": "---\nid: domain:sales\ntype: Domain\ntitle: Sales\nowners:\n- TODO(owner)\n---\n",
+    "revision": {
+     "blobSha": "<sha>",
+     "commit": "<sha>",
+     "ref": "main"
+    },
+    "type": "Domain"
+   }
+  },
+  "aspectName": "okfProperties",
+  "changeType": "UPSERT",
+  "entityType": "document",
+  "entityUrn": "urn:li:document:github.example-org.jaffle-shop.context.domains.sales.domain-0c104413cf56e4f0"
+ },
+ {
+  "aspect": {
+   "json": {
+    "removed": false
+   }
+  },
+  "aspectName": "status",
+  "changeType": "UPSERT",
+  "entityType": "document",
+  "entityUrn": "urn:li:document:github.example-org.jaffle-shop.context.domains.sales.domain-0c104413cf56e4f0"
+ },
+ {
+  "aspect": {
+   "json": {
+    "typeNames": [
+     "Domain"
+    ]
+   }
+  },
+  "aspectName": "subTypes",
+  "changeType": "UPSERT",
+  "entityType": "document",
+  "entityUrn": "urn:li:document:github.example-org.jaffle-shop.context.domains.sales.domain-0c104413cf56e4f0"
+ },
+ {
+  "aspect": {
+   "json": {
+    "path": [
+     {
+      "id": "jaffle-shop",
+      "urn": "urn:li:document:github.example-org.jaffle-shop._repo-c1896243937607ac"
+     },
+     {
+      "id": "domains",
+      "urn": "urn:li:document:github.example-org.jaffle-shop.context.domains._dir-e8424c15e447ca94"
+     },
+     {
+      "id": "sales",
+      "urn": "urn:li:document:github.example-org.jaffle-shop.context.domains.sales._dir-d540f814adad444e"
+     }
+    ]
+   }
+  },
+  "aspectName": "browsePathsV2",
+  "changeType": "UPSERT",
+  "entityType": "document",
+  "entityUrn": "urn:li:document:github.example-org.jaffle-shop.context.domains.sales.gotchas-24a4265cedfccc97"
+ },
+ {
+  "aspect": {
+   "json": {
+    "instance": "urn:li:dataPlatformInstance:(urn:li:dataPlatform:github,example-org/jaffle-shop)",
+    "platform": "urn:li:dataPlatform:github"
+   }
+  },
+  "aspectName": "dataPlatformInstance",
+  "changeType": "UPSERT",
+  "entityType": "document",
+  "entityUrn": "urn:li:document:github.example-org.jaffle-shop.context.domains.sales.gotchas-24a4265cedfccc97"
+ },
+ {
+  "aspect": {
+   "json": {
+    "contents": {
+     "text": "\n# Sales gotchas\n\nCross-table gotchas for this domain. Table-specific gotchas live on each table page.\n"
+    },
+    "created": {
+     "actor": "urn:li:corpuser:__ingestion",
+     "time": 0
+    },
+    "customProperties": {
+     "content_hash": "<sha>2986f8d3093489d607fe2c4d",
+     "ctx_published_hash": "<sha>7a1023a73dad5126ce87ea99",
+     "extraction_algo_version": "2",
+     "fm.domain": "domain:sales",
+     "fm.id": "gotchas:sales",
+     "fm.title": "Sales gotchas",
+     "fm.type": "Gotcha",
+     "github_blob_sha": "<sha>",
+     "github_branch": "main",
+     "github_commit_sha": "<sha>",
+     "github_file_path": "context/domains/sales/gotchas.md",
+     "github_repo": "example-org/jaffle-shop",
+     "import_source": "github",
+     "import_source_id": "github.example-org.jaffle-shop.context.domains.sales.gotchas",
+     "source_content_hash": "<sha>17c898aa3a8c4e0638bdb1a1"
+    },
+    "lastModified": {
+     "actor": "urn:li:corpuser:__ingestion",
+     "time": 0
+    },
+    "parentDocument": {
+     "document": "urn:li:document:github.example-org.jaffle-shop.context.domains.sales._dir-d540f814adad444e"
+    },
+    "source": {
+     "externalId": "context/domains/sales/gotchas.md",
+     "externalUrl": "https://github.com/example-org/jaffle-shop/blob/main/context/domains/sales/gotchas.md",
+     "sourceType": "EXTERNAL"
+    },
+    "status": {
+     "state": "UNPUBLISHED"
+    },
+    "title": "Sales gotchas"
+   }
+  },
+  "aspectName": "documentInfo",
+  "changeType": "UPSERT",
+  "entityType": "document",
+  "entityUrn": "urn:li:document:github.example-org.jaffle-shop.context.domains.sales.gotchas-24a4265cedfccc97"
+ },
+ {
+  "aspect": {
+   "json": {
+    "domains": [
+     "urn:li:domain:sales"
+    ]
+   }
+  },
+  "aspectName": "domains",
+  "changeType": "UPSERT",
+  "entityType": "document",
+  "entityUrn": "urn:li:document:github.example-org.jaffle-shop.context.domains.sales.gotchas-24a4265cedfccc97"
+ },
+ {
+  "aspect": {
+   "json": {
+    "domains": [
+     "urn:li:domain:sales"
+    ]
+   }
+  },
+  "aspectName": "domains",
+  "changeType": "UPSERT",
+  "entityType": "document",
+  "entityUrn": "urn:li:document:github.example-org.jaffle-shop.context.domains.sales.gotchas-24a4265cedfccc97"
+ },
+ {
+  "aspect": {
+   "json": {
+    "bundle": {
+     "location": "https://github.com/example-org/jaffle-shop",
+     "okfVersion": "0.2",
+     "rootPath": "context"
+    },
+    "conceptId": "domains/sales/gotchas",
+    "declaredId": "gotchas:sales",
+    "raw": "---\nid: gotchas:sales\ntype: Gotcha\ntitle: Sales gotchas\ndomain: domain:sales\n---\n",
+    "revision": {
+     "blobSha": "<sha>",
+     "commit": "<sha>",
+     "ref": "main"
+    },
+    "type": "Gotcha"
+   }
+  },
+  "aspectName": "okfProperties",
+  "changeType": "UPSERT",
+  "entityType": "document",
+  "entityUrn": "urn:li:document:github.example-org.jaffle-shop.context.domains.sales.gotchas-24a4265cedfccc97"
+ },
+ {
+  "aspect": {
+   "json": {
+    "removed": false
+   }
+  },
+  "aspectName": "status",
+  "changeType": "UPSERT",
+  "entityType": "document",
+  "entityUrn": "urn:li:document:github.example-org.jaffle-shop.context.domains.sales.gotchas-24a4265cedfccc97"
+ },
+ {
+  "aspect": {
+   "json": {
+    "typeNames": [
+     "Gotcha"
+    ]
+   }
+  },
+  "aspectName": "subTypes",
+  "changeType": "UPSERT",
+  "entityType": "document",
+  "entityUrn": "urn:li:document:github.example-org.jaffle-shop.context.domains.sales.gotchas-24a4265cedfccc97"
+ },
+ {
+  "aspect": {
+   "json": {
+    "path": [
+     {
+      "id": "jaffle-shop",
+      "urn": "urn:li:document:github.example-org.jaffle-shop._repo-c1896243937607ac"
+     },
+     {
+      "id": "domains",
+      "urn": "urn:li:document:github.example-org.jaffle-shop.context.domains._dir-e8424c15e447ca94"
+     },
+     {
+      "id": "sales",
+      "urn": "urn:li:document:github.example-org.jaffle-shop.context.domains.sales._dir-d540f814adad444e"
+     }
+    ]
+   }
+  },
+  "aspectName": "browsePathsV2",
+  "changeType": "UPSERT",
+  "entityType": "document",
+  "entityUrn": "urn:li:document:github.example-org.jaffle-shop.context.domains.sales.guides._dir-6c96032d1cd2afcb"
+ },
+ {
+  "aspect": {
+   "json": {
+    "instance": "urn:li:dataPlatformInstance:(urn:li:dataPlatform:github,example-org/jaffle-shop)",
+    "platform": "urn:li:dataPlatform:github"
+   }
+  },
+  "aspectName": "dataPlatformInstance",
+  "changeType": "UPSERT",
+  "entityType": "document",
+  "entityUrn": "urn:li:document:github.example-org.jaffle-shop.context.domains.sales.guides._dir-6c96032d1cd2afcb"
+ },
+ {
+  "aspect": {
+   "json": {
+    "contents": {
+     "text": ""
+    },
+    "created": {
+     "actor": "urn:li:corpuser:__ingestion",
+     "time": 0
+    },
+    "customProperties": {
+     "ctx_published_hash": "<sha>28d453d50dbdbf007166b10e",
+     "github_branch": "main",
+     "github_directory_path": "context/domains/sales/guides",
+     "github_repo": "example-org/jaffle-shop",
+     "import_source": "github",
+     "import_source_id": "github.example-org.jaffle-shop.context.domains.sales.guides._dir",
+     "is_folder_document": "true"
+    },
+    "lastModified": {
+     "actor": "urn:li:corpuser:__ingestion",
+     "time": 0
+    },
+    "parentDocument": {
+     "document": "urn:li:document:github.example-org.jaffle-shop.context.domains.sales._dir-d540f814adad444e"
+    },
+    "source": {
+     "externalId": "context/domains/sales/guides",
+     "externalUrl": "https://github.com/example-org/jaffle-shop/blob/main/context/domains/sales/guides",
+     "sourceType": "EXTERNAL"
+    },
+    "status": {
+     "state": "PUBLISHED"
+    },
+    "title": "guides"
+   }
+  },
+  "aspectName": "documentInfo",
+  "changeType": "UPSERT",
+  "entityType": "document",
+  "entityUrn": "urn:li:document:github.example-org.jaffle-shop.context.domains.sales.guides._dir-6c96032d1cd2afcb"
+ },
+ {
+  "aspect": {
+   "json": {
+    "removed": false
+   }
+  },
+  "aspectName": "status",
+  "changeType": "UPSERT",
+  "entityType": "document",
+  "entityUrn": "urn:li:document:github.example-org.jaffle-shop.context.domains.sales.guides._dir-6c96032d1cd2afcb"
+ },
+ {
+  "aspect": {
+   "json": {
+    "path": [
+     {
+      "id": "jaffle-shop",
+      "urn": "urn:li:document:github.example-org.jaffle-shop._repo-c1896243937607ac"
+     },
+     {
+      "id": "domains",
+      "urn": "urn:li:document:github.example-org.jaffle-shop.context.domains._dir-e8424c15e447ca94"
+     },
+     {
+      "id": "sales",
+      "urn": "urn:li:document:github.example-org.jaffle-shop.context.domains.sales._dir-d540f814adad444e"
+     },
+     {
+      "id": "guides",
+      "urn": "urn:li:document:github.example-org.jaffle-shop.context.domains.sales.guides._dir-6c96032d1cd2afcb"
+     }
+    ]
+   }
+  },
+  "aspectName": "browsePathsV2",
+  "changeType": "UPSERT",
+  "entityType": "document",
+  "entityUrn": "urn:li:document:github.example-org.jaffle-shop.context.domains.sales.guides.customer-lifetime-value-2a53d5d532dee86a"
+ },
+ {
+  "aspect": {
+   "json": {
+    "instance": "urn:li:dataPlatformInstance:(urn:li:dataPlatform:github,example-org/jaffle-shop)",
+    "platform": "urn:li:dataPlatform:github"
+   }
+  },
+  "aspectName": "dataPlatformInstance",
+  "changeType": "UPSERT",
+  "entityType": "document",
+  "entityUrn": "urn:li:document:github.example-org.jaffle-shop.context.domains.sales.guides.customer-lifetime-value-2a53d5d532dee86a"
+ },
+ {
+  "aspect": {
+   "json": {
+    "contents": {
+     "text": "\n# Customer lifetime value\n\nUse this guide for questions about what customers spent over their lifetime.\n\n## Rules\n\n- For gross lifetime value, read `customer_lifetime_value` from `customers`.\n- For net lifetime value, sum `amount` from `orders` where `status = 'completed'`, grouped by `customer_id`.\n- Join `orders` to `customers` on `customer_id`.\n\n## Cautions\n\n- Filter on `status = 'completed'` for revenue; otherwise returned orders count as revenue.\n"
+    },
+    "created": {
+     "actor": "urn:li:corpuser:__ingestion",
+     "time": 0
+    },
+    "customProperties": {
+     "content_hash": "<sha>5315fb673a62a7542ebd5787",
+     "ctx_published_hash": "<sha>1393b5472bcf9cb03c1b93ae",
+     "extraction_algo_version": "2",
+     "fm.covers": "[\"table:jaffle_shop.main.orders\",\"table:jaffle_shop.main.customers\"]",
+     "fm.description": "How to answer questions about what a customer is worth.",
+     "fm.domain": "domain:sales",
+     "fm.id": "guide:customer-lifetime-value",
+     "fm.owners": "[\"analytics@example.com\"]",
+     "fm.title": "Customer lifetime value",
+     "fm.type": "Guide",
+     "github_blob_sha": "<sha>",
+     "github_branch": "main",
+     "github_commit_sha": "<sha>",
+     "github_file_path": "context/domains/sales/guides/customer-lifetime-value.md",
+     "github_repo": "example-org/jaffle-shop",
+     "import_source": "github",
+     "import_source_id": "github.example-org.jaffle-shop.context.domains.sales.guides.customer-lifetime-value",
+     "source_content_hash": "<sha>88f83d0c4ec4132dc7158b86"
+    },
+    "lastModified": {
+     "actor": "urn:li:corpuser:__ingestion",
+     "time": 0
+    },
+    "parentDocument": {
+     "document": "urn:li:document:github.example-org.jaffle-shop.context.domains.sales.guides._dir-6c96032d1cd2afcb"
+    },
+    "relatedAssets": [
+     {
+      "asset": "urn:li:dataset:(urn:li:dataPlatform:duckdb,jaffle_shop.main.customers,PROD)"
+     },
+     {
+      "asset": "urn:li:dataset:(urn:li:dataPlatform:duckdb,jaffle_shop.main.orders,PROD)"
+     }
+    ],
+    "relatedDocuments": [
+     {
+      "document": "urn:li:document:github.example-org.jaffle-shop.context.domains.customers.tables.jaffle_shop.main.customers-65e136e17ea1710a"
+     },
+     {
+      "document": "urn:li:document:github.example-org.jaffle-shop.context.domains.sales.tables.jaffle_shop.main.orders-7b04c8c9e4e3332f"
+     }
+    ],
+    "source": {
+     "externalId": "context/domains/sales/guides/customer-lifetime-value.md",
+     "externalUrl": "https://github.com/example-org/jaffle-shop/blob/main/context/domains/sales/guides/customer-lifetime-value.md",
+     "sourceType": "EXTERNAL"
+    },
+    "status": {
+     "state": "PUBLISHED"
+    },
+    "title": "Customer lifetime value"
+   }
+  },
+  "aspectName": "documentInfo",
+  "changeType": "UPSERT",
+  "entityType": "document",
+  "entityUrn": "urn:li:document:github.example-org.jaffle-shop.context.domains.sales.guides.customer-lifetime-value-2a53d5d532dee86a"
+ },
+ {
+  "aspect": {
+   "json": {
+    "domains": [
+     "urn:li:domain:sales"
+    ]
+   }
+  },
+  "aspectName": "domains",
+  "changeType": "UPSERT",
+  "entityType": "document",
+  "entityUrn": "urn:li:document:github.example-org.jaffle-shop.context.domains.sales.guides.customer-lifetime-value-2a53d5d532dee86a"
+ },
+ {
+  "aspect": {
+   "json": {
+    "domains": [
+     "urn:li:domain:sales"
+    ]
+   }
+  },
+  "aspectName": "domains",
+  "changeType": "UPSERT",
+  "entityType": "document",
+  "entityUrn": "urn:li:document:github.example-org.jaffle-shop.context.domains.sales.guides.customer-lifetime-value-2a53d5d532dee86a"
+ },
+ {
+  "aspect": {
+   "json": {
+    "bundle": {
+     "location": "https://github.com/example-org/jaffle-shop",
+     "okfVersion": "0.2",
+     "rootPath": "context"
+    },
+    "conceptId": "domains/sales/guides/customer-lifetime-value",
+    "declaredId": "guide:customer-lifetime-value",
+    "description": "How to answer questions about what a customer is worth.",
+    "raw": "---\nid: guide:customer-lifetime-value\ntype: Guide\ntitle: Customer lifetime value\ndescription: How to answer questions about what a customer is worth.\ndomain: domain:sales\nowners: [analytics@example.com]\ncovers:\n- table:jaffle_shop.main.orders\n- table:jaffle_shop.main.customers\n---\n",
+    "revision": {
+     "blobSha": "<sha>",
+     "commit": "<sha>",
+     "ref": "main"
+    },
+    "type": "Guide"
+   }
+  },
+  "aspectName": "okfProperties",
+  "changeType": "UPSERT",
+  "entityType": "document",
+  "entityUrn": "urn:li:document:github.example-org.jaffle-shop.context.domains.sales.guides.customer-lifetime-value-2a53d5d532dee86a"
+ },
+ {
+  "aspect": {
+   "contentType": "application/json-patch+json",
+   "value": {
+    "arrayPrimaryKeys": {
+     "owners": [
+      "owner",
+      "type",
+      "typeUrn",
+      "attribution\u241fsource"
+     ]
+    },
+    "patch": [
+     {
+      "op": "add",
+      "path": "/owners/urn:li:corpuser:analytics@example.com/TECHNICAL_OWNER//",
+      "value": {
+       "attribution": {
+        "actor": "urn:li:corpuser:__datahub_system",
+        "sourceDetail": {
+         "bundle": "https://github.com/example-org/jaffle-shop",
+         "commit": "<sha>",
+         "conceptId": "domains/sales/guides/customer-lifetime-value",
+         "key": "owners",
+         "mappingVersion": "6",
+         "origin": "okf",
+         "rootPath": "context"
+        },
+        "time": 0
+       },
+       "owner": "urn:li:corpuser:analytics@example.com",
+       "type": "TECHNICAL_OWNER"
+      }
+     }
+    ]
+   }
+  },
+  "aspectName": "ownership",
+  "changeType": "PATCH",
+  "entityType": "document",
+  "entityUrn": "urn:li:document:github.example-org.jaffle-shop.context.domains.sales.guides.customer-lifetime-value-2a53d5d532dee86a"
+ },
+ {
+  "aspect": {
+   "json": {
+    "removed": false
+   }
+  },
+  "aspectName": "status",
+  "changeType": "UPSERT",
+  "entityType": "document",
+  "entityUrn": "urn:li:document:github.example-org.jaffle-shop.context.domains.sales.guides.customer-lifetime-value-2a53d5d532dee86a"
+ },
+ {
+  "aspect": {
+   "json": {
+    "typeNames": [
+     "Guide"
+    ]
+   }
+  },
+  "aspectName": "subTypes",
+  "changeType": "UPSERT",
+  "entityType": "document",
+  "entityUrn": "urn:li:document:github.example-org.jaffle-shop.context.domains.sales.guides.customer-lifetime-value-2a53d5d532dee86a"
+ },
+ {
+  "aspect": {
+   "json": {
+    "path": [
+     {
+      "id": "jaffle-shop",
+      "urn": "urn:li:document:github.example-org.jaffle-shop._repo-c1896243937607ac"
+     },
+     {
+      "id": "domains",
+      "urn": "urn:li:document:github.example-org.jaffle-shop.context.domains._dir-e8424c15e447ca94"
+     },
+     {
+      "id": "sales",
+      "urn": "urn:li:document:github.example-org.jaffle-shop.context.domains.sales._dir-d540f814adad444e"
+     }
+    ]
+   }
+  },
+  "aspectName": "browsePathsV2",
+  "changeType": "UPSERT",
+  "entityType": "document",
+  "entityUrn": "urn:li:document:github.example-org.jaffle-shop.context.domains.sales.tables._dir-c05dd99f412dba4b"
+ },
+ {
+  "aspect": {
+   "json": {
+    "instance": "urn:li:dataPlatformInstance:(urn:li:dataPlatform:github,example-org/jaffle-shop)",
+    "platform": "urn:li:dataPlatform:github"
+   }
+  },
+  "aspectName": "dataPlatformInstance",
+  "changeType": "UPSERT",
+  "entityType": "document",
+  "entityUrn": "urn:li:document:github.example-org.jaffle-shop.context.domains.sales.tables._dir-c05dd99f412dba4b"
+ },
+ {
+  "aspect": {
+   "json": {
+    "contents": {
+     "text": ""
+    },
+    "created": {
+     "actor": "urn:li:corpuser:__ingestion",
+     "time": 0
+    },
+    "customProperties": {
+     "ctx_published_hash": "<sha>a2da563a39c39d9bfa1c2631",
+     "github_branch": "main",
+     "github_directory_path": "context/domains/sales/tables",
+     "github_repo": "example-org/jaffle-shop",
+     "import_source": "github",
+     "import_source_id": "github.example-org.jaffle-shop.context.domains.sales.tables._dir",
+     "is_folder_document": "true"
+    },
+    "lastModified": {
+     "actor": "urn:li:corpuser:__ingestion",
+     "time": 0
+    },
+    "parentDocument": {
+     "document": "urn:li:document:github.example-org.jaffle-shop.context.domains.sales._dir-d540f814adad444e"
+    },
+    "source": {
+     "externalId": "context/domains/sales/tables",
+     "externalUrl": "https://github.com/example-org/jaffle-shop/blob/main/context/domains/sales/tables",
+     "sourceType": "EXTERNAL"
+    },
+    "status": {
+     "state": "PUBLISHED"
+    },
+    "title": "tables"
+   }
+  },
+  "aspectName": "documentInfo",
+  "changeType": "UPSERT",
+  "entityType": "document",
+  "entityUrn": "urn:li:document:github.example-org.jaffle-shop.context.domains.sales.tables._dir-c05dd99f412dba4b"
+ },
+ {
+  "aspect": {
+   "json": {
+    "removed": false
+   }
+  },
+  "aspectName": "status",
+  "changeType": "UPSERT",
+  "entityType": "document",
+  "entityUrn": "urn:li:document:github.example-org.jaffle-shop.context.domains.sales.tables._dir-c05dd99f412dba4b"
+ },
+ {
+  "aspect": {
+   "json": {
+    "path": [
+     {
+      "id": "jaffle-shop",
+      "urn": "urn:li:document:github.example-org.jaffle-shop._repo-c1896243937607ac"
+     },
+     {
+      "id": "domains",
+      "urn": "urn:li:document:github.example-org.jaffle-shop.context.domains._dir-e8424c15e447ca94"
+     },
+     {
+      "id": "sales",
+      "urn": "urn:li:document:github.example-org.jaffle-shop.context.domains.sales._dir-d540f814adad444e"
+     },
+     {
+      "id": "tables",
+      "urn": "urn:li:document:github.example-org.jaffle-shop.context.domains.sales.tables._dir-c05dd99f412dba4b"
+     }
+    ]
+   }
+  },
+  "aspectName": "browsePathsV2",
+  "changeType": "UPSERT",
+  "entityType": "document",
+  "entityUrn": "urn:li:document:github.example-org.jaffle-shop.context.domains.sales.tables.jaffle_shop.main.orders-7b04c8c9e4e3332f"
+ },
+ {
+  "aspect": {
+   "json": {
+    "instance": "urn:li:dataPlatformInstance:(urn:li:dataPlatform:github,example-org/jaffle-shop)",
+    "platform": "urn:li:dataPlatform:github"
+   }
+  },
+  "aspectName": "dataPlatformInstance",
+  "changeType": "UPSERT",
+  "entityType": "document",
+  "entityUrn": "urn:li:document:github.example-org.jaffle-shop.context.domains.sales.tables.jaffle_shop.main.orders-7b04c8c9e4e3332f"
+ },
+ {
+  "aspect": {
+   "json": {
+    "contents": {
+     "text": "\n# orders\n\nOne row per order placed in the jaffle shop, built by the dbt model `orders` from `stg_orders` and\n`stg_payments`. Use it for revenue and order counts. It is not a payments ledger: one order can have several\npayments, summed into `amount`.\n\n## Gotchas\n\n- `status` includes `returned` and `return_pending`; revenue questions count `completed` orders only.\n- `amount` is in dollars (the staging model divides cents by 100).\n"
+    },
+    "created": {
+     "actor": "urn:li:corpuser:__ingestion",
+     "time": 0
+    },
+    "customProperties": {
+     "content_hash": "<sha>290bbbbf59ef49400dbd131e",
+     "ctx_published_hash": "<sha>204ef6ae25436e69db02847f",
+     "extraction_algo_version": "2",
+     "fm.description": "One row per order, with its status and payment amounts by method.",
+     "fm.domain": "domain:sales",
+     "fm.grain": "one row per order",
+     "fm.hygiene_filter": "[]",
+     "fm.id": "table:jaffle_shop.main.orders",
+     "fm.join_keys": "[{\"column\":\"customer_id\",\"references\":\"table:jaffle_shop.main.customers\",\"references_column\":\"customer_id\"}]",
+     "fm.owners": "[\"analytics@example.com\"]",
+     "fm.required_filters": "[]",
+     "fm.tags": "[\"sales\"]",
+     "fm.title": "orders",
+     "fm.type": "Table",
+     "github_blob_sha": "<sha>",
+     "github_branch": "main",
+     "github_commit_sha": "<sha>",
+     "github_file_path": "context/domains/sales/tables/jaffle_shop.main.orders.md",
+     "github_repo": "example-org/jaffle-shop",
+     "import_source": "github",
+     "import_source_id": "github.example-org.jaffle-shop.context.domains.sales.tables.jaffle_shop.main.orders",
+     "source_content_hash": "<sha>afe74b4ffdf5924434cab98d"
+    },
+    "lastModified": {
+     "actor": "urn:li:corpuser:__ingestion",
+     "time": 0
+    },
+    "parentDocument": {
+     "document": "urn:li:document:github.example-org.jaffle-shop.context.domains.sales.tables._dir-c05dd99f412dba4b"
+    },
+    "relatedAssets": [
+     {
+      "asset": "urn:li:dataset:(urn:li:dataPlatform:duckdb,jaffle_shop.main.orders,PROD)"
+     }
+    ],
+    "source": {
+     "externalId": "context/domains/sales/tables/jaffle_shop.main.orders.md",
+     "externalUrl": "https://github.com/example-org/jaffle-shop/blob/main/context/domains/sales/tables/jaffle_shop.main.orders.md",
+     "sourceType": "EXTERNAL"
+    },
+    "status": {
+     "state": "PUBLISHED"
+    },
+    "title": "orders"
+   }
+  },
+  "aspectName": "documentInfo",
+  "changeType": "UPSERT",
+  "entityType": "document",
+  "entityUrn": "urn:li:document:github.example-org.jaffle-shop.context.domains.sales.tables.jaffle_shop.main.orders-7b04c8c9e4e3332f"
+ },
+ {
+  "aspect": {
+   "json": {
+    "domains": [
+     "urn:li:domain:sales"
+    ]
+   }
+  },
+  "aspectName": "domains",
+  "changeType": "UPSERT",
+  "entityType": "document",
+  "entityUrn": "urn:li:document:github.example-org.jaffle-shop.context.domains.sales.tables.jaffle_shop.main.orders-7b04c8c9e4e3332f"
+ },
+ {
+  "aspect": {
+   "json": {
+    "domains": [
+     "urn:li:domain:sales"
+    ]
+   }
+  },
+  "aspectName": "domains",
+  "changeType": "UPSERT",
+  "entityType": "document",
+  "entityUrn": "urn:li:document:github.example-org.jaffle-shop.context.domains.sales.tables.jaffle_shop.main.orders-7b04c8c9e4e3332f"
+ },
+ {
+  "aspect": {
+   "contentType": "application/json-patch+json",
+   "value": {
+    "arrayPrimaryKeys": {
+     "tags": [
+      "attribution\u241fsource",
+      "tag"
+     ]
+    },
+    "patch": [
+     {
+      "op": "add",
+      "path": "/tags//urn:li:tag:sales",
+      "value": {
+       "attribution": {
+        "actor": "urn:li:corpuser:__datahub_system",
+        "sourceDetail": {
+         "bundle": "https://github.com/example-org/jaffle-shop",
+         "commit": "<sha>",
+         "conceptId": "domains/sales/tables/jaffle_shop.main.orders",
+         "key": "tags",
+         "mappingVersion": "6",
+         "origin": "okf",
+         "rootPath": "context"
+        },
+        "time": 0
+       },
+       "tag": "urn:li:tag:sales"
+      }
+     }
+    ]
+   }
+  },
+  "aspectName": "globalTags",
+  "changeType": "PATCH",
+  "entityType": "document",
+  "entityUrn": "urn:li:document:github.example-org.jaffle-shop.context.domains.sales.tables.jaffle_shop.main.orders-7b04c8c9e4e3332f"
+ },
+ {
+  "aspect": {
+   "json": {
+    "bundle": {
+     "location": "https://github.com/example-org/jaffle-shop",
+     "okfVersion": "0.2",
+     "rootPath": "context"
+    },
+    "conceptId": "domains/sales/tables/jaffle_shop.main.orders",
+    "declaredId": "table:jaffle_shop.main.orders",
+    "description": "One row per order, with its status and payment amounts by method.",
+    "raw": "---\nid: table:jaffle_shop.main.orders\ntype: Table\ntitle: orders\ndescription: One row per order, with its status and payment amounts by method.\ndomain: domain:sales\nowners: [analytics@example.com]\ntags: [sales]\ngrain: one row per order\nhygiene_filter: []\nrequired_filters: []\njoin_keys:\n- {column: customer_id, references: 'table:jaffle_shop.main.customers', references_column: customer_id}\n---\n",
+    "revision": {
+     "blobSha": "<sha>",
+     "commit": "<sha>",
+     "ref": "main"
+    },
+    "type": "Table"
+   }
+  },
+  "aspectName": "okfProperties",
+  "changeType": "UPSERT",
+  "entityType": "document",
+  "entityUrn": "urn:li:document:github.example-org.jaffle-shop.context.domains.sales.tables.jaffle_shop.main.orders-7b04c8c9e4e3332f"
+ },
+ {
+  "aspect": {
+   "contentType": "application/json-patch+json",
+   "value": {
+    "arrayPrimaryKeys": {
+     "owners": [
+      "owner",
+      "type",
+      "typeUrn",
+      "attribution\u241fsource"
+     ]
+    },
+    "patch": [
+     {
+      "op": "add",
+      "path": "/owners/urn:li:corpuser:analytics@example.com/TECHNICAL_OWNER//",
+      "value": {
+       "attribution": {
+        "actor": "urn:li:corpuser:__datahub_system",
+        "sourceDetail": {
+         "bundle": "https://github.com/example-org/jaffle-shop",
+         "commit": "<sha>",
+         "conceptId": "domains/sales/tables/jaffle_shop.main.orders",
+         "key": "owners",
+         "mappingVersion": "6",
+         "origin": "okf",
+         "rootPath": "context"
+        },
+        "time": 0
+       },
+       "owner": "urn:li:corpuser:analytics@example.com",
+       "type": "TECHNICAL_OWNER"
+      }
+     }
+    ]
+   }
+  },
+  "aspectName": "ownership",
+  "changeType": "PATCH",
+  "entityType": "document",
+  "entityUrn": "urn:li:document:github.example-org.jaffle-shop.context.domains.sales.tables.jaffle_shop.main.orders-7b04c8c9e4e3332f"
+ },
+ {
+  "aspect": {
+   "json": {
+    "removed": false
+   }
+  },
+  "aspectName": "status",
+  "changeType": "UPSERT",
+  "entityType": "document",
+  "entityUrn": "urn:li:document:github.example-org.jaffle-shop.context.domains.sales.tables.jaffle_shop.main.orders-7b04c8c9e4e3332f"
+ },
+ {
+  "aspect": {
+   "json": {
+    "typeNames": [
+     "Table"
+    ]
+   }
+  },
+  "aspectName": "subTypes",
+  "changeType": "UPSERT",
+  "entityType": "document",
+  "entityUrn": "urn:li:document:github.example-org.jaffle-shop.context.domains.sales.tables.jaffle_shop.main.orders-7b04c8c9e4e3332f"
+ }
+]

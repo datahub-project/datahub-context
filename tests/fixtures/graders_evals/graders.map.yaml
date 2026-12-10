@@ -1,0 +1,5 @@
+# Where each part of an eval file in this folder's layout sits (SPEC §7.3.4).
+question: prompt
+definition: datahub
+judges: graders[type=llm].rubric
+judge_names: graders[type=llm].name

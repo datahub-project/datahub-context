@@ -1,0 +1,289 @@
+exit 1
+{
+  "codeowners_placeholders": [],
+  "command": "check",
+  "findings": [
+    {
+      "docs": "ctx explain OKF005",
+      "fix": {
+        "cmd": "ctx upgrade",
+        "safe": false
+      },
+      "level": "error",
+      "line": 5,
+      "message": "status: 'curated' is not an OKF lifecycle status (draft, stable, deprecated)",
+      "path": "shared/guides/bad-fields.md",
+      "rule": "OKF005"
+    },
+    {
+      "docs": "ctx explain OKF006",
+      "fix": null,
+      "level": "error",
+      "line": 6,
+      "message": "stale_after: '2027-01-31' must be an ISO 8601 datetime with a UTC offset, like 2027-01-31T00:00:00Z (OKF \u00a75.5)",
+      "path": "shared/guides/bad-fields.md",
+      "rule": "OKF006"
+    },
+    {
+      "docs": "ctx explain OKF007",
+      "fix": null,
+      "level": "error",
+      "line": 8,
+      "message": "generated: needs `by`, an actor (OKF \u00a75.2)",
+      "path": "shared/guides/bad-fields.md",
+      "rule": "OKF007"
+    },
+    {
+      "docs": "ctx explain OKF007",
+      "fix": null,
+      "level": "error",
+      "line": 7,
+      "message": "verified: each event is {by: <actor>, at: <ISO datetime>} (OKF \u00a75.2)",
+      "path": "shared/guides/bad-fields.md",
+      "rule": "OKF007"
+    },
+    {
+      "docs": "ctx explain OKF002",
+      "fix": null,
+      "level": "error",
+      "line": 4,
+      "message": "frontmatter is not valid YAML: mapping values are not allowed here (a value holding `: ` needs quotes: key: \"a: b\")",
+      "path": "shared/guides/broken-yaml.md",
+      "rule": "OKF002"
+    },
+    {
+      "docs": "ctx explain OKF001",
+      "fix": null,
+      "level": "error",
+      "line": null,
+      "message": "no frontmatter; every concept needs at least `type` (OKF \u00a74.1)",
+      "path": "shared/guides/no-frontmatter.md",
+      "rule": "OKF001"
+    },
+    {
+      "docs": "ctx explain IDX001",
+      "fix": {
+        "cmd": "ctx check --fix",
+        "safe": true
+      },
+      "level": "error",
+      "line": null,
+      "message": "out of date with the pages it lists",
+      "path": "index.md",
+      "rule": "IDX001"
+    },
+    {
+      "docs": "ctx explain IDX001",
+      "fix": {
+        "cmd": "ctx check --fix",
+        "safe": true
+      },
+      "level": "error",
+      "line": null,
+      "message": "missing",
+      "path": "domains/sales/index.md",
+      "rule": "IDX001"
+    },
+    {
+      "docs": "ctx explain IDX001",
+      "fix": {
+        "cmd": "ctx check --fix",
+        "safe": true
+      },
+      "level": "error",
+      "line": null,
+      "message": "missing",
+      "path": "shared/index.md",
+      "rule": "IDX001"
+    },
+    {
+      "docs": "ctx explain OSS002",
+      "fix": null,
+      "level": "error",
+      "line": null,
+      "message": "Ossie 0.2.0.dev0: Additional properties are not allowed ('unknown_top_level' was unexpected)",
+      "path": "domains/engagement/semantic/engagement.yaml",
+      "rule": "OSS002"
+    },
+    {
+      "docs": "ctx explain OSS006",
+      "fix": null,
+      "level": "warning",
+      "line": null,
+      "message": "metric weekly_active_users: events.user_id is not a field of dataset events; a model's metrics read the fields its datasets declare, so declare user_id under events's fields: (or make the metric events's, reading source.user_id)",
+      "path": "domains/engagement/semantic/engagement.yaml",
+      "rule": "OSS006"
+    },
+    {
+      "docs": "ctx explain OSS006",
+      "fix": null,
+      "level": "warning",
+      "line": null,
+      "message": "metric arr: accounts.arr_usd is not a field of dataset accounts; a model's metrics read the fields its datasets declare, so declare arr_usd under accounts's fields: (or make the metric accounts's, reading source.arr_usd)",
+      "path": "domains/sales/semantic/pipeline.yaml",
+      "rule": "OSS006"
+    },
+    {
+      "docs": "ctx explain OSS004",
+      "fix": null,
+      "level": "error",
+      "line": null,
+      "message": "metric arr: DATAHUB extension data is not YAML: while parsing a flow sequence\n  in \"<unicode string>\", line 1, column 15:\n    display_name: [unclosed\n                  ^\nexpected ',' or ']', but got ':'\n  in \"<unicode string>\", line 2, column 7:\n    owners: [finance@example.com]\n          ^",
+      "path": "domains/sales/semantic/pipeline.yaml",
+      "rule": "OSS004"
+    },
+    {
+      "docs": "ctx explain OSS003",
+      "fix": null,
+      "level": "error",
+      "line": 17,
+      "message": "metric 'not_mau' must be the one metric the page defines: defines: [metric:engagement.not_mau]",
+      "path": "domains/engagement/guides/mau.md",
+      "rule": "OSS003"
+    },
+    {
+      "docs": "ctx explain DEF002",
+      "fix": null,
+      "level": "error",
+      "line": 7,
+      "message": "metric:engagement.weekly_active_users is already defined in domains/engagement/semantic/engagement.yaml; a metric has one home",
+      "path": "domains/engagement/guides/wau-again.md",
+      "rule": "DEF002"
+    },
+    {
+      "docs": "ctx explain RDF001",
+      "fix": null,
+      "level": "error",
+      "line": null,
+      "message": "not valid Turtle: at line 5 of <>:",
+      "path": "ontology/broken.ttl",
+      "rule": "RDF001"
+    },
+    {
+      "docs": "ctx explain EVL007",
+      "fix": {
+        "cmd": "ctx check --fix",
+        "safe": true
+      },
+      "level": "warning",
+      "line": null,
+      "message": "no header: add `apiVersion: \"1.0\"` and `kind: Eval` as the first two lines (ctx check --fix)",
+      "path": "domains/engagement/evals/weekly-actives.yaml",
+      "rule": "EVL007"
+    },
+    {
+      "docs": "ctx explain SCH001",
+      "fix": null,
+      "level": "error",
+      "line": null,
+      "message": "a Guide page needs `description:`; add it to the frontmatter (one line: which question the page answers)",
+      "path": "domains/engagement/guides/wau-again.md",
+      "rule": "SCH001"
+    },
+    {
+      "docs": "ctx explain EVL007",
+      "fix": {
+        "cmd": "ctx check --fix",
+        "safe": true
+      },
+      "level": "warning",
+      "line": null,
+      "message": "no header: add `apiVersion: \"1.0\"` and `kind: Eval` as the first two lines (ctx check --fix)",
+      "path": "domains/sales/evals/accounts-owner.yaml",
+      "rule": "EVL007"
+    },
+    {
+      "docs": "ctx explain SCH001",
+      "fix": null,
+      "level": "error",
+      "line": null,
+      "message": "a Guide page needs `description:`; add it to the frontmatter (one line: which question the page answers)",
+      "path": "shared/guides/bad-fields.md",
+      "rule": "SCH001"
+    },
+    {
+      "docs": "ctx explain SCH001",
+      "fix": null,
+      "level": "error",
+      "line": 5,
+      "message": "status: 'curated' is not one of ['draft', 'stable', 'deprecated']",
+      "path": "shared/guides/bad-fields.md",
+      "rule": "SCH001"
+    },
+    {
+      "docs": "ctx explain SCH001",
+      "fix": null,
+      "level": "error",
+      "line": 8,
+      "message": "generated: 'by' is a required property",
+      "path": "shared/guides/bad-fields.md",
+      "rule": "SCH001"
+    },
+    {
+      "docs": "ctx explain REF001",
+      "fix": null,
+      "level": "error",
+      "line": 9,
+      "message": "related: guide:nowhere is not a page in this repo",
+      "path": "shared/guides/bad-fields.md",
+      "rule": "REF001"
+    },
+    {
+      "docs": "ctx explain LAY001",
+      "fix": null,
+      "level": "warning",
+      "line": null,
+      "message": "a runbook page belongs in runbooks/; move it to runbooks/wrong-place.md, or set layout: custom in ctx.yaml",
+      "path": "shared/guides/wrong-place.md",
+      "rule": "LAY001"
+    },
+    {
+      "docs": "ctx explain NEW001",
+      "fix": null,
+      "level": "warning",
+      "line": null,
+      "message": "the page has headings but no content yet",
+      "path": "runbooks/events-late.md",
+      "rule": "NEW001"
+    },
+    {
+      "docs": "ctx explain NEW001",
+      "fix": null,
+      "level": "warning",
+      "line": null,
+      "message": "the page has headings but no content yet",
+      "path": "shared/policies/pii-handling.md",
+      "rule": "NEW001"
+    }
+  ],
+  "fixed": [],
+  "held_back": [],
+  "in_place": [],
+  "moved": [],
+  "next": [
+    "ctx check --fix",
+    "ctx upgrade"
+  ],
+  "not_moved": [],
+  "ok": false,
+  "rules": {
+    "active": 66,
+    "presets": [
+      "all"
+    ],
+    "source": "ctx.yaml"
+  },
+  "schema": "ctx/v1",
+  "summary": {
+    "contracts": 0,
+    "errors": 19,
+    "evals": 2,
+    "ignored": 0,
+    "metrics": 4,
+    "pages": 11,
+    "semantic_models": 2,
+    "skills": 0,
+    "warnings": 7
+  },
+  "todo": []
+}

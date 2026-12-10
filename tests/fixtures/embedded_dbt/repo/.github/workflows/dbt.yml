@@ -1,0 +1,13 @@
+name: dbt
+
+on:
+  pull_request:
+    paths:
+      - "models/**"
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install dbt-duckdb && dbt build

@@ -1,0 +1,21 @@
+# An Apache Ossie 0.2.0.dev0 semantic model. ctx check validates it; ctx deploy publishes it
+# as a DataHub Semantic Model and each metric as a DataHub Metric.
+version: "0.2.0.dev0"
+name: pipeline
+datasets:
+  # One per table the metrics read: source is the table's database.schema.table, linked to its DataHub
+  # dataset through sync.table_dataset_urn in ctx.yaml.
+  - name: accounts
+    source: db.s.accounts
+metrics:
+  - name: arr
+    # The measure: an aggregate over the model's datasets, fields named <dataset>.<field>, such as
+    # COUNT(DISTINCT accounts.account_id). A worked query belongs in ai_context.examples.
+    expression:
+      sql: SUM(accounts.arr_usd)
+    custom_extensions:
+      # What DataHub needs and Ossie does not model: display_name, owners, glossary_terms, upstream_datasets.
+      - vendor_name: DATAHUB
+        data: |
+          display_name: [unclosed
+          owners: [finance@example.com]

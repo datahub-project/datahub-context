@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "decision (ADR) frontmatter",
+  "type": "object",
+  "required": [
+    "id",
+    "type",
+    "title"
+  ],
+  "properties": {
+    "type": {
+      "const": "Decision"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^decision:"
+    },
+    "title": {
+      "type": "string"
+    },
+    "decision_status": {
+      "type": "string",
+      "description": "As the ADR states it, e.g. proposed, accepted, superseded. (`status` is OKF's lifecycle: draft, stable, deprecated.)"
+    },
+    "covers": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^table:"
+      }
+    },
+    "superseded_by": {
+      "type": "string",
+      "pattern": "^decision:"
+    },
+    "gate": {
+      "enum": [
+        "shared",
+        "domain"
+      ]
+    },
+    "suggested_domain": {
+      "type": "object",
+      "required": [
+        "domain",
+        "by"
+      ],
+      "properties": {
+        "domain": {
+          "type": "string",
+          "pattern": "^domain:"
+        },
+        "by": {
+          "type": "string"
+        },
+        "reason": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

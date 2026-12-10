@@ -1,0 +1,157 @@
+exit 1
+{
+  "codeowners_placeholders": [],
+  "command": "check",
+  "findings": [
+    {
+      "docs": "ctx explain OSS006",
+      "fix": null,
+      "level": "warning",
+      "line": null,
+      "message": "metric weekly_active_users: events.user_id is not a field of dataset events; a model's metrics read the fields its datasets declare, so declare user_id under events's fields: (or make the metric events's, reading source.user_id)",
+      "path": "domains/engagement/semantic/engagement.yaml",
+      "rule": "OSS006"
+    },
+    {
+      "docs": "ctx explain OSS006",
+      "fix": null,
+      "level": "warning",
+      "line": null,
+      "message": "metric arr: accounts.arr_usd is not a field of dataset accounts; a model's metrics read the fields its datasets declare, so declare arr_usd under accounts's fields: (or make the metric accounts's, reading source.arr_usd)",
+      "path": "domains/sales/semantic/pipeline.yaml",
+      "rule": "OSS006"
+    },
+    {
+      "docs": "ctx explain ODC001",
+      "fix": null,
+      "level": "error",
+      "line": null,
+      "message": "not an ODCS contract: the file is not a YAML mapping",
+      "path": "domains/engagement/contracts/notes.yaml",
+      "rule": "ODC001"
+    },
+    {
+      "docs": "ctx explain ODC003",
+      "fix": null,
+      "level": "error",
+      "line": null,
+      "message": "ODCS v3.1.0: 'status' is a required property",
+      "path": "domains/sales/contracts/broken.yaml",
+      "rule": "ODC003"
+    },
+    {
+      "docs": "ctx explain ODC003",
+      "fix": null,
+      "level": "error",
+      "line": null,
+      "message": "ODCS v3.1.0: schema/0/properties: 'not-a-list' is not of type 'array'",
+      "path": "domains/sales/contracts/broken.yaml",
+      "rule": "ODC003"
+    },
+    {
+      "docs": "ctx explain ODC003",
+      "fix": null,
+      "level": "error",
+      "line": null,
+      "message": "ODCS v3.1.0: version: 1 is not of type 'string'",
+      "path": "domains/sales/contracts/broken.yaml",
+      "rule": "ODC003"
+    },
+    {
+      "docs": "ctx explain ODC004",
+      "fix": null,
+      "level": "error",
+      "line": null,
+      "message": "contract id sales-accounts is also domains/sales/contracts/accounts.yaml's; each contract needs its own",
+      "path": "domains/sales/contracts/copy-of-accounts.yaml",
+      "rule": "ODC004"
+    },
+    {
+      "docs": "ctx explain ODC002",
+      "fix": null,
+      "level": "error",
+      "line": 1,
+      "message": "apiVersion v4.0.0: ctx and DataHub read ODCS v3.0.0, v3.0.1, v3.0.2, v3.1.0, v3.2.0",
+      "path": "domains/sales/contracts/future.yaml",
+      "rule": "ODC002"
+    },
+    {
+      "docs": "ctx explain ODC005",
+      "fix": null,
+      "level": "error",
+      "line": null,
+      "message": "not read as a contract: ctx reads contracts/ and each domain's contracts/ folder. domains/sales/teamx is not a domain in ctx.yaml. Move the file to domains/sales/contracts/, or declare domains/sales/teamx as a domain",
+      "path": "domains/sales/teamx/contracts/leads.yaml",
+      "rule": "ODC005"
+    },
+    {
+      "docs": "ctx explain EVL007",
+      "fix": {
+        "cmd": "ctx check --fix",
+        "safe": true
+      },
+      "level": "warning",
+      "line": null,
+      "message": "no header: add `apiVersion: \"1.0\"` and `kind: Eval` as the first two lines (ctx check --fix)",
+      "path": "domains/engagement/evals/weekly-actives.yaml",
+      "rule": "EVL007"
+    },
+    {
+      "docs": "ctx explain EVL007",
+      "fix": {
+        "cmd": "ctx check --fix",
+        "safe": true
+      },
+      "level": "warning",
+      "line": null,
+      "message": "no header: add `apiVersion: \"1.0\"` and `kind: Eval` as the first two lines (ctx check --fix)",
+      "path": "domains/sales/evals/accounts-owner.yaml",
+      "rule": "EVL007"
+    },
+    {
+      "docs": "ctx explain NEW001",
+      "fix": null,
+      "level": "warning",
+      "line": null,
+      "message": "the page has headings but no content yet",
+      "path": "runbooks/events-late.md",
+      "rule": "NEW001"
+    },
+    {
+      "docs": "ctx explain NEW001",
+      "fix": null,
+      "level": "warning",
+      "line": null,
+      "message": "the page has headings but no content yet",
+      "path": "shared/policies/pii-handling.md",
+      "rule": "NEW001"
+    }
+  ],
+  "fixed": [],
+  "held_back": [],
+  "in_place": [],
+  "moved": [],
+  "next": [],
+  "not_moved": [],
+  "ok": false,
+  "rules": {
+    "active": 66,
+    "presets": [
+      "all"
+    ],
+    "source": "ctx.yaml"
+  },
+  "schema": "ctx/v1",
+  "summary": {
+    "contracts": 6,
+    "errors": 7,
+    "evals": 2,
+    "ignored": 0,
+    "metrics": 3,
+    "pages": 8,
+    "semantic_models": 2,
+    "skills": 0,
+    "warnings": 6
+  },
+  "todo": []
+}

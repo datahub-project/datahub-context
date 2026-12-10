@@ -1,0 +1,7 @@
+apiVersion: v3.1.0
+kind: DataContract
+id: sales-broken
+version: 1
+schema:
+  - name: deals
+    properties: not-a-list

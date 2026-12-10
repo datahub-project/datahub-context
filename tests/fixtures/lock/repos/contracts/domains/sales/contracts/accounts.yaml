@@ -1,0 +1,39 @@
+apiVersion: v3.1.0
+kind: DataContract
+id: sales-accounts
+name: Sales accounts
+version: 1.0.0
+status: active
+domain: sales
+description:
+  purpose: One row per customer account, for pipeline reporting.
+servers:
+  - server: warehouse
+    type: snowflake
+    account: example
+    database: db
+    schema: s
+schema:
+  - name: accounts
+    physicalName: accounts
+    physicalType: table
+    description: Customer accounts.
+    properties:
+      - name: account_id
+        logicalType: string
+        physicalType: varchar
+        primaryKey: true
+        required: true
+      - name: arr
+        logicalType: number
+        physicalType: number(18,2)
+        description: Annual recurring revenue, in USD.
+    quality:
+      - type: library
+        metric: nullValues
+        mustBe: 0
+        arguments:
+          property: account_id
+team:
+  - username: sales@example.com
+    role: owner

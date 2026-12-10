@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "guide frontmatter",
+  "type": "object",
+  "required": [
+    "id",
+    "type",
+    "title",
+    "description"
+  ],
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "Display name (OKF `title`)."
+    },
+    "type": {
+      "const": "Guide"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^guide:"
+    },
+    "covers": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^table:"
+      }
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "domain": {
+      "type": "string",
+      "pattern": "^domain:"
+    }
+  }
+}

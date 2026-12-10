@@ -1,0 +1,339 @@
+$ ctx upgrade
+exit 0
+review: shared/guides/broken-yaml.md: was a guide by its folder; its type makes it no page: fix `type`, or move the file
+review: shared/guides/no-frontmatter.md: was a guide by its folder; its type makes it no page: fix `type`, or move the file
+review: shared/guides/wrong-place.md: was a guide by its folder; its type makes it a runbook: fix `type`, or move the file
+review: ctx.yaml: Ossie stays 0.2.0.dev0: ctx could not rewrite these as 0.3.0.dev0 in place (rename custom_extensions to nonportable_extensions and write each data string as a mapping by hand, then run ctx upgrade again): domains/sales/semantic/pipeline.yaml: the DATAHUB extension's data is not YAML
+changed .claude/skills/ctx-author/SKILL.md
+changed .claude/skills/ctx-connect/SKILL.md
+changed .claude/skills/ctx-import/SKILL.md
+changed CLAUDE.md
+changed ctx.yaml
+changed domains/engagement/evals/weekly-actives.yaml
+changed domains/sales/evals/accounts-owner.yaml
+changed domains/sales/index.md
+changed index.md
+changed schemas/eval-v1.schema.json
+changed shared/index.md
+11 file(s) changed
+next: ctx check
+
+=== changed ctx.yaml
+profile:
+  name: context-as-code
+  version: '0.8'
+  okf: '0.2'
+  ossie: 0.2.0.dev0
+  rdf: '1.1'
+  odcs: 3.0.2
+project: Example context
+root: .
+domains:
+  engagement:
+    name: Engagement
+    path: domains/engagement
+  sales:
+    name: Sales
+    path: domains/sales
+layout: standard
+sync:
+  table_document_urn: urn:li:document:context-{fqn_dashed}
+  table_dataset_urn: urn:li:dataset:(urn:li:dataPlatform:snowflake,{fqn},PROD)
+vocabulary:
+  verbs:
+    filter:
+    - restrict to
+    - limit to
+    - scope to
+    join:
+    - link
+    - connect
+    deduplicate:
+    - dedupe
+    - dedup
+    - de-duplicate
+    remove:
+    - drop
+    - exclude
+    use:
+    - utilize
+    - leverage
+    - employ
+  terms:
+    soft-deleted row:
+    - tombstone
+    - deleted record
+    - deleted row
+publish:
+  targets:
+  - datahub:
+      okf: true
+      deploy: dry_run  # merges to main only dry-run (see the run's summary); set merge to publish
+lifecycle:
+  # Which pages ctx deploy certifies in DataHub (DataHub Cloud): each condition in requires must hold.
+  # human_verified: a person's verified stamp covers the page's current text. Add stable to also require
+  # status: stable. Remove requires to certify nothing. `ctx explain lifecycle` has the rest.
+  certification:
+    requires: [human_verified]
+rules:
+  # Which checks ctx check and ctx test run. Nothing is required: `ctx explain rules` lists every rule and
+  # why it exists. Add rules with select: [STG002], drop them with ignore: [LAY001], or remove extends to
+  # start from none.
+  extends: recommended-2026.11
+telemetry:
+  # Counts this repo in ctx's anonymous telemetry, nothing else (ctx explain telemetry).
+  repo_id: 65ca6bc7c0be282ed1146988f4efe376
+
+=== changed domains/engagement/evals/weekly-actives.yaml
+apiVersion: "1.0"
+kind: Eval
+id: eval:weekly-actives
+# tier: candidate reports its result on pull requests but never blocks a merge.
+# To make it block, set tier: locked and replace TODO(owner) with a real owner (an email or a group).
+tier: candidate
+owners:
+- growth@example.com
+question: How many users were active last week?
+covers:
+- table:db.s.events
+grading: query
+# The SQL that answers the question. The grader compares the agent's query to it; it is not run.
+reference_query: |
+  SELECT COUNT(DISTINCT user_id) FROM db.s.events
+  WHERE is_internal = false AND event_ts >= DATEADD(week, -1, CURRENT_DATE)
+
+=== changed domains/sales/evals/accounts-owner.yaml
+apiVersion: "1.0"
+kind: Eval
+id: eval:accounts-owner
+# tier: candidate reports its result on pull requests but never blocks a merge.
+# To make it block, set tier: locked and replace TODO(owner) with a real owner (an email or a group).
+tier: candidate
+owners:
+- finance@example.com
+question: Who owns the accounts table?
+covers:
+- table:db.s.accounts
+grading: answer
+# The answer a correct response gives, in words. The grader compares the agent's answer to it.
+reference_answer: The finance team owns db.s.accounts.
+# The date reference_answer was true. Answers about your data change; this says when this one held.
+snapshot_date: 2026-11-20
+
+=== added domains/sales/index.md
+# Domain
+
+* [Sales](domain.md)
+
+# Gotcha
+
+* [Sales gotchas](gotchas.md)
+
+# Subdirectories
+
+* [evals](evals/)
+* [semantic](semantic/)
+* [tables](tables/)
+
+=== changed index.md
+---
+okf_version: "0.2"
+---
+
+# Readme
+
+* [Example context context](README.md)
+
+# Subdirectories
+
+* [domains](domains/index.md)
+* [ontology](ontology/index.md)
+* [runbooks](runbooks/index.md)
+* [schemas](schemas/)
+* [semantic](semantic/index.md)
+* [shared](shared/index.md)
+
+=== added schemas/eval-v1.schema.json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://datahubproject.io/schemas/context-as-code/eval-v1.schema.json",
+  "title": "Eval, format 1.x",
+  "description": "One eval: a question a person would ask, the accepted answers, and the judge items that grade an answer against the context. One file per eval, YAML. `apiVersion`, `kind` and `id` mean the same in every version; the rest is format 1. A minor version (1.1, 1.2) only adds optional keys. A key ctx does not know is EVL005: put a team's own data under `extra`. SPEC §5.1, §5.2.",
+  "type": "object",
+  "required": ["id", "tier", "question", "grading"],
+  "additionalProperties": false,
+  "$defs": {
+    "text": {
+      "description": "A string, or a number (a value under grading: number). An empty or null item is EVL004, not a schema error, so the finding can say which item.",
+      "type": ["string", "number", "null"]
+    },
+    "answers": {
+      "description": "One accepted answer, or a list of them (a list with one item is a list). A number is read as its text; an empty key is no answer.",
+      "oneOf": [
+        {"type": ["string", "number", "null"]},
+        {"type": "array", "items": {"$ref": "#/$defs/text"}}
+      ]
+    },
+    "judgeItem": {
+      "oneOf": [
+        {"$ref": "#/$defs/text"},
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "name": {"type": ["string", "number", "boolean", "null"], "description": "Labels the item's result in ctx test; unique within the eval (EVL004)."},
+            "rubric": {"$ref": "#/$defs/text"}
+          }
+        }
+      ]
+    },
+    "assetRef": {
+      "description": "A DataHub URN, or a table id that sync.table_dataset_urn turns into one.",
+      "type": "string",
+      "pattern": "^(urn:li:|table:)"
+    },
+    "ref": {
+      "type": "string",
+      "pattern": "^(table|guide|runbook|routing|decision|policy|metric|segment|entity|skill):"
+    }
+  },
+  "properties": {
+    "apiVersion": {
+      "description": "The format version, \"<major>.<minor>\", as a quoted string. Absent: read as 1.0. A newer minor is read best effort; a newer major is EVL006: upgrade ctx.",
+      "oneOf": [
+        {"type": "string", "pattern": "^1\\.(0|[1-9][0-9]*)$"},
+        {"type": "number", "description": "Unquoted: EVL007 quotes it."}
+      ]
+    },
+    "kind": {
+      "description": "What the file is. Required with apiVersion. ctx reads it in any case; `ctx check --fix` writes Eval.",
+      "type": "string",
+      "pattern": "^[Ee][Vv][Aa][Ll]$"
+    },
+    "id": {
+      "description": "eval:<slug>, unique in the repo (SCH002). The slug should be lowercase letters, digits, - and _; format 1 does not require it. The eval's identity: ctx deploy finds its DataHub eval by it (or by provenance.datahub). Changing it publishes a new DataHub eval. By convention the file is <slug>.yaml.",
+      "type": "string",
+      "pattern": "^eval:\\S"
+    },
+    "title": {"type": "string", "description": "Display name; published as the DataHub eval's name when provenance.name is absent."},
+    "description": {"type": "string", "description": "Published as the DataHub eval's description, before ctx's marker."},
+    "question": {
+      "type": "string",
+      "minLength": 1,
+      "description": "As a person would ask it. The only thing the answering agent sees."
+    },
+    "tier": {
+      "enum": ["locked", "candidate", "retired"],
+      "description": "locked blocks a pull request when it has an owner; candidate informs; retired is not published and retires the DataHub eval."
+    },
+    "grading": {"enum": ["query", "number", "both", "answer", "judge_only"]},
+    "eval_type": {
+      "description": "SQL or METADATA, in any case. Absent: from grading.",
+      "type": "string",
+      "pattern": "^([Ss][Qq][Ll]|[Mm][Ee][Tt][Aa][Dd][Aa][Tt][Aa])$"
+    },
+    "covers": {"type": "array", "items": {"$ref": "#/$defs/ref"}},
+    "reference_query": {
+      "$ref": "#/$defs/answers",
+      "description": "Accepted queries: each inline SQL or the name of a .sql file beside this file (EVL003)."
+    },
+    "reference_answer": {
+      "$ref": "#/$defs/answers",
+      "description": "Accepted answers in words. Under grading query or both, read as accepted queries (as earlier builds of ctx new eval wrote them)."
+    },
+    "judge": {
+      "description": "none: no judge item. Absent, empty, or no guidelines: ctx's standard rubric.",
+      "oneOf": [
+        {"type": "null"},
+        {"type": "string", "pattern": "^\\s*[Nn][Oo][Nn][Ee]\\s*$"},
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "guidelines": {
+              "description": "One judge item, or a list. Each is graded on its own and the eval passes when every item passes.",
+              "oneOf": [
+                {"$ref": "#/$defs/judgeItem"},
+                {"type": "array", "items": {"$ref": "#/$defs/judgeItem"}}
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "criteria": {
+      "description": "Assets the answer must, or must not, reference: one ASSET_REFERENCE condition.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "minProperties": 1,
+        "properties": {
+          "uses": {"$ref": "#/$defs/assetRef"},
+          "references": {"$ref": "#/$defs/assetRef"},
+          "must_not_reference": {"$ref": "#/$defs/assetRef"}
+        }
+      }
+    },
+    "owners": {
+      "description": "Who approves changes, for this eval alone; absent, CODEOWNERS'. A single string is a one-entry list. TODO(owner) is a placeholder.",
+      "oneOf": [
+        {"type": "string"},
+        {"type": "array", "items": {"type": "string"}}
+      ]
+    },
+    "snapshot_date": {
+      "description": "YYYY-MM-DD the expected answer held (EVL001 checks it; YAML reads it as a date, so no type here)."
+    },
+    "stable_source": {"type": "string", "pattern": "^table:"},
+    "gate": {"enum": ["shared", "domain"]},
+    "domain": {"type": "string", "description": "The domain the eval belongs to: domain:<slug>, or the bare slug."},
+    "target_agent": {"type": "string", "description": "The DataHub agent URN the eval was written for; fixed when DataHub creates the eval."},
+    "suggested_domain": {
+      "description": "Written by ctx import evals: the domain the eval may belong to. Remove it once the eval is placed.",
+      "type": "object",
+      "required": ["domain"],
+      "additionalProperties": false,
+      "properties": {
+        "domain": {"type": ["string", "null"]},
+        "by": {"type": "string"},
+        "reason": {"type": "string"}
+      }
+    },
+    "provenance": {
+      "description": "Where the eval came from. datahub: the DataHub eval it is published as (updated in place).",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "datahub": {"type": "string", "pattern": "^urn:li:eval:"},
+        "origin": {"type": "string"},
+        "name": {"type": "string"},
+        "description": {"type": "string"},
+        "source": {"type": "string"}
+      }
+    },
+    "extra": {
+      "description": "Anything else: a team's own fields, graders ctx does not run, a number of runs. ctx keeps it byte for byte, never publishes it and never reads it."
+    },
+    "ctx_ignore": {
+      "type": "array",
+      "items": {"type": "string", "pattern": "^[A-Z]{3}[0-9]{3}$"},
+      "description": "Rules ctx check does not report for this file. Say why in the PR."
+    }
+  },
+  "dependentRequired": {
+    "apiVersion": ["kind"],
+    "kind": ["apiVersion"]
+  }
+}
+
+=== added shared/index.md
+# Readme
+
+* [Shared](README.md)
+
+# Subdirectories
+
+* [guides](guides/)
+* [policies](policies/)
+* [routing](routing/)

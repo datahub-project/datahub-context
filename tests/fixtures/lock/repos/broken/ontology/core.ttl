@@ -1,0 +1,7 @@
+@prefix ex: <https://example.org/ontology#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+ex:Account a rdfs:Class ; rdfs:label "Account" .
+ex:User a rdfs:Class ; rdfs:label "User" .
+ex:belongsTo a rdf:Property ; rdfs:domain ex:User ; rdfs:range ex:Account .

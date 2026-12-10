@@ -1,0 +1,71 @@
+name: ctx check
+
+# `ctx check` on every PR: the open standards (OKF, Apache Ossie, RDF), schemas, references, eval anchoring,
+# wording, and that the PR does not change context and evals together. ctx check never reads DataHub: the DataHub
+# credentials install ctx from the tenant's index, and let ctx's telemetry follow the tenant's analytics setting
+# (CTX_PLUGINS; ctx explain telemetry), which it looks up while the check runs and never fails the check on.
+# To install datahub-context from a private index, set the repository variable CTX_INDEX_URL (a PEP 503 simple
+# index). The tenant's own index takes DATAHUB_GMS_TOKEN; any other index takes the secrets CTX_INDEX_USERNAME and
+# CTX_INDEX_PASSWORD. Unset, it installs from PyPI.
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ctx-check-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  ctx-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      # Tells ctx's telemetry this is the repo's own ctx workflow (ctx explain telemetry).
+      CTX_WORKFLOW: check
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - uses: astral-sh/setup-uv@v7
+
+      - name: Install ctx
+        env:
+          CTX_INDEX_URL: ${{ vars.CTX_INDEX_URL }}
+          CTX_PLUGINS: ${{ vars.CTX_PLUGINS }}
+          CTX_INDEX_USERNAME: ${{ secrets.CTX_INDEX_USERNAME }}
+          CTX_INDEX_PASSWORD: ${{ secrets.CTX_INDEX_PASSWORD }}
+          DATAHUB_GMS_URL: ${{ secrets.DATAHUB_GMS_URL }}
+          DATAHUB_GMS_TOKEN: ${{ secrets.DATAHUB_GMS_TOKEN }}
+        run: |
+          # The tenant's own index (same host as DATAHUB_GMS_URL) takes the tenant's DataHub token, so a DataHub
+          # Cloud repo needs no other secret; the token never goes to any other host. CTX_INDEX_PASSWORD wins if set.
+          host() { printf '%s' "$1" | sed -E 's#^[a-zA-Z]+://##; s#[/:?].*##' | tr 'A-Z' 'a-z'; }
+          if [ -z "$CTX_INDEX_PASSWORD" ] && [ -n "$DATAHUB_GMS_TOKEN" ] && [ -n "$CTX_INDEX_URL" ] \
+             && [ "$(host "$CTX_INDEX_URL")" = "$(host "$DATAHUB_GMS_URL")" ]; then
+            export UV_INDEX_CTX_USERNAME=__token__ UV_INDEX_CTX_PASSWORD="$DATAHUB_GMS_TOKEN"
+          else
+            export UV_INDEX_CTX_USERNAME="$CTX_INDEX_USERNAME" UV_INDEX_CTX_PASSWORD="$CTX_INDEX_PASSWORD"
+          fi
+          index=()
+          if [ -n "$CTX_INDEX_URL" ]; then index=(--index "ctx=$CTX_INDEX_URL"); fi
+          with=()
+          for p in $CTX_PLUGINS; do with+=(--with "$p"); done
+          # The check needs no plugin: one that does not install is left out, not a failed check.
+          if ! uv tool install --python 3.12 "${index[@]}" "${with[@]}" "datahub-context{{CTX_SPEC}}"; then
+            [ ${#with[@]} -gt 0 ] || exit 1
+            echo "::warning title=ctx check::ctx did not install with CTX_PLUGINS; installing it without them"
+            uv tool install --python 3.12 "${index[@]}" "datahub-context{{CTX_SPEC}}"
+          fi
+
+      - name: ctx check
+        env:
+          DATAHUB_GMS_URL: ${{ secrets.DATAHUB_GMS_URL }}
+          DATAHUB_GMS_TOKEN: ${{ secrets.DATAHUB_GMS_TOKEN }}
+        run: |
+          ctx check --repo . \
+            --ref "${{ github.event.pull_request.head.sha }}" \
+            --base "${{ github.event.pull_request.base.sha }}"

@@ -1,0 +1,78 @@
+exit 0
+Legacy example  profile 0.6 (okf 0.2)
+  pages    1 decision, 1 guide, 1 routing, 1 table
+  evals    none
+  check    16 errors, 2 warnings
+  branch   no changes
+  deploy   merge: merges to main publish
+  tooling  out of date: ctx.yaml (certification.from_verified becomes requires; profile: version 0.6 → 0.8, ossie 0.3.0.dev0 added, rdf 1.1 added; layout: standard and each domain's path written out; the rules: block written; deploy: merge written on the datahub target)
+todo: ctx new eval <name> --domain sales --question "..."
+next: ctx check --fix
+next: ctx upgrade
+
+=== --json (exit 0)
+{
+  "branch": {
+    "affected_evals": [],
+    "base": "a27689d58551efb08eb831d4c2b6998d6fc8d1f2",
+    "changed": [],
+    "mixed": false,
+    "untested": []
+  },
+  "check": {
+    "errors": 16,
+    "warnings": 2
+  },
+  "command": "status",
+  "copies": null,
+  "deploy_mode": "merge",
+  "evals": {},
+  "metrics": 0,
+  "next": [
+    "ctx check --fix",
+    "ctx upgrade"
+  ],
+  "ok": false,
+  "pages": {
+    "decision": 1,
+    "guide": 1,
+    "routing": 1,
+    "table": 1
+  },
+  "profile": {
+    "name": "context-as-code",
+    "okf": "0.2",
+    "osi": "0.1",
+    "version": "0.6"
+  },
+  "project": "Legacy example",
+  "root": ".",
+  "rules": {
+    "active": 43,
+    "error": null,
+    "presets": [
+      "recommended-2026.11"
+    ],
+    "source": "default",
+    "summary": "43 of 60 ctx rules run (no rules: block in ctx.yaml, so the default preset recommended-2026.11)"
+  },
+  "schema": "ctx/v1",
+  "semantic_models": 0,
+  "test": {
+    "affected": 0,
+    "runs": 0
+  },
+  "todo": [
+    {
+      "detail": "ctx new eval <name> --domain sales --question \"...\"",
+      "kind": "create",
+      "path": null
+    }
+  ],
+  "tooling": {
+    "current": false,
+    "stale": [
+      "ctx.yaml (certification.from_verified becomes requires; profile: version 0.6 \u2192 0.8, ossie 0.3.0.dev0 added, rdf 1.1 added; layout: standard and each domain's path written out; the rules: block written; deploy: merge written on the datahub target)"
+    ]
+  }
+}

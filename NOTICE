@@ -1,0 +1,27 @@
+(c) 2026 Acryl Data, Inc. All rights reserved.
+
+Licensed under the Apache License, Version 2.0 (the "License"); you may not use
+this file except in compliance with the License. You may obtain a copy of the
+License at  http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software distributed
+under the License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR
+CONDITIONS OF ANY KIND, either express or implied.
+
+================================================================================
+
+This product includes/uses Apache Ossie (https://github.com/apache/ossie)
+Copyright The Apache Software Foundation.
+License: Apache 2.0 - http://www.apache.org/licenses/LICENSE-2.0
+The JSON Schema files
+src/datahub_context/builtin/standards/ossie/schemas/ossie-0.2.0.dev0.schema.json and
+src/datahub_context/builtin/standards/ossie/schemas/ossie-0.3.0.dev0.schema.json
+are unmodified copies of core-spec/ossie-schema.json at upstream commits a498fce5455d and 83d39d6.
+
+This product includes/uses Open Data Contract Standard (https://github.com/bitol-io/open-data-contract-standard)
+Copyright Bitol authors (Linux Foundation AI & Data Foundation).
+License: Apache 2.0 - http://www.apache.org/licenses/LICENSE-2.0
+The JSON Schema files in
+src/datahub_context/builtin/standards/odcs/schemas/
+are unmodified copies of the upstream v3.0.2, v3.1.0 and v3.2.0 schemas, as DataHub's odcs
+ingestion source ships them (acryl-datahub 1.9.0.1rc2).

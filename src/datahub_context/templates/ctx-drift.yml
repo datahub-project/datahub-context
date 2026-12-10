@@ -1,0 +1,223 @@
+name: ctx drift
+
+# Every hour: does DataHub still show what the repo says? `ctx deploy --check` (SPEC.md 7.5) lists pages whose
+# title, text, tags, owners or glossary terms were changed in DataHub, and tags, owners or terms added there that
+# the files do not have. It writes nothing to DataHub. One issue, "DataHub differs from the repo", tracks the
+# result: opened or updated when something differs, closed when DataHub matches again. The next `ctx deploy` puts
+# the repo's version back (git wins); to keep a change made in DataHub, put it in the repo. The issue shows what
+# differs, page by page (`ctx deploy --check --diff` shows the same locally); DataHub's text and values only in a
+# private repo, unless `drift_diff: always` on the datahub target says to show them anyway.
+# Under `deploy: dry_run` in ctx.yaml nothing is published, so the check has nothing to compare: it passes and
+# leaves the issue as it is (neither opened nor closed).
+# Needs the same secrets and variables as ctx-deploy.yml; until DATAHUB_GMS_URL is set it does nothing. To turn it
+# off, delete this file and set `drift_check: false` on the datahub target in ctx.yaml (ctx upgrade then leaves it out).
+# It also checks the repo's ctx tooling (workflows, agent files, profile pins) against the ctx it installs, the newest
+# of the release line the workflows name: one issue, "ctx tooling is out of date", is opened while `ctx upgrade` would
+# change something and closed once it wouldn't, so a repo nobody is working in still hears about a new ctx.
+
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+
+permissions:
+  actions: read
+  contents: read
+  issues: write
+  # With write_back: edits an open write-back pull request proposes are not drift.
+  pull-requests: read
+
+concurrency:
+  group: ctx-drift
+  cancel-in-progress: true
+
+jobs:
+  ctx-drift:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      # Tells ctx's telemetry this is the repo's own ctx workflow (ctx explain telemetry).
+      CTX_WORKFLOW: drift
+      DATAHUB_GMS_URL: ${{ secrets.DATAHUB_GMS_URL }}
+      DATAHUB_GMS_TOKEN: ${{ secrets.DATAHUB_GMS_TOKEN }}
+    steps:
+      - name: Needs DataHub, and no deploy running
+        id: gate
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -z "$DATAHUB_GMS_URL" ]; then
+            echo "::notice title=ctx drift::DATAHUB_GMS_URL is not set: nothing to check yet"
+            exit 0
+          fi
+          # A deploy halfway through writing would look like drift; the next hour checks again.
+          busy=$(gh run list -R "$GITHUB_REPOSITORY" --workflow ctx-deploy.yml --limit 20 --json status \
+            --jq '[.[] | select(.status != "completed")] | length' 2>/dev/null || echo 0)
+          if [ "${busy:-0}" != "0" ]; then
+            echo "::notice title=ctx drift::ctx deploy is running: checking next hour"
+            exit 0
+          fi
+          echo "ready=true" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/checkout@v5
+        if: steps.gate.outputs.ready == 'true'
+        with:
+          fetch-depth: 0
+
+      - uses: astral-sh/setup-uv@v7
+        if: steps.gate.outputs.ready == 'true'
+
+      - name: Install ctx
+        if: steps.gate.outputs.ready == 'true'
+        env:
+          CTX_INDEX_URL: ${{ vars.CTX_INDEX_URL }}
+          CTX_PLUGINS: ${{ vars.CTX_PLUGINS }}
+          CTX_INDEX_USERNAME: ${{ secrets.CTX_INDEX_USERNAME }}
+          CTX_INDEX_PASSWORD: ${{ secrets.CTX_INDEX_PASSWORD }}
+        run: |
+          # The tenant's own index (same host as DATAHUB_GMS_URL) takes the tenant's DataHub token, so a DataHub
+          # Cloud repo needs no other secret; the token never goes to any other host. CTX_INDEX_PASSWORD wins if set.
+          host() { printf '%s' "$1" | sed -E 's#^[a-zA-Z]+://##; s#[/:?].*##' | tr 'A-Z' 'a-z'; }
+          if [ -z "$CTX_INDEX_PASSWORD" ] && [ -n "$DATAHUB_GMS_TOKEN" ] && [ -n "$CTX_INDEX_URL" ] \
+             && [ "$(host "$CTX_INDEX_URL")" = "$(host "$DATAHUB_GMS_URL")" ]; then
+            export UV_INDEX_CTX_USERNAME=__token__ UV_INDEX_CTX_PASSWORD="$DATAHUB_GMS_TOKEN"
+          else
+            export UV_INDEX_CTX_USERNAME="$CTX_INDEX_USERNAME" UV_INDEX_CTX_PASSWORD="$CTX_INDEX_PASSWORD"
+          fi
+          with=()
+          for p in $CTX_PLUGINS; do with+=(--with "$p"); done
+          if [ -n "$CTX_INDEX_URL" ]; then
+            uv tool install --python 3.12 --index "ctx=$CTX_INDEX_URL" "${with[@]}" "datahub-context[deploy]{{CTX_SPEC}}"
+          else
+            uv tool install --python 3.12 "${with[@]}" "datahub-context[deploy]{{CTX_SPEC}}"
+          fi
+          ctx plugins
+
+      - name: ctx deploy --check
+        if: steps.gate.outputs.ready == 'true'
+        id: check
+        env:
+          # ctx writes the issue's body here when DataHub differs: one collapsible diff per page.
+          CTX_DRIFT_ISSUE: ${{ runner.temp }}/drift-issue.md
+          REPO_TOKEN: ${{ github.token }}
+        run: |
+          set +e
+          # DataHub's text reaches the issue only in a private repo, unless ctx.yaml says otherwise (drift_diff).
+          # An enterprise-internal repo is not private. The token goes to this one call, not to ctx or its plugins.
+          CTX_REPO_PRIVATE=$(GH_TOKEN="$REPO_TOKEN" gh api "repos/$GITHUB_REPOSITORY" --jq '.visibility == "private"' 2>/dev/null || echo unknown)
+          # With write_back, an edit an open write-back pull request proposes is not drift.
+          # The token goes to these calls, not to ctx or its plugins. They save the open pull requests from
+          # write-back branches and each one's files; ctx keeps the ones a GitHub App opened in this repo.
+          wb="$RUNNER_TEMP/write-back"
+          if err=$( {
+                mkdir -p "$wb" &&
+                GH_TOKEN="$REPO_TOKEN" gh api --paginate \
+                  "repos/$GITHUB_REPOSITORY/pulls?state=open&sort=created&direction=asc&per_page=100" \
+                  --jq '.[] | select(.head.ref == "datahub-sync-back" or (.head.ref | startswith("datahub/proposal/")))' \
+                  > "$wb/pulls.jsonl" || exit 1
+                for n in $(jq -r .number "$wb/pulls.jsonl"); do
+                  GH_TOKEN="$REPO_TOKEN" gh api --paginate "repos/$GITHUB_REPOSITORY/pulls/$n/files?per_page=100" \
+                    --jq '.[] | {filename, previous_filename}' > "$wb/$n.files.jsonl" || exit 1
+                done
+              } 2>&1 ); then
+            export CTX_WRITE_BACK_DIR="$wb"
+          else
+            export CTX_WRITE_BACK_PR_ERROR="$err"
+          fi
+          unset REPO_TOKEN
+          export CTX_REPO_PRIVATE
+          ctx deploy --repo . --check --ref "${{ github.sha }}" > "$RUNNER_TEMP/drift.txt" 2>&1
+          echo "code=$?" >> "$GITHUB_OUTPUT"
+          cat "$RUNNER_TEMP/drift.txt"
+          # Nothing was compared: "DataHub matches" would be untrue, so the issue is left alone.
+          if grep -qF "deploy is dry_run: nothing is published, nothing to compare" "$RUNNER_TEMP/drift.txt"; then
+            echo "skipped=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Track it in one issue
+        if: steps.gate.outputs.ready == 'true' && steps.check.outputs.skipped != 'true' && (steps.check.outputs.code == '0' || steps.check.outputs.code == '1')
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CODE: ${{ steps.check.outputs.code }}
+          CTX_DRIFT_ISSUE: ${{ runner.temp }}/drift-issue.md
+        run: |
+          title="DataHub differs from the repo"
+          num=$(gh issue list --state open --search "\"$title\" in:title" --json number,title \
+            --jq "map(select(.title == \"$title\")) | .[0].number // empty")
+          if [ "$CODE" = "1" ] && [ -s "$CTX_DRIFT_ISSUE" ]; then
+            cp "$CTX_DRIFT_ISSUE" "$RUNNER_TEMP/body.md"
+          elif [ "$CODE" = "1" ]; then
+            # A ctx that writes no issue body: its output, as it printed it.
+            {
+              echo "\`ctx deploy --check\` found pages in DataHub that differ from \`main\`. The next \`ctx deploy\` puts"
+              echo "the repo's version back (DataHub keeps the replaced version in each page's history). To keep a change"
+              echo "made in DataHub, put it in the repo."
+              echo
+              echo '```'
+              # An issue body holds at most 65,536 characters; the run log has the rest.
+              head -c 60000 "$RUNNER_TEMP/drift.txt"
+              [ "$(wc -c < "$RUNNER_TEMP/drift.txt")" -gt 60000 ] && echo "... (cut; the full list is in the run log)"
+              echo '```'
+              echo
+              echo "Checked $GITHUB_SHA in $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+            } > "$RUNNER_TEMP/body.md"
+          fi
+          if [ "$CODE" = "1" ]; then
+            if [ -n "$num" ]; then
+              gh issue edit "$num" --body-file "$RUNNER_TEMP/body.md"
+            else
+              gh issue create --title "$title" --body-file "$RUNNER_TEMP/body.md"
+            fi
+          elif [ -n "$num" ]; then
+            gh issue close "$num" --comment "Nothing changed in DataHub that the repo does not have (checked $GITHUB_SHA)."
+          fi
+
+      - name: Is the repo's ctx tooling current?
+        if: steps.gate.outputs.ready == 'true'
+        # A tooling check that fails (no Issues, an API error) never fails the drift check.
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # ctx status compares the workflows, agent files and profile pins with what this ctx (the newest of the
+          # release line, as CI installs it) would write. Anything but a clear answer leaves the issue as it is: a
+          # check that could not run never opens or closes it.
+          title="ctx tooling is out of date"
+          ctx status --repo . --json > "$RUNNER_TEMP/status.json" 2>/dev/null || true
+          current=$(jq -r 'if (.tooling | type) == "object" then (.tooling.current | tostring) else "" end' \
+            "$RUNNER_TEMP/status.json" 2>/dev/null || true)
+          [ "$current" = "true" ] || [ "$current" = "false" ] || exit 0
+          # A failed lookup stops here: guessing "no issue" would open a second one.
+          num=$(gh issue list --state open --search "\"$title\" in:title" --json number,title \
+            --jq "map(select(.title == \"$title\")) | .[0].number // empty")
+          if [ "$current" = "false" ]; then
+            {
+              echo "The ctx that CI installs ($(ctx --version 2>/dev/null | sed 's/^ctx, version //')) writes these differently:"
+              echo
+              jq -r '.tooling.stale[] | "- " + .' "$RUNNER_TEMP/status.json"
+              echo
+              echo "To bring the repo up to date, on a branch:"
+              echo
+              echo '```bash'
+              echo "uv tool upgrade datahub-context   # or reinstall it from your DataHub's package index"
+              echo "ctx upgrade                       # rewrites the files above; ctx upgrade --dry-run shows how"
+              echo '```'
+              echo
+              echo "Then open a pull request with the result and merge it. This issue closes on the next hourly run"
+              echo "after that."
+            } > "$RUNNER_TEMP/tooling.md"
+            if [ -n "$num" ]; then
+              # Edited only when the list or the version changed, not every hour.
+              if [ "$(gh issue view "$num" --json body --jq .body)" != "$(cat "$RUNNER_TEMP/tooling.md")" ]; then
+                gh issue edit "$num" --body-file "$RUNNER_TEMP/tooling.md"
+              fi
+            else
+              gh issue create --title "$title" --body-file "$RUNNER_TEMP/tooling.md"
+            fi
+          elif [ "$current" = "true" ] && [ -n "$num" ]; then
+            gh issue close "$num" --comment "The repo's ctx tooling is current (checked $GITHUB_SHA)."
+          fi
+
+      - name: Fail on a check that could not run
+        if: steps.gate.outputs.ready == 'true' && steps.check.outputs.code != '0' && steps.check.outputs.code != '1'
+        run: exit 1

@@ -1,0 +1,709 @@
+$ ctx new guide lock-probe-guide --domain sales --covers table:db.s.lock_probe
+exit 0
+created domains/sales/guides/lock-probe-guide.md
+todo: write it (domains/sales/guides/lock-probe-guide.md)
+next: ctx check
+
+=== added domains/index.md
+# Subdirectories
+
+* [sales](sales/index.md)
+
+=== added domains/sales/guides/lock-probe-guide.md
+---
+id: guide:lock-probe-guide
+type: Guide
+title: Lock probe guide
+description: How to answer questions about lock probe guide.
+domain: domain:sales
+covers:
+- table:db.s.lock_probe
+---
+
+# Lock probe guide
+
+<!-- One question this guide answers, and when an agent should use it. -->
+
+## Rules
+
+<!-- What to do, one command per line: which table, which filter, which join. -->
+
+## Cautions
+
+<!-- A command, then the wrong result it prevents. -->
+
+=== changed domains/sales/index.md
+# Subdirectories
+
+* [decisions](decisions/)
+* [guides](guides/)
+* [tables](tables/)
+
+=== added index.md
+---
+okf_version: "0.2"
+---
+
+# Other
+
+* [README](README.md)
+
+# Subdirectories
+
+* [domains](domains/index.md)
+* [shared](shared/index.md)
+
+=== added shared/index.md
+# Subdirectories
+
+* [routing](routing/)
+
+$ ctx new table db.s.lock_probe --domain sales --grain one row per probe
+exit 0
+created domains/sales/tables/db.s.lock_probe.md
+todo: write it (domains/sales/tables/db.s.lock_probe.md)
+next: ctx check
+
+=== added domains/index.md
+# Subdirectories
+
+* [sales](sales/index.md)
+
+=== changed domains/sales/index.md
+# Subdirectories
+
+* [decisions](decisions/)
+* [guides](guides/)
+* [tables](tables/)
+
+=== added domains/sales/tables/db.s.lock_probe.md
+---
+id: table:db.s.lock_probe
+type: Table
+title: lock_probe
+domain: domain:sales
+grain: one row per probe
+hygiene_filter: []
+required_filters: []
+join_keys: []
+---
+
+# lock_probe
+
+<!-- What one row is, what the table is for, and what it is not for. -->
+
+## Gotchas
+
+<!-- Filters an agent must apply, columns that mislead, known gaps. -->
+
+=== added index.md
+---
+okf_version: "0.2"
+---
+
+# Other
+
+* [README](README.md)
+
+# Subdirectories
+
+* [domains](domains/index.md)
+* [shared](shared/index.md)
+
+=== added shared/index.md
+# Subdirectories
+
+* [routing](routing/)
+
+$ ctx new eval lock-probe-eval --domain sales --covers table:db.s.lock_probe --question How many probes ran?
+exit 0
+created domains/sales/evals/lock-probe-eval.yaml
+todo: write it (domains/sales/evals/lock-probe-eval.yaml)
+next: ctx check
+
+=== added domains/index.md
+# Subdirectories
+
+* [sales](sales/index.md)
+
+=== added domains/sales/evals/lock-probe-eval.yaml
+apiVersion: "1.0"
+kind: Eval
+id: eval:lock-probe-eval
+# tier: candidate reports its result on pull requests but never blocks a merge.
+# To make it block, set tier: locked; it blocks once it has an owner: its folder's CODEOWNERS team (leave TODO(owner) as it is), or its own in owners.
+tier: candidate
+owners:
+- TODO(owner)
+question: How many probes ran?
+covers:
+- table:db.s.lock_probe
+grading: query
+# The SQL that answers the question. The grader compares the agent's query to it; it is not run.
+reference_query: |
+  -- Replace this line with the SQL.
+
+=== changed domains/sales/index.md
+# Subdirectories
+
+* [decisions](decisions/)
+* [evals](evals/)
+* [guides](guides/)
+* [tables](tables/)
+
+=== added index.md
+---
+okf_version: "0.2"
+---
+
+# Other
+
+* [README](README.md)
+
+# Subdirectories
+
+* [domains](domains/index.md)
+* [shared](shared/index.md)
+
+=== added shared/index.md
+# Subdirectories
+
+* [routing](routing/)
+
+$ ctx new eval lock-probe-answer --domain sales --covers table:db.s.lock_probe --grading answer --question Who owns it?
+exit 0
+created domains/sales/evals/lock-probe-answer.yaml
+todo: write it (domains/sales/evals/lock-probe-answer.yaml)
+next: ctx check
+
+=== added domains/index.md
+# Subdirectories
+
+* [sales](sales/index.md)
+
+=== added domains/sales/evals/lock-probe-answer.yaml
+apiVersion: "1.0"
+kind: Eval
+id: eval:lock-probe-answer
+# tier: candidate reports its result on pull requests but never blocks a merge.
+# To make it block, set tier: locked; it blocks once it has an owner: its folder's CODEOWNERS team (leave TODO(owner) as it is), or its own in owners.
+tier: candidate
+owners:
+- TODO(owner)
+question: Who owns it?
+covers:
+- table:db.s.lock_probe
+grading: answer
+# The answer a correct response gives, in words. The grader compares the agent's answer to it.
+reference_answer: TODO(answer)
+# The date reference_answer was true. Answers about your data change; this says when this one held.
+snapshot_date: <TODAY>
+
+=== changed domains/sales/index.md
+# Subdirectories
+
+* [decisions](decisions/)
+* [evals](evals/)
+* [guides](guides/)
+* [tables](tables/)
+
+=== added index.md
+---
+okf_version: "0.2"
+---
+
+# Other
+
+* [README](README.md)
+
+# Subdirectories
+
+* [domains](domains/index.md)
+* [shared](shared/index.md)
+
+=== added shared/index.md
+# Subdirectories
+
+* [routing](routing/)
+
+$ ctx new decision lock-probe-decision --domain sales
+exit 0
+created domains/sales/decisions/lock-probe-decision.md
+todo: write it (domains/sales/decisions/lock-probe-decision.md)
+next: ctx check
+
+=== added domains/index.md
+# Subdirectories
+
+* [sales](sales/index.md)
+
+=== added domains/sales/decisions/lock-probe-decision.md
+---
+id: decision:lock-probe-decision
+type: Decision
+title: Lock probe decision
+decision_status: proposed
+domain: domain:sales
+---
+
+# Lock probe decision
+
+## Context
+
+<!-- What forced a decision. -->
+
+## Decision
+
+<!-- What we decided, in one or two sentences. -->
+
+## Consequences
+
+<!-- What this binds pages and agents to. -->
+
+=== changed domains/sales/index.md
+# Subdirectories
+
+* [decisions](decisions/)
+* [guides](guides/)
+* [tables](tables/)
+
+=== added index.md
+---
+okf_version: "0.2"
+---
+
+# Other
+
+* [README](README.md)
+
+# Subdirectories
+
+* [domains](domains/index.md)
+* [shared](shared/index.md)
+
+=== added shared/index.md
+# Subdirectories
+
+* [routing](routing/)
+
+$ ctx new runbook lock-probe-runbook
+exit 0
+created runbooks/lock-probe-runbook.md
+todo: write it (runbooks/lock-probe-runbook.md)
+next: ctx check
+
+=== added domains/index.md
+# Subdirectories
+
+* [sales](sales/index.md)
+
+=== changed domains/sales/index.md
+# Subdirectories
+
+* [decisions](decisions/)
+* [guides](guides/)
+* [tables](tables/)
+
+=== added index.md
+---
+okf_version: "0.2"
+---
+
+# Other
+
+* [README](README.md)
+
+# Subdirectories
+
+* [domains](domains/index.md)
+* [runbooks](runbooks/index.md)
+* [shared](shared/index.md)
+
+=== added runbooks/index.md
+# Runbook
+
+* [Lock probe runbook](lock-probe-runbook.md)
+
+=== added runbooks/lock-probe-runbook.md
+---
+id: runbook:lock-probe-runbook
+type: Runbook
+title: Lock probe runbook
+---
+
+# Lock probe runbook
+
+## How it works
+
+<!-- The system or process, briefly. -->
+
+## Steps
+
+<!-- Numbered steps to diagnose or operate it. -->
+
+=== added shared/index.md
+# Subdirectories
+
+* [routing](routing/)
+
+$ ctx new routing lock-probe-routing
+exit 0
+created shared/routing/lock-probe-routing.md
+todo: write it (shared/routing/lock-probe-routing.md)
+next: ctx check
+
+=== added domains/index.md
+# Subdirectories
+
+* [sales](sales/index.md)
+
+=== changed domains/sales/index.md
+# Subdirectories
+
+* [decisions](decisions/)
+* [guides](guides/)
+* [tables](tables/)
+
+=== added index.md
+---
+okf_version: "0.2"
+---
+
+# Other
+
+* [README](README.md)
+
+# Subdirectories
+
+* [domains](domains/index.md)
+* [shared](shared/index.md)
+
+=== added shared/index.md
+# Subdirectories
+
+* [routing](routing/)
+
+=== added shared/routing/lock-probe-routing.md
+---
+id: routing:lock-probe-routing
+type: Routing
+title: Lock probe routing
+description: Where to look for lock probe routing.
+---
+
+# Lock probe routing
+
+<!-- Where an agent should look first for this kind of question, and when to escalate. -->
+
+$ ctx new policy lock-probe-policy --covers table:db.s.lock_probe
+exit 0
+created shared/policies/lock-probe-policy.md
+todo: write it (shared/policies/lock-probe-policy.md)
+next: ctx check
+
+=== added domains/index.md
+# Subdirectories
+
+* [sales](sales/index.md)
+
+=== changed domains/sales/index.md
+# Subdirectories
+
+* [decisions](decisions/)
+* [guides](guides/)
+* [tables](tables/)
+
+=== added index.md
+---
+okf_version: "0.2"
+---
+
+# Other
+
+* [README](README.md)
+
+# Subdirectories
+
+* [domains](domains/index.md)
+* [shared](shared/index.md)
+
+=== added shared/index.md
+# Subdirectories
+
+* [policies](policies/)
+* [routing](routing/)
+
+=== added shared/policies/lock-probe-policy.md
+---
+id: policy:lock-probe-policy
+type: Policy
+title: Lock probe policy
+description: What lock probe policy requires.
+owners:
+- TODO(owner)
+applies_to:
+- table:db.s.lock_probe
+policy_status: proposed
+---
+
+# Lock probe policy
+
+<!-- What the policy governs and why it exists. -->
+
+## Rules
+
+<!-- One per line: "must" or "must not", then the reason where it is not obvious. -->
+
+$ ctx new metric lock_probe_metric --domain sales --title Lock probe metric
+exit 0
+created domains/sales/semantic/sales.yaml
+todo: write the expression of metric:sales.lock_probe_metric and the dataset's source (database.schema.table) and its name (NEW001 until you do; ctx deploy publishes the metric once its expression is written); replace TODO(owner) in its DATAHUB extension with a real owner
+next: ctx check
+
+=== added domains/index.md
+# Subdirectories
+
+* [sales](sales/index.md)
+
+=== changed domains/sales/index.md
+# Subdirectories
+
+* [decisions](decisions/)
+* [guides](guides/)
+* [semantic](semantic/)
+* [tables](tables/)
+
+=== added domains/sales/semantic/sales.yaml
+# An Apache Ossie 0.3.0.dev0 semantic model. ctx check validates it; ctx deploy publishes it
+# as a DataHub Semantic Model and each metric as a DataHub Metric.
+version: "0.3.0.dev0"
+name: sales
+datasets:
+  # One per table the metrics read: source is the table's database.schema.table, linked to its DataHub
+  # dataset through sync.table_dataset_urn in ctx.yaml.
+  - name: main
+    source: TODO(database.schema.table)
+    # Its metrics: each reads this table alone. One that combines datasets goes under the model's
+    # metrics:, reading fields the datasets declare.
+    metrics:
+      - name: lock_probe_metric
+        # The measure: an aggregate over this dataset's rows, its table's columns named source.<column>, such as
+        # COUNT(DISTINCT source.account_id). A worked query belongs in ai_context.examples.
+        expression:
+          sql: TODO(expression)
+        nonportable_extensions:
+          # What DataHub needs and Ossie does not model: display_name, owners, glossary_terms, upstream_datasets.
+          - vendor_name: DATAHUB
+            data:
+              display_name: Lock probe metric
+              owners: [TODO(owner)]
+
+=== added index.md
+---
+okf_version: "0.2"
+---
+
+# Other
+
+* [README](README.md)
+
+# Subdirectories
+
+* [domains](domains/index.md)
+* [shared](shared/index.md)
+
+=== added shared/index.md
+# Subdirectories
+
+* [routing](routing/)
+
+$ ctx new metric lock_probe_inline --domain sales --inline --covers table:db.s.lock_probe
+exit 0
+created domains/sales/guides/lock-probe-inline.md
+todo: write the expression of metric:sales.lock_probe_inline and the page (NEW001 until you do; ctx deploy publishes the metric once its expression is written)
+next: ctx check
+
+=== added domains/index.md
+# Subdirectories
+
+* [sales](sales/index.md)
+
+=== added domains/sales/guides/lock-probe-inline.md
+---
+id: guide:lock-probe-inline
+type: Guide
+title: Lock probe inline
+description: What lock probe inline measures, and how to compute it.
+domain: domain:sales
+covers:
+- table:db.s.lock_probe
+defines:
+- metric:sales.lock_probe_inline
+metric:
+  name: lock_probe_inline
+  expression:
+    sql: TODO(expression)
+---
+
+# Lock probe inline
+
+<!-- What the metric measures, in a sentence or two. DataHub shows it as the metric's description. -->
+
+## Rules
+
+<!-- How to compute it right: which events or rows count, which filters always apply. -->
+
+## Cautions
+
+<!-- A command, then the wrong number it prevents. -->
+
+=== changed domains/sales/index.md
+# Subdirectories
+
+* [decisions](decisions/)
+* [guides](guides/)
+* [tables](tables/)
+
+=== added index.md
+---
+okf_version: "0.2"
+---
+
+# Other
+
+* [README](README.md)
+
+# Subdirectories
+
+* [domains](domains/index.md)
+* [shared](shared/index.md)
+
+=== added shared/index.md
+# Subdirectories
+
+* [routing](routing/)
+
+$ ctx new semantic-model lock_probe_model --domain sales --metric lock_probe_first --covers table:db.s.lock_probe
+exit 0
+created domains/sales/semantic/lock_probe_model.yaml
+todo: write the expression of metric:sales.lock_probe_first (NEW001 until you do; ctx deploy publishes the metric once its expression is written); replace TODO(owner) in its DATAHUB extension with a real owner
+next: ctx check
+
+=== added domains/index.md
+# Subdirectories
+
+* [sales](sales/index.md)
+
+=== changed domains/sales/index.md
+# Subdirectories
+
+* [decisions](decisions/)
+* [guides](guides/)
+* [semantic](semantic/)
+* [tables](tables/)
+
+=== added domains/sales/semantic/lock_probe_model.yaml
+# An Apache Ossie 0.3.0.dev0 semantic model. ctx check validates it; ctx deploy publishes it
+# as a DataHub Semantic Model and each metric as a DataHub Metric.
+version: "0.3.0.dev0"
+name: lock_probe_model
+datasets:
+  # One per table the metrics read: source is the table's database.schema.table, linked to its DataHub
+  # dataset through sync.table_dataset_urn in ctx.yaml.
+  - name: lock_probe
+    source: db.s.lock_probe
+    # Its metrics: each reads this table alone. One that combines datasets goes under the model's
+    # metrics:, reading fields the datasets declare.
+    metrics:
+      - name: lock_probe_first
+        # The measure: an aggregate over this dataset's rows, its table's columns named source.<column>, such as
+        # COUNT(DISTINCT source.account_id). A worked query belongs in ai_context.examples.
+        expression:
+          sql: TODO(expression)
+        nonportable_extensions:
+          # What DataHub needs and Ossie does not model: display_name, owners, glossary_terms, upstream_datasets.
+          - vendor_name: DATAHUB
+            data:
+              display_name: Lock probe first
+              owners: [TODO(owner)]
+
+=== added index.md
+---
+okf_version: "0.2"
+---
+
+# Other
+
+* [README](README.md)
+
+# Subdirectories
+
+* [domains](domains/index.md)
+* [shared](shared/index.md)
+
+=== added shared/index.md
+# Subdirectories
+
+* [routing](routing/)
+
+$ ctx new skill lock-probe-skill --domain sales
+exit 0
+created domains/sales/skills/lock-probe-skill/SKILL.md
+todo: write the description (what the skill does and when to use it) and the steps; name the guides, metrics and tables that hold the facts it uses, never copy them (ctx explain skills)
+next: ctx check
+
+=== added domains/index.md
+# Subdirectories
+
+* [sales](sales/index.md)
+
+=== changed domains/sales/index.md
+# Skill
+
+* [lock-probe-skill](skills/lock-probe-skill/SKILL.md) - TODO(description): what this skill does, and when an agent should use it.
+
+# Subdirectories
+
+* [decisions](decisions/)
+* [guides](guides/)
+* [skills](skills/)
+* [tables](tables/)
+
+=== added domains/sales/skills/lock-probe-skill/SKILL.md
+---
+name: lock-probe-skill
+description: 'TODO(description): what this skill does, and when an agent should use it.'
+---
+
+# Lock probe skill
+
+<!-- What this skill produces (a report, a query run, a file, a pull request) and when an agent uses it. -->
+
+## Steps
+
+<!-- Numbered steps the agent takes, naming the tools it calls. -->
+
+## Facts it uses
+
+<!-- The guides, metrics and tables that hold the facts this procedure needs (guide:<slug>, metric:<d>.<slug>,
+table:<db.schema.table>), and where the agent reads them. Name them; never copy a definition or its SQL here:
+each fact has one home. -->
+
+=== added index.md
+---
+okf_version: "0.2"
+---
+
+# Other
+
+* [README](README.md)
+
+# Subdirectories
+
+* [domains](domains/index.md)
+* [shared](shared/index.md)
+
+=== added shared/index.md
+# Subdirectories
+
+* [routing](routing/)

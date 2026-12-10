@@ -1,0 +1,109 @@
+{
+  "codeowners": [],
+  "codeowners_file": null,
+  "codeowners_url": null,
+  "docs": {
+    "domains/sales/decisions/stage-names.md": {
+      "domain": null,
+      "identity": "",
+      "lifecycle": {
+        "covering": [],
+        "held": null,
+        "on_content_change": "flag",
+        "requires": [
+          "human_verified"
+        ],
+        "stamp": null,
+        "stamp_covers": false,
+        "stamped": false,
+        "status": "accepted",
+        "uncovered": null
+      },
+      "owners": [],
+      "related_assets": [],
+      "related_documents": [],
+      "terms": [],
+      "urn": "urn:li:document:github.example-org.context.domains.sales.decisions.stage-names-4df088042a62376c"
+    },
+    "domains/sales/guides/pipeline.md": {
+      "domain": null,
+      "identity": "",
+      "lifecycle": {
+        "covering": [],
+        "held": null,
+        "on_content_change": "flag",
+        "requires": [
+          "human_verified"
+        ],
+        "stamp": null,
+        "stamp_covers": false,
+        "stamped": false,
+        "status": "stable",
+        "uncovered": null
+      },
+      "owners": [],
+      "related_assets": [],
+      "related_documents": [],
+      "terms": [],
+      "urn": "urn:li:document:github.example-org.context.domains.sales.guides.pipeline-dde280c3d1c10fdf"
+    },
+    "domains/sales/tables/db.s.opps.md": {
+      "domain": null,
+      "identity": "",
+      "lifecycle": {
+        "covering": [],
+        "held": null,
+        "on_content_change": "flag",
+        "requires": [
+          "human_verified"
+        ],
+        "stamp": null,
+        "stamp_covers": false,
+        "stamped": false,
+        "status": "curated",
+        "uncovered": null
+      },
+      "owners": [],
+      "related_assets": [
+        "urn:li:dataset:(urn:li:dataPlatform:snowflake,db.s.opps,PROD)"
+      ],
+      "related_documents": [],
+      "terms": [],
+      "urn": "urn:li:document:github.example-org.context.domains.sales.tables.db.s.opps-4da960cfb0c21b04"
+    },
+    "shared/routing/crm.md": {
+      "domain": null,
+      "identity": "",
+      "lifecycle": {
+        "covering": [],
+        "held": null,
+        "on_content_change": "flag",
+        "requires": [
+          "human_verified"
+        ],
+        "stamp": null,
+        "stamp_covers": false,
+        "stamped": false,
+        "status": "stable",
+        "uncovered": null
+      },
+      "owners": [],
+      "related_assets": [],
+      "related_documents": [],
+      "terms": [],
+      "urn": "urn:li:document:github.example-org.context.shared.routing.crm-dbeff29825ba8ff6"
+    }
+  },
+  "github_owners": {},
+  "metrics": [],
+  "models": [],
+  "owners": {},
+  "self_links": {},
+  "table_links": {
+    "table:db.s.opps": "urn:li:dataset:(urn:li:dataPlatform:snowflake,db.s.opps,PROD)"
+  },
+  "table_template": true,
+  "unresolved": [
+    "domain:sales (no DataHub domain in .ctx/datahub.yaml; ctx reconcile --write links it)"
+  ]
+}

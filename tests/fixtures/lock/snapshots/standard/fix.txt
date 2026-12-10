@@ -1,0 +1,9 @@
+$ ctx check --fix
+exit 0
+warning NEW001 Not written yet (2)
+  runbooks/events-late.md  the page has headings but no content yet
+  shared/policies/pii-handling.md  the page has headings but no content yet
+  why: ctx explain NEW001
+✓ 8 pages, 3 metrics, 2 semantic models, 1 skill, 2 evals: 0 errors, 2 warnings
+
+(no change)

@@ -1,0 +1,226 @@
+exit 1
+{
+  "codeowners_placeholders": [],
+  "command": "check",
+  "findings": [
+    {
+      "docs": "ctx explain PRF001",
+      "fix": {
+        "cmd": "ctx upgrade",
+        "safe": false
+      },
+      "level": "error",
+      "line": 1,
+      "message": "profile.osi: OSI is now Apache Ossie; use `ossie: 0.3.0.dev0` (`ctx migrate okf` does this)",
+      "path": "ctx.yaml",
+      "rule": "PRF001"
+    },
+    {
+      "docs": "ctx explain PRF003",
+      "fix": {
+        "cmd": "ctx upgrade",
+        "safe": false
+      },
+      "level": "warning",
+      "line": 1,
+      "message": "profile 0.6; this ctx writes 0.8",
+      "path": "ctx.yaml",
+      "rule": "PRF003"
+    },
+    {
+      "docs": "ctx explain OKF001",
+      "fix": null,
+      "level": "error",
+      "line": null,
+      "message": "no frontmatter; every concept needs at least `type` (OKF \u00a74.1): a README takes `type: Readme`; add it, then run `ctx check --fix` to refresh the listings",
+      "path": "README.md",
+      "rule": "OKF001"
+    },
+    {
+      "docs": "ctx explain OKF005",
+      "fix": {
+        "cmd": "ctx upgrade",
+        "safe": false
+      },
+      "level": "error",
+      "line": 5,
+      "message": "status: 'accepted' is not an OKF lifecycle status (draft, stable, deprecated)",
+      "path": "domains/sales/decisions/stage-names.md",
+      "rule": "OKF005"
+    },
+    {
+      "docs": "ctx explain OKF004",
+      "fix": {
+        "cmd": "ctx upgrade",
+        "safe": false
+      },
+      "level": "error",
+      "line": null,
+      "message": "index.md is reserved for a listing and takes no frontmatter (OKF \u00a78, \u00a79); move the concept to its own file in domains/sales/ (`ctx migrate okf` does this)",
+      "path": "domains/sales/index.md",
+      "rule": "OKF004"
+    },
+    {
+      "docs": "ctx explain OKF005",
+      "fix": {
+        "cmd": "ctx upgrade",
+        "safe": false
+      },
+      "level": "error",
+      "line": 5,
+      "message": "status: 'curated' is not an OKF lifecycle status (draft, stable, deprecated)",
+      "path": "domains/sales/tables/db.s.opps.md",
+      "rule": "OKF005"
+    },
+    {
+      "docs": "ctx explain IDX001",
+      "fix": {
+        "cmd": "ctx check --fix",
+        "safe": true
+      },
+      "level": "error",
+      "line": null,
+      "message": "missing",
+      "path": "index.md",
+      "rule": "IDX001"
+    },
+    {
+      "docs": "ctx explain IDX001",
+      "fix": {
+        "cmd": "ctx check --fix",
+        "safe": true
+      },
+      "level": "error",
+      "line": null,
+      "message": "missing",
+      "path": "domains/index.md",
+      "rule": "IDX001"
+    },
+    {
+      "docs": "ctx explain IDX001",
+      "fix": {
+        "cmd": "ctx check --fix",
+        "safe": true
+      },
+      "level": "error",
+      "line": null,
+      "message": "out of date with the pages it lists",
+      "path": "domains/sales/index.md",
+      "rule": "IDX001"
+    },
+    {
+      "docs": "ctx explain IDX001",
+      "fix": {
+        "cmd": "ctx check --fix",
+        "safe": true
+      },
+      "level": "error",
+      "line": null,
+      "message": "missing",
+      "path": "shared/index.md",
+      "rule": "IDX001"
+    },
+    {
+      "docs": "ctx explain SCH001",
+      "fix": null,
+      "level": "error",
+      "line": 5,
+      "message": "status: 'accepted' is not one of ['draft', 'stable', 'deprecated']",
+      "path": "domains/sales/decisions/stage-names.md",
+      "rule": "SCH001"
+    },
+    {
+      "docs": "ctx explain SCH001",
+      "fix": null,
+      "level": "error",
+      "line": null,
+      "message": "a Guide page needs `title:`; add it to the frontmatter (its display name)",
+      "path": "domains/sales/guides/pipeline.md",
+      "rule": "SCH001"
+    },
+    {
+      "docs": "ctx explain SCH001",
+      "fix": null,
+      "level": "error",
+      "line": null,
+      "message": "a Table page needs `domain:`; add it to the frontmatter (the domain it belongs to, e.g. `domain: sales`; ctx.yaml `domains:` lists them)",
+      "path": "domains/sales/tables/db.s.opps.md",
+      "rule": "SCH001"
+    },
+    {
+      "docs": "ctx explain SCH001",
+      "fix": null,
+      "level": "error",
+      "line": 5,
+      "message": "status: 'curated' is not one of ['draft', 'stable', 'deprecated']",
+      "path": "domains/sales/tables/db.s.opps.md",
+      "rule": "SCH001"
+    },
+    {
+      "docs": "ctx explain SCH001",
+      "fix": null,
+      "level": "error",
+      "line": 5,
+      "message": "status: 'curated' is not one of ['draft', 'stable', 'deprecated']",
+      "path": "domains/sales/tables/db.s.opps.md",
+      "rule": "SCH001"
+    },
+    {
+      "docs": "ctx explain SCH001",
+      "fix": null,
+      "level": "error",
+      "line": null,
+      "message": "a Routing page needs `title:`; add it to the frontmatter (its display name)",
+      "path": "shared/routing/crm.md",
+      "rule": "SCH001"
+    },
+    {
+      "docs": "ctx explain SCH001",
+      "fix": null,
+      "level": "error",
+      "line": null,
+      "message": "a Routing page needs `description:`; add it to the frontmatter (one line: which question the page answers)",
+      "path": "shared/routing/crm.md",
+      "rule": "SCH001"
+    },
+    {
+      "docs": "ctx explain LIF001",
+      "fix": null,
+      "level": "warning",
+      "line": 15,
+      "message": "lifecycle.certification.from_verified is deprecated: write requires: [human_verified] instead (ctx upgrade rewrites it)",
+      "path": "ctx.yaml",
+      "rule": "LIF001"
+    }
+  ],
+  "fixed": [],
+  "held_back": [],
+  "in_place": [],
+  "moved": [],
+  "next": [
+    "ctx check --fix",
+    "ctx upgrade"
+  ],
+  "not_moved": [],
+  "ok": false,
+  "rules": {
+    "active": 60,
+    "presets": [
+      "all"
+    ],
+    "source": "ctx.yaml"
+  },
+  "schema": "ctx/v1",
+  "summary": {
+    "contracts": 0,
+    "errors": 16,
+    "evals": 0,
+    "ignored": 0,
+    "metrics": 0,
+    "pages": 4,
+    "semantic_models": 0,
+    "skills": 0,
+    "warnings": 2
+  },
+  "todo": []
+}

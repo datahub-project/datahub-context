@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "routing frontmatter",
+  "type": "object",
+  "required": [
+    "id",
+    "type",
+    "title",
+    "description"
+  ],
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "Display name (OKF `title`)."
+    },
+    "type": {
+      "const": "Routing"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^routing:"
+    },
+    "description": {
+      "type": "string"
+    },
+    "domain": {
+      "type": "string",
+      "pattern": "^domain:"
+    }
+  }
+}

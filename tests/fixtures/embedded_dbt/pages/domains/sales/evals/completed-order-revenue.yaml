@@ -1,0 +1,12 @@
+apiVersion: "1.0"
+kind: Eval
+id: eval:completed-order-revenue
+tier: candidate
+question: What was total revenue from completed orders?
+covers:
+- table:jaffle_shop.main.orders
+grading: query
+reference_answer: |
+  select sum(amount) as revenue
+  from jaffle_shop.main.orders
+  where status = 'completed'

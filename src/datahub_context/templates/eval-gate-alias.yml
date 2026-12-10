@@ -1,0 +1,16 @@
+
+  # Temporary, added by `ctx upgrade`: branch protection set up by an earlier ctx requires a check named eval-gate.
+  # It passes exactly when ctx-test does. `ctx upgrade --github` switches protection to ctx-check and ctx-test and
+  # then removes this job; without admin rights, change the required checks in the repo's branch settings.
+  eval-gate:
+    needs: ctx-test
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Same result as ctx-test
+        run: |
+          case "${{ needs.ctx-test.result }}" in
+            success|skipped) echo "ctx-test: ${{ needs.ctx-test.result }}" ;;
+            *) echo "ctx-test: ${{ needs.ctx-test.result }}"; exit 1 ;;
+          esac

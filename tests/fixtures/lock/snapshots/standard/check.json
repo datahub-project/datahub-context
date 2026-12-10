@@ -1,0 +1,52 @@
+exit 0
+{
+  "codeowners_placeholders": [],
+  "command": "check",
+  "findings": [
+    {
+      "docs": "ctx explain NEW001",
+      "fix": null,
+      "level": "warning",
+      "line": null,
+      "message": "the page has headings but no content yet",
+      "path": "runbooks/events-late.md",
+      "rule": "NEW001"
+    },
+    {
+      "docs": "ctx explain NEW001",
+      "fix": null,
+      "level": "warning",
+      "line": null,
+      "message": "the page has headings but no content yet",
+      "path": "shared/policies/pii-handling.md",
+      "rule": "NEW001"
+    }
+  ],
+  "fixed": [],
+  "held_back": [],
+  "in_place": [],
+  "moved": [],
+  "next": [],
+  "not_moved": [],
+  "ok": true,
+  "rules": {
+    "active": 43,
+    "presets": [
+      "recommended-2026.11"
+    ],
+    "source": "ctx.yaml"
+  },
+  "schema": "ctx/v1",
+  "summary": {
+    "contracts": 0,
+    "errors": 0,
+    "evals": 2,
+    "ignored": 0,
+    "metrics": 3,
+    "pages": 8,
+    "semantic_models": 2,
+    "skills": 1,
+    "warnings": 2
+  },
+  "todo": []
+}

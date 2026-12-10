@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "eval",
+  "type": "object",
+  "required": [
+    "id",
+    "tier",
+    "question",
+    "grading"
+  ],
+  "properties": {
+    "tier": {
+      "enum": [
+        "locked",
+        "candidate",
+        "retired"
+      ]
+    },
+    "grading": {
+      "enum": [
+        "query",
+        "number",
+        "both",
+        "answer",
+        "judge_only"
+      ]
+    },
+    "covers": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^(table|guide|runbook|routing|decision|policy|metric|segment|entity):"
+      }
+    },
+    "suggested_domain": {
+      "type": "object",
+      "required": [
+        "domain"
+      ],
+      "properties": {
+        "domain": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^domain:"
+        },
+        "by": {
+          "type": "string"
+        },
+        "reason": {
+          "type": "string"
+        }
+      }
+    },
+    "stable_source": {
+      "type": "string",
+      "pattern": "^table:"
+    },
+    "gate": {
+      "enum": [
+        "shared",
+        "domain"
+      ]
+    },
+    "owners": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "ctx_ignore": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Z]{3}[0-9]{3}$"
+      },
+      "description": "Rules `ctx check` does not report for this file (ids from `ctx explain`). Say why in the PR."
+    }
+  }
+}

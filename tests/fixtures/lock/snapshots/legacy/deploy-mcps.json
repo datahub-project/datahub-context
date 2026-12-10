@@ -1,0 +1,1214 @@
+[
+  {
+    "aspect": {
+      "json": {
+        "instance": "urn:li:dataPlatformInstance:(urn:li:dataPlatform:github,example-org/context)",
+        "platform": "urn:li:dataPlatform:github"
+      }
+    },
+    "aspectName": "dataPlatformInstance",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context._repo-53c606de143d373b"
+  },
+  {
+    "aspect": {
+      "json": {
+        "contents": {
+          "text": ""
+        },
+        "created": {
+          "actor": "urn:li:corpuser:__ingestion",
+          "time": "<NOW>"
+        },
+        "customProperties": {
+          "ctx_published_hash": "ddea2668b91282208d12e575a2d4350fedbf4dbc2b6556dc25a085ba816e6e1d",
+          "github_branch": "main",
+          "github_repo": "example-org/context",
+          "import_source": "github",
+          "import_source_id": "github.example-org.context._repo",
+          "is_repo_root_document": "true"
+        },
+        "lastModified": {
+          "actor": "urn:li:corpuser:__ingestion",
+          "time": "<NOW>"
+        },
+        "source": {
+          "externalId": "example-org/context",
+          "externalUrl": "https://github.com/example-org/context/blob/main/",
+          "sourceType": "EXTERNAL"
+        },
+        "status": {
+          "state": "PUBLISHED"
+        },
+        "title": "context"
+      }
+    },
+    "aspectName": "documentInfo",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context._repo-53c606de143d373b"
+  },
+  {
+    "aspect": {
+      "json": {
+        "removed": false
+      }
+    },
+    "aspectName": "status",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context._repo-53c606de143d373b"
+  },
+  {
+    "aspect": {
+      "json": {
+        "path": [
+          {
+            "id": "context",
+            "urn": "urn:li:document:github.example-org.context._repo-53c606de143d373b"
+          }
+        ]
+      }
+    },
+    "aspectName": "browsePathsV2",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.domains._dir-ff4547078f7a01ec"
+  },
+  {
+    "aspect": {
+      "json": {
+        "instance": "urn:li:dataPlatformInstance:(urn:li:dataPlatform:github,example-org/context)",
+        "platform": "urn:li:dataPlatform:github"
+      }
+    },
+    "aspectName": "dataPlatformInstance",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.domains._dir-ff4547078f7a01ec"
+  },
+  {
+    "aspect": {
+      "json": {
+        "contents": {
+          "text": ""
+        },
+        "created": {
+          "actor": "urn:li:corpuser:__ingestion",
+          "time": "<NOW>"
+        },
+        "customProperties": {
+          "ctx_published_hash": "f7c61657a9b1e76dd1a117a803df805108d7b05a8a04735634e2a3b6e05cbd41",
+          "github_branch": "main",
+          "github_directory_path": "domains",
+          "github_repo": "example-org/context",
+          "import_source": "github",
+          "import_source_id": "github.example-org.context.domains._dir",
+          "is_folder_document": "true"
+        },
+        "lastModified": {
+          "actor": "urn:li:corpuser:__ingestion",
+          "time": "<NOW>"
+        },
+        "parentDocument": {
+          "document": "urn:li:document:github.example-org.context._repo-53c606de143d373b"
+        },
+        "source": {
+          "externalId": "domains",
+          "externalUrl": "https://github.com/example-org/context/blob/main/domains",
+          "sourceType": "EXTERNAL"
+        },
+        "status": {
+          "state": "PUBLISHED"
+        },
+        "title": "domains"
+      }
+    },
+    "aspectName": "documentInfo",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.domains._dir-ff4547078f7a01ec"
+  },
+  {
+    "aspect": {
+      "json": {
+        "removed": false
+      }
+    },
+    "aspectName": "status",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.domains._dir-ff4547078f7a01ec"
+  },
+  {
+    "aspect": {
+      "json": {
+        "path": [
+          {
+            "id": "context",
+            "urn": "urn:li:document:github.example-org.context._repo-53c606de143d373b"
+          },
+          {
+            "id": "domains",
+            "urn": "urn:li:document:github.example-org.context.domains._dir-ff4547078f7a01ec"
+          }
+        ]
+      }
+    },
+    "aspectName": "browsePathsV2",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.domains.sales._dir-9aedb704ab0bfc32"
+  },
+  {
+    "aspect": {
+      "json": {
+        "instance": "urn:li:dataPlatformInstance:(urn:li:dataPlatform:github,example-org/context)",
+        "platform": "urn:li:dataPlatform:github"
+      }
+    },
+    "aspectName": "dataPlatformInstance",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.domains.sales._dir-9aedb704ab0bfc32"
+  },
+  {
+    "aspect": {
+      "json": {
+        "contents": {
+          "text": ""
+        },
+        "created": {
+          "actor": "urn:li:corpuser:__ingestion",
+          "time": "<NOW>"
+        },
+        "customProperties": {
+          "ctx_published_hash": "7a4a6e696b6a8069671f4e5103dee0d2ac6be12f0a67e08d3a8dc61db73b3286",
+          "github_branch": "main",
+          "github_directory_path": "domains/sales",
+          "github_repo": "example-org/context",
+          "import_source": "github",
+          "import_source_id": "github.example-org.context.domains.sales._dir",
+          "is_folder_document": "true"
+        },
+        "lastModified": {
+          "actor": "urn:li:corpuser:__ingestion",
+          "time": "<NOW>"
+        },
+        "parentDocument": {
+          "document": "urn:li:document:github.example-org.context.domains._dir-ff4547078f7a01ec"
+        },
+        "source": {
+          "externalId": "domains/sales",
+          "externalUrl": "https://github.com/example-org/context/blob/main/domains/sales",
+          "sourceType": "EXTERNAL"
+        },
+        "status": {
+          "state": "PUBLISHED"
+        },
+        "title": "sales"
+      }
+    },
+    "aspectName": "documentInfo",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.domains.sales._dir-9aedb704ab0bfc32"
+  },
+  {
+    "aspect": {
+      "json": {
+        "removed": false
+      }
+    },
+    "aspectName": "status",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.domains.sales._dir-9aedb704ab0bfc32"
+  },
+  {
+    "aspect": {
+      "json": {
+        "path": [
+          {
+            "id": "context",
+            "urn": "urn:li:document:github.example-org.context._repo-53c606de143d373b"
+          },
+          {
+            "id": "domains",
+            "urn": "urn:li:document:github.example-org.context.domains._dir-ff4547078f7a01ec"
+          },
+          {
+            "id": "sales",
+            "urn": "urn:li:document:github.example-org.context.domains.sales._dir-9aedb704ab0bfc32"
+          }
+        ]
+      }
+    },
+    "aspectName": "browsePathsV2",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.domains.sales.decisions._dir-6a29c15593929bc5"
+  },
+  {
+    "aspect": {
+      "json": {
+        "instance": "urn:li:dataPlatformInstance:(urn:li:dataPlatform:github,example-org/context)",
+        "platform": "urn:li:dataPlatform:github"
+      }
+    },
+    "aspectName": "dataPlatformInstance",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.domains.sales.decisions._dir-6a29c15593929bc5"
+  },
+  {
+    "aspect": {
+      "json": {
+        "contents": {
+          "text": ""
+        },
+        "created": {
+          "actor": "urn:li:corpuser:__ingestion",
+          "time": "<NOW>"
+        },
+        "customProperties": {
+          "ctx_published_hash": "7212458ad59331f4cb6dd99a8c81a233abda65070f397d22dde613a314102738",
+          "github_branch": "main",
+          "github_directory_path": "domains/sales/decisions",
+          "github_repo": "example-org/context",
+          "import_source": "github",
+          "import_source_id": "github.example-org.context.domains.sales.decisions._dir",
+          "is_folder_document": "true"
+        },
+        "lastModified": {
+          "actor": "urn:li:corpuser:__ingestion",
+          "time": "<NOW>"
+        },
+        "parentDocument": {
+          "document": "urn:li:document:github.example-org.context.domains.sales._dir-9aedb704ab0bfc32"
+        },
+        "source": {
+          "externalId": "domains/sales/decisions",
+          "externalUrl": "https://github.com/example-org/context/blob/main/domains/sales/decisions",
+          "sourceType": "EXTERNAL"
+        },
+        "status": {
+          "state": "PUBLISHED"
+        },
+        "title": "decisions"
+      }
+    },
+    "aspectName": "documentInfo",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.domains.sales.decisions._dir-6a29c15593929bc5"
+  },
+  {
+    "aspect": {
+      "json": {
+        "removed": false
+      }
+    },
+    "aspectName": "status",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.domains.sales.decisions._dir-6a29c15593929bc5"
+  },
+  {
+    "aspect": {
+      "json": {
+        "path": [
+          {
+            "id": "context",
+            "urn": "urn:li:document:github.example-org.context._repo-53c606de143d373b"
+          },
+          {
+            "id": "domains",
+            "urn": "urn:li:document:github.example-org.context.domains._dir-ff4547078f7a01ec"
+          },
+          {
+            "id": "sales",
+            "urn": "urn:li:document:github.example-org.context.domains.sales._dir-9aedb704ab0bfc32"
+          },
+          {
+            "id": "decisions",
+            "urn": "urn:li:document:github.example-org.context.domains.sales.decisions._dir-6a29c15593929bc5"
+          }
+        ]
+      }
+    },
+    "aspectName": "browsePathsV2",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.domains.sales.decisions.stage-names-4df088042a62376c"
+  },
+  {
+    "aspect": {
+      "json": {
+        "instance": "urn:li:dataPlatformInstance:(urn:li:dataPlatform:github,example-org/context)",
+        "platform": "urn:li:dataPlatform:github"
+      }
+    },
+    "aspectName": "dataPlatformInstance",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.domains.sales.decisions.stage-names-4df088042a62376c"
+  },
+  {
+    "aspect": {
+      "json": {
+        "contents": {
+          "text": "\n# Stage names\n\nWe use the CRM's stage names.\n"
+        },
+        "created": {
+          "actor": "urn:li:corpuser:__ingestion",
+          "time": "<NOW>"
+        },
+        "customProperties": {
+          "content_hash": "b9476807306798cabbac98f4fbbcf6515088aaf5f44b4e211028d9580b424b55",
+          "ctx_published_hash": "7ef410120a6088b46c9cf4d6aec73408be7ab75859e9b6bf0206a3ef9ed836e9",
+          "extraction_algo_version": "2",
+          "fm.id": "decision:stage-names",
+          "fm.status": "accepted",
+          "fm.title": "Stage names",
+          "fm.type": "Decision",
+          "github_blob_sha": "510927d797df4505d1ff66538529900ccf09c77b",
+          "github_branch": "main",
+          "github_commit_sha": "a27689d58551efb08eb831d4c2b6998d6fc8d1f2",
+          "github_file_path": "domains/sales/decisions/stage-names.md",
+          "github_repo": "example-org/context",
+          "import_source": "github",
+          "import_source_id": "github.example-org.context.domains.sales.decisions.stage-names",
+          "source_content_hash": "28ec36f1f5665ef60b444bb23d5a549500bbc3aa4205a430219da6b3998dfc79"
+        },
+        "lastModified": {
+          "actor": "urn:li:corpuser:__ingestion",
+          "time": "<NOW>"
+        },
+        "parentDocument": {
+          "document": "urn:li:document:github.example-org.context.domains.sales.decisions._dir-6a29c15593929bc5"
+        },
+        "source": {
+          "externalId": "domains/sales/decisions/stage-names.md",
+          "externalUrl": "https://github.com/example-org/context/blob/main/domains/sales/decisions/stage-names.md",
+          "sourceType": "EXTERNAL"
+        },
+        "status": {
+          "state": "PUBLISHED"
+        },
+        "title": "Stage names"
+      }
+    },
+    "aspectName": "documentInfo",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.domains.sales.decisions.stage-names-4df088042a62376c"
+  },
+  {
+    "aspect": {
+      "json": {
+        "bundle": {
+          "location": "https://github.com/example-org/context",
+          "rootPath": "."
+        },
+        "conceptId": "domains/sales/decisions/stage-names",
+        "declaredId": "decision:stage-names",
+        "raw": "---\nid: decision:stage-names\ntype: Decision\ntitle: Stage names\nstatus: accepted\n---\n",
+        "revision": {
+          "blobSha": "510927d797df4505d1ff66538529900ccf09c77b",
+          "commit": "a27689d58551efb08eb831d4c2b6998d6fc8d1f2",
+          "ref": "main"
+        },
+        "status": "accepted",
+        "type": "Decision"
+      }
+    },
+    "aspectName": "okfProperties",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.domains.sales.decisions.stage-names-4df088042a62376c"
+  },
+  {
+    "aspect": {
+      "json": {
+        "removed": false
+      }
+    },
+    "aspectName": "status",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.domains.sales.decisions.stage-names-4df088042a62376c"
+  },
+  {
+    "aspect": {
+      "json": {
+        "typeNames": [
+          "Decision"
+        ]
+      }
+    },
+    "aspectName": "subTypes",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.domains.sales.decisions.stage-names-4df088042a62376c"
+  },
+  {
+    "aspect": {
+      "json": {
+        "path": [
+          {
+            "id": "context",
+            "urn": "urn:li:document:github.example-org.context._repo-53c606de143d373b"
+          },
+          {
+            "id": "domains",
+            "urn": "urn:li:document:github.example-org.context.domains._dir-ff4547078f7a01ec"
+          },
+          {
+            "id": "sales",
+            "urn": "urn:li:document:github.example-org.context.domains.sales._dir-9aedb704ab0bfc32"
+          }
+        ]
+      }
+    },
+    "aspectName": "browsePathsV2",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.domains.sales.guides._dir-8b5278a49b0d8ae0"
+  },
+  {
+    "aspect": {
+      "json": {
+        "instance": "urn:li:dataPlatformInstance:(urn:li:dataPlatform:github,example-org/context)",
+        "platform": "urn:li:dataPlatform:github"
+      }
+    },
+    "aspectName": "dataPlatformInstance",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.domains.sales.guides._dir-8b5278a49b0d8ae0"
+  },
+  {
+    "aspect": {
+      "json": {
+        "contents": {
+          "text": ""
+        },
+        "created": {
+          "actor": "urn:li:corpuser:__ingestion",
+          "time": "<NOW>"
+        },
+        "customProperties": {
+          "ctx_published_hash": "2e4dbe9f73b4b91a7612e9d59367e488873c449128d453d50dbdbf007166b10e",
+          "github_branch": "main",
+          "github_directory_path": "domains/sales/guides",
+          "github_repo": "example-org/context",
+          "import_source": "github",
+          "import_source_id": "github.example-org.context.domains.sales.guides._dir",
+          "is_folder_document": "true"
+        },
+        "lastModified": {
+          "actor": "urn:li:corpuser:__ingestion",
+          "time": "<NOW>"
+        },
+        "parentDocument": {
+          "document": "urn:li:document:github.example-org.context.domains.sales._dir-9aedb704ab0bfc32"
+        },
+        "source": {
+          "externalId": "domains/sales/guides",
+          "externalUrl": "https://github.com/example-org/context/blob/main/domains/sales/guides",
+          "sourceType": "EXTERNAL"
+        },
+        "status": {
+          "state": "PUBLISHED"
+        },
+        "title": "guides"
+      }
+    },
+    "aspectName": "documentInfo",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.domains.sales.guides._dir-8b5278a49b0d8ae0"
+  },
+  {
+    "aspect": {
+      "json": {
+        "removed": false
+      }
+    },
+    "aspectName": "status",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.domains.sales.guides._dir-8b5278a49b0d8ae0"
+  },
+  {
+    "aspect": {
+      "json": {
+        "path": [
+          {
+            "id": "context",
+            "urn": "urn:li:document:github.example-org.context._repo-53c606de143d373b"
+          },
+          {
+            "id": "domains",
+            "urn": "urn:li:document:github.example-org.context.domains._dir-ff4547078f7a01ec"
+          },
+          {
+            "id": "sales",
+            "urn": "urn:li:document:github.example-org.context.domains.sales._dir-9aedb704ab0bfc32"
+          },
+          {
+            "id": "guides",
+            "urn": "urn:li:document:github.example-org.context.domains.sales.guides._dir-8b5278a49b0d8ae0"
+          }
+        ]
+      }
+    },
+    "aspectName": "browsePathsV2",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.domains.sales.guides.pipeline-dde280c3d1c10fdf"
+  },
+  {
+    "aspect": {
+      "json": {
+        "instance": "urn:li:dataPlatformInstance:(urn:li:dataPlatform:github,example-org/context)",
+        "platform": "urn:li:dataPlatform:github"
+      }
+    },
+    "aspectName": "dataPlatformInstance",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.domains.sales.guides.pipeline-dde280c3d1c10fdf"
+  },
+  {
+    "aspect": {
+      "json": {
+        "contents": {
+          "text": "\n# Pipeline\n\nUse open opportunities only.\n"
+        },
+        "created": {
+          "actor": "urn:li:corpuser:__ingestion",
+          "time": "<NOW>"
+        },
+        "customProperties": {
+          "content_hash": "12a83540d3a46dc0739e4f8dd1086d171d778d66eeb1b06eb82b0a36f3999939",
+          "ctx_published_hash": "6c40b6c3a8499ac79f875e1a913f2a3d59991ee206e376622fe9dec88fc765c0",
+          "extraction_algo_version": "2",
+          "fm.description": "How to read the pipeline.",
+          "fm.id": "guide:pipeline",
+          "fm.name": "Pipeline",
+          "fm.type": "Guide",
+          "github_blob_sha": "aec2593e091f6fcce2222713ddfde13ac5429f55",
+          "github_branch": "main",
+          "github_commit_sha": "a27689d58551efb08eb831d4c2b6998d6fc8d1f2",
+          "github_file_path": "domains/sales/guides/pipeline.md",
+          "github_repo": "example-org/context",
+          "import_source": "github",
+          "import_source_id": "github.example-org.context.domains.sales.guides.pipeline",
+          "source_content_hash": "aba9c400b6c25ea1ec84832cb667aedbd337e09907f7b8980bb6492b4699f849"
+        },
+        "lastModified": {
+          "actor": "urn:li:corpuser:__ingestion",
+          "time": "<NOW>"
+        },
+        "parentDocument": {
+          "document": "urn:li:document:github.example-org.context.domains.sales.guides._dir-8b5278a49b0d8ae0"
+        },
+        "source": {
+          "externalId": "domains/sales/guides/pipeline.md",
+          "externalUrl": "https://github.com/example-org/context/blob/main/domains/sales/guides/pipeline.md",
+          "sourceType": "EXTERNAL"
+        },
+        "status": {
+          "state": "PUBLISHED"
+        },
+        "title": "Pipeline"
+      }
+    },
+    "aspectName": "documentInfo",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.domains.sales.guides.pipeline-dde280c3d1c10fdf"
+  },
+  {
+    "aspect": {
+      "json": {
+        "bundle": {
+          "location": "https://github.com/example-org/context",
+          "rootPath": "."
+        },
+        "conceptId": "domains/sales/guides/pipeline",
+        "declaredId": "guide:pipeline",
+        "description": "How to read the pipeline.",
+        "raw": "---\nid: guide:pipeline\ntype: Guide\nname: Pipeline\ndescription: How to read the pipeline.\n---\n",
+        "revision": {
+          "blobSha": "aec2593e091f6fcce2222713ddfde13ac5429f55",
+          "commit": "a27689d58551efb08eb831d4c2b6998d6fc8d1f2",
+          "ref": "main"
+        },
+        "type": "Guide"
+      }
+    },
+    "aspectName": "okfProperties",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.domains.sales.guides.pipeline-dde280c3d1c10fdf"
+  },
+  {
+    "aspect": {
+      "json": {
+        "removed": false
+      }
+    },
+    "aspectName": "status",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.domains.sales.guides.pipeline-dde280c3d1c10fdf"
+  },
+  {
+    "aspect": {
+      "json": {
+        "typeNames": [
+          "Guide"
+        ]
+      }
+    },
+    "aspectName": "subTypes",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.domains.sales.guides.pipeline-dde280c3d1c10fdf"
+  },
+  {
+    "aspect": {
+      "json": {
+        "path": [
+          {
+            "id": "context",
+            "urn": "urn:li:document:github.example-org.context._repo-53c606de143d373b"
+          },
+          {
+            "id": "domains",
+            "urn": "urn:li:document:github.example-org.context.domains._dir-ff4547078f7a01ec"
+          },
+          {
+            "id": "sales",
+            "urn": "urn:li:document:github.example-org.context.domains.sales._dir-9aedb704ab0bfc32"
+          }
+        ]
+      }
+    },
+    "aspectName": "browsePathsV2",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.domains.sales.tables._dir-6a0550b938d7c371"
+  },
+  {
+    "aspect": {
+      "json": {
+        "instance": "urn:li:dataPlatformInstance:(urn:li:dataPlatform:github,example-org/context)",
+        "platform": "urn:li:dataPlatform:github"
+      }
+    },
+    "aspectName": "dataPlatformInstance",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.domains.sales.tables._dir-6a0550b938d7c371"
+  },
+  {
+    "aspect": {
+      "json": {
+        "contents": {
+          "text": ""
+        },
+        "created": {
+          "actor": "urn:li:corpuser:__ingestion",
+          "time": "<NOW>"
+        },
+        "customProperties": {
+          "ctx_published_hash": "e37c65a00152930bee2964962ca5ff3179f68f5ca2da563a39c39d9bfa1c2631",
+          "github_branch": "main",
+          "github_directory_path": "domains/sales/tables",
+          "github_repo": "example-org/context",
+          "import_source": "github",
+          "import_source_id": "github.example-org.context.domains.sales.tables._dir",
+          "is_folder_document": "true"
+        },
+        "lastModified": {
+          "actor": "urn:li:corpuser:__ingestion",
+          "time": "<NOW>"
+        },
+        "parentDocument": {
+          "document": "urn:li:document:github.example-org.context.domains.sales._dir-9aedb704ab0bfc32"
+        },
+        "source": {
+          "externalId": "domains/sales/tables",
+          "externalUrl": "https://github.com/example-org/context/blob/main/domains/sales/tables",
+          "sourceType": "EXTERNAL"
+        },
+        "status": {
+          "state": "PUBLISHED"
+        },
+        "title": "tables"
+      }
+    },
+    "aspectName": "documentInfo",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.domains.sales.tables._dir-6a0550b938d7c371"
+  },
+  {
+    "aspect": {
+      "json": {
+        "removed": false
+      }
+    },
+    "aspectName": "status",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.domains.sales.tables._dir-6a0550b938d7c371"
+  },
+  {
+    "aspect": {
+      "json": {
+        "path": [
+          {
+            "id": "context",
+            "urn": "urn:li:document:github.example-org.context._repo-53c606de143d373b"
+          },
+          {
+            "id": "domains",
+            "urn": "urn:li:document:github.example-org.context.domains._dir-ff4547078f7a01ec"
+          },
+          {
+            "id": "sales",
+            "urn": "urn:li:document:github.example-org.context.domains.sales._dir-9aedb704ab0bfc32"
+          },
+          {
+            "id": "tables",
+            "urn": "urn:li:document:github.example-org.context.domains.sales.tables._dir-6a0550b938d7c371"
+          }
+        ]
+      }
+    },
+    "aspectName": "browsePathsV2",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.domains.sales.tables.db.s.opps-4da960cfb0c21b04"
+  },
+  {
+    "aspect": {
+      "json": {
+        "instance": "urn:li:dataPlatformInstance:(urn:li:dataPlatform:github,example-org/context)",
+        "platform": "urn:li:dataPlatform:github"
+      }
+    },
+    "aspectName": "dataPlatformInstance",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.domains.sales.tables.db.s.opps-4da960cfb0c21b04"
+  },
+  {
+    "aspect": {
+      "json": {
+        "contents": {
+          "text": "\n# opps\n\nOne row per opportunity.\n"
+        },
+        "created": {
+          "actor": "urn:li:corpuser:__ingestion",
+          "time": "<NOW>"
+        },
+        "customProperties": {
+          "content_hash": "82301f33378f038ca947024f5ecf3f33a570ecbd803e83447bec6d3a26e3b8bb",
+          "ctx_published_hash": "e2b12cdb4223c2c783ee10ff797d9fc5684c9c6cbd51aff7291247d3bc17eba1",
+          "extraction_algo_version": "2",
+          "fm.grain": "one row per opportunity",
+          "fm.id": "table:db.s.opps",
+          "fm.status": "curated",
+          "fm.title": "opps",
+          "fm.type": "Table",
+          "github_blob_sha": "ff0c9c8a822db19d44580add046231b8f694daa8",
+          "github_branch": "main",
+          "github_commit_sha": "a27689d58551efb08eb831d4c2b6998d6fc8d1f2",
+          "github_file_path": "domains/sales/tables/db.s.opps.md",
+          "github_repo": "example-org/context",
+          "import_source": "github",
+          "import_source_id": "github.example-org.context.domains.sales.tables.db.s.opps",
+          "source_content_hash": "5c95396ee06174c1b66e5feb1d6f7cc709348168224f2f7802dbf792e22f6ab3"
+        },
+        "lastModified": {
+          "actor": "urn:li:corpuser:__ingestion",
+          "time": "<NOW>"
+        },
+        "parentDocument": {
+          "document": "urn:li:document:github.example-org.context.domains.sales.tables._dir-6a0550b938d7c371"
+        },
+        "relatedAssets": [
+          {
+            "asset": "urn:li:dataset:(urn:li:dataPlatform:snowflake,db.s.opps,PROD)"
+          }
+        ],
+        "source": {
+          "externalId": "domains/sales/tables/db.s.opps.md",
+          "externalUrl": "https://github.com/example-org/context/blob/main/domains/sales/tables/db.s.opps.md",
+          "sourceType": "EXTERNAL"
+        },
+        "status": {
+          "state": "PUBLISHED"
+        },
+        "title": "opps"
+      }
+    },
+    "aspectName": "documentInfo",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.domains.sales.tables.db.s.opps-4da960cfb0c21b04"
+  },
+  {
+    "aspect": {
+      "json": {
+        "bundle": {
+          "location": "https://github.com/example-org/context",
+          "rootPath": "."
+        },
+        "conceptId": "domains/sales/tables/db.s.opps",
+        "declaredId": "table:db.s.opps",
+        "raw": "---\nid: table:db.s.opps\ntype: Table\ntitle: opps\nstatus: curated\ngrain: one row per opportunity\n---\n",
+        "revision": {
+          "blobSha": "ff0c9c8a822db19d44580add046231b8f694daa8",
+          "commit": "a27689d58551efb08eb831d4c2b6998d6fc8d1f2",
+          "ref": "main"
+        },
+        "status": "curated",
+        "type": "Table"
+      }
+    },
+    "aspectName": "okfProperties",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.domains.sales.tables.db.s.opps-4da960cfb0c21b04"
+  },
+  {
+    "aspect": {
+      "json": {
+        "removed": false
+      }
+    },
+    "aspectName": "status",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.domains.sales.tables.db.s.opps-4da960cfb0c21b04"
+  },
+  {
+    "aspect": {
+      "json": {
+        "typeNames": [
+          "Table"
+        ]
+      }
+    },
+    "aspectName": "subTypes",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.domains.sales.tables.db.s.opps-4da960cfb0c21b04"
+  },
+  {
+    "aspect": {
+      "json": {
+        "path": [
+          {
+            "id": "context",
+            "urn": "urn:li:document:github.example-org.context._repo-53c606de143d373b"
+          }
+        ]
+      }
+    },
+    "aspectName": "browsePathsV2",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.shared._dir-24e49bcb29cc6787"
+  },
+  {
+    "aspect": {
+      "json": {
+        "instance": "urn:li:dataPlatformInstance:(urn:li:dataPlatform:github,example-org/context)",
+        "platform": "urn:li:dataPlatform:github"
+      }
+    },
+    "aspectName": "dataPlatformInstance",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.shared._dir-24e49bcb29cc6787"
+  },
+  {
+    "aspect": {
+      "json": {
+        "contents": {
+          "text": ""
+        },
+        "created": {
+          "actor": "urn:li:corpuser:__ingestion",
+          "time": "<NOW>"
+        },
+        "customProperties": {
+          "ctx_published_hash": "82694ef176a73643d4548a22a927f2813c78fe2b90d1b70c9aceeec06a01e327",
+          "github_branch": "main",
+          "github_directory_path": "shared",
+          "github_repo": "example-org/context",
+          "import_source": "github",
+          "import_source_id": "github.example-org.context.shared._dir",
+          "is_folder_document": "true"
+        },
+        "lastModified": {
+          "actor": "urn:li:corpuser:__ingestion",
+          "time": "<NOW>"
+        },
+        "parentDocument": {
+          "document": "urn:li:document:github.example-org.context._repo-53c606de143d373b"
+        },
+        "source": {
+          "externalId": "shared",
+          "externalUrl": "https://github.com/example-org/context/blob/main/shared",
+          "sourceType": "EXTERNAL"
+        },
+        "status": {
+          "state": "PUBLISHED"
+        },
+        "title": "shared"
+      }
+    },
+    "aspectName": "documentInfo",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.shared._dir-24e49bcb29cc6787"
+  },
+  {
+    "aspect": {
+      "json": {
+        "removed": false
+      }
+    },
+    "aspectName": "status",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.shared._dir-24e49bcb29cc6787"
+  },
+  {
+    "aspect": {
+      "json": {
+        "path": [
+          {
+            "id": "context",
+            "urn": "urn:li:document:github.example-org.context._repo-53c606de143d373b"
+          },
+          {
+            "id": "shared",
+            "urn": "urn:li:document:github.example-org.context.shared._dir-24e49bcb29cc6787"
+          }
+        ]
+      }
+    },
+    "aspectName": "browsePathsV2",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.shared.routing._dir-447bc7ea405c2be2"
+  },
+  {
+    "aspect": {
+      "json": {
+        "instance": "urn:li:dataPlatformInstance:(urn:li:dataPlatform:github,example-org/context)",
+        "platform": "urn:li:dataPlatform:github"
+      }
+    },
+    "aspectName": "dataPlatformInstance",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.shared.routing._dir-447bc7ea405c2be2"
+  },
+  {
+    "aspect": {
+      "json": {
+        "contents": {
+          "text": ""
+        },
+        "created": {
+          "actor": "urn:li:corpuser:__ingestion",
+          "time": "<NOW>"
+        },
+        "customProperties": {
+          "ctx_published_hash": "0ea7cb55e2b04d762e5f200d100b803c1d6f5900fca20a4411f6d65f453227f5",
+          "github_branch": "main",
+          "github_directory_path": "shared/routing",
+          "github_repo": "example-org/context",
+          "import_source": "github",
+          "import_source_id": "github.example-org.context.shared.routing._dir",
+          "is_folder_document": "true"
+        },
+        "lastModified": {
+          "actor": "urn:li:corpuser:__ingestion",
+          "time": "<NOW>"
+        },
+        "parentDocument": {
+          "document": "urn:li:document:github.example-org.context.shared._dir-24e49bcb29cc6787"
+        },
+        "source": {
+          "externalId": "shared/routing",
+          "externalUrl": "https://github.com/example-org/context/blob/main/shared/routing",
+          "sourceType": "EXTERNAL"
+        },
+        "status": {
+          "state": "PUBLISHED"
+        },
+        "title": "routing"
+      }
+    },
+    "aspectName": "documentInfo",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.shared.routing._dir-447bc7ea405c2be2"
+  },
+  {
+    "aspect": {
+      "json": {
+        "removed": false
+      }
+    },
+    "aspectName": "status",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.shared.routing._dir-447bc7ea405c2be2"
+  },
+  {
+    "aspect": {
+      "json": {
+        "path": [
+          {
+            "id": "context",
+            "urn": "urn:li:document:github.example-org.context._repo-53c606de143d373b"
+          },
+          {
+            "id": "shared",
+            "urn": "urn:li:document:github.example-org.context.shared._dir-24e49bcb29cc6787"
+          },
+          {
+            "id": "routing",
+            "urn": "urn:li:document:github.example-org.context.shared.routing._dir-447bc7ea405c2be2"
+          }
+        ]
+      }
+    },
+    "aspectName": "browsePathsV2",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.shared.routing.crm-dbeff29825ba8ff6"
+  },
+  {
+    "aspect": {
+      "json": {
+        "instance": "urn:li:dataPlatformInstance:(urn:li:dataPlatform:github,example-org/context)",
+        "platform": "urn:li:dataPlatform:github"
+      }
+    },
+    "aspectName": "dataPlatformInstance",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.shared.routing.crm-dbeff29825ba8ff6"
+  },
+  {
+    "aspect": {
+      "json": {
+        "contents": {
+          "text": "\nAsk the CRM team.\n"
+        },
+        "created": {
+          "actor": "urn:li:corpuser:__ingestion",
+          "time": "<NOW>"
+        },
+        "customProperties": {
+          "content_hash": "aa8a624cbe9985a35c5039a47907970f023b3a9d018fa191866731cb4bb91178",
+          "ctx_published_hash": "fbad02e669d29b12cbf3dd50485b58395a0c44dc01a14c372ff544b94b51292b",
+          "extraction_algo_version": "2",
+          "fm.id": "routing:crm",
+          "fm.name": "CRM questions",
+          "fm.type": "Routing",
+          "github_blob_sha": "b0c103e93df10f1cc8f75369499f103146a2c2d5",
+          "github_branch": "main",
+          "github_commit_sha": "a27689d58551efb08eb831d4c2b6998d6fc8d1f2",
+          "github_file_path": "shared/routing/crm.md",
+          "github_repo": "example-org/context",
+          "import_source": "github",
+          "import_source_id": "github.example-org.context.shared.routing.crm",
+          "source_content_hash": "d4571e1e8da83b52f767fca999b86d2dfc744948392b5911acd5675f2080e453"
+        },
+        "lastModified": {
+          "actor": "urn:li:corpuser:__ingestion",
+          "time": "<NOW>"
+        },
+        "parentDocument": {
+          "document": "urn:li:document:github.example-org.context.shared.routing._dir-447bc7ea405c2be2"
+        },
+        "source": {
+          "externalId": "shared/routing/crm.md",
+          "externalUrl": "https://github.com/example-org/context/blob/main/shared/routing/crm.md",
+          "sourceType": "EXTERNAL"
+        },
+        "status": {
+          "state": "PUBLISHED"
+        },
+        "title": "CRM questions"
+      }
+    },
+    "aspectName": "documentInfo",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.shared.routing.crm-dbeff29825ba8ff6"
+  },
+  {
+    "aspect": {
+      "json": {
+        "bundle": {
+          "location": "https://github.com/example-org/context",
+          "rootPath": "."
+        },
+        "conceptId": "shared/routing/crm",
+        "declaredId": "routing:crm",
+        "raw": "---\nid: routing:crm\ntype: Routing\nname: CRM questions\n---\n",
+        "revision": {
+          "blobSha": "b0c103e93df10f1cc8f75369499f103146a2c2d5",
+          "commit": "a27689d58551efb08eb831d4c2b6998d6fc8d1f2",
+          "ref": "main"
+        },
+        "type": "Routing"
+      }
+    },
+    "aspectName": "okfProperties",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.shared.routing.crm-dbeff29825ba8ff6"
+  },
+  {
+    "aspect": {
+      "json": {
+        "removed": false
+      }
+    },
+    "aspectName": "status",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.shared.routing.crm-dbeff29825ba8ff6"
+  },
+  {
+    "aspect": {
+      "json": {
+        "typeNames": [
+          "Routing"
+        ]
+      }
+    },
+    "aspectName": "subTypes",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.shared.routing.crm-dbeff29825ba8ff6"
+  }
+]

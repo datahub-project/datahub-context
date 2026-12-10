@@ -1,0 +1,149 @@
+name: ctx test
+
+# ctx test: the static tests, then the evals this PR affects, on the base and on the PR, and fails when an eval
+# got worse. Run the same command locally before you push.
+# An eval harness asks the questions. It is a plugin: set the repository variable CTX_PLUGINS to the packages to
+# install next to ctx (space-separated). With none, `ctx test` runs its deterministic checks and says the evals
+# were not run. The variable CTX_HARNESS names the harness, so a missing one fails (exit 3) instead.
+# On DataHub Cloud, `ctx init --set-secrets` sets CTX_INDEX_URL, CTX_PLUGINS and CTX_HARNESS. Secrets:
+# DATAHUB_GMS_URL (e.g. https://datahub.example.com/gms) and DATAHUB_GMS_TOKEN (what the harness needs). Without
+# them the job skips with a notice instead of failing.
+
+on:
+  pull_request:
+    # labeled/unlabeled: the ctx:skip-evals label skips the evals (a bulk import, a mass edit); removing it runs
+    # them again. ctx:skip-answer-check, its earlier name, works too. ctx check still runs. The ctx:all-evals
+    # label runs every affected eval, past the cap (ctx.yaml test.max_evals, else 6).
+    types: [opened, synchronize, reopened, labeled, unlabeled]
+    # Any file can be a page (its frontmatter says so), so every change but CI's own files runs the check;
+    # `ctx test` exits at once when no eval is affected.
+    paths:
+      - "**"
+      - "!.github/**"
+      - ".github/workflows/ctx-test.yml"
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: ctx-test-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  ctx-test:
+    # Other labels don't change what is checked.
+    if: >-
+      (github.event.action != 'labeled' && github.event.action != 'unlabeled')
+      || github.event.label.name == 'ctx:skip-evals' || github.event.label.name == 'ctx:skip-answer-check'
+      || github.event.label.name == 'ctx:all-evals'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      # Tells ctx's telemetry this is the repo's own ctx workflow (ctx explain telemetry).
+      CTX_WORKFLOW: test
+      DATAHUB_GMS_URL: ${{ secrets.DATAHUB_GMS_URL }}
+      DATAHUB_GMS_TOKEN: ${{ secrets.DATAHUB_GMS_TOKEN }}
+    steps:
+      - name: Check credentials
+        id: creds
+        run: |
+          if [ -z "$DATAHUB_GMS_URL" ] || [ -z "$DATAHUB_GMS_TOKEN" ]; then
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+            echo "::notice title=Evals skipped::Set the DATAHUB_GMS_URL and DATAHUB_GMS_TOKEN secrets to run the evals."
+          else
+            echo "configured=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v5
+        if: steps.creds.outputs.configured == 'true'
+        with:
+          fetch-depth: 0
+
+      - uses: astral-sh/setup-uv@v7
+        if: steps.creds.outputs.configured == 'true'
+
+      - name: Install ctx
+        if: steps.creds.outputs.configured == 'true'
+        env:
+          CTX_INDEX_URL: ${{ vars.CTX_INDEX_URL }}
+          CTX_PLUGINS: ${{ vars.CTX_PLUGINS }}
+          CTX_INDEX_USERNAME: ${{ secrets.CTX_INDEX_USERNAME }}
+          CTX_INDEX_PASSWORD: ${{ secrets.CTX_INDEX_PASSWORD }}
+        run: |
+          # The tenant's own index (same host as DATAHUB_GMS_URL) takes the tenant's DataHub token, so a DataHub
+          # Cloud repo needs no other secret; the token never goes to any other host. CTX_INDEX_PASSWORD wins if set.
+          host() { printf '%s' "$1" | sed -E 's#^[a-zA-Z]+://##; s#[/:?].*##' | tr 'A-Z' 'a-z'; }
+          if [ -z "$CTX_INDEX_PASSWORD" ] && [ -n "$DATAHUB_GMS_TOKEN" ] && [ -n "$CTX_INDEX_URL" ] \
+             && [ "$(host "$CTX_INDEX_URL")" = "$(host "$DATAHUB_GMS_URL")" ]; then
+            export UV_INDEX_CTX_USERNAME=__token__ UV_INDEX_CTX_PASSWORD="$DATAHUB_GMS_TOKEN"
+          else
+            export UV_INDEX_CTX_USERNAME="$CTX_INDEX_USERNAME" UV_INDEX_CTX_PASSWORD="$CTX_INDEX_PASSWORD"
+          fi
+          with=()
+          for p in $CTX_PLUGINS; do with+=(--with "$p"); done
+          if [ -n "$CTX_INDEX_URL" ]; then
+            uv tool install --python 3.12 --index "ctx=$CTX_INDEX_URL" "${with[@]}" "datahub-context{{CTX_SPEC}}"
+          else
+            uv tool install --python 3.12 "${with[@]}" "datahub-context{{CTX_SPEC}}"
+          fi
+          ctx plugins
+
+      - name: Skipped by label
+        id: skip
+        if: steps.creds.outputs.configured == 'true' && (contains(github.event.pull_request.labels.*.name, 'ctx:skip-evals') || contains(github.event.pull_request.labels.*.name, 'ctx:skip-answer-check'))
+        run: |
+          mkdir -p "$RUNNER_TEMP/gate"
+          # shellcheck disable=SC2016 # the backticks are Markdown, not a command
+          printf '%s\n' '<!-- ctx-eval-gate -->' '## ctx test: evals skipped' '' \
+            'Not checked: this PR has the `ctx:skip-evals` label. Remove the label to run the evals.' \
+            > "$RUNNER_TEMP/gate/summary.md"
+
+      # --report github posts the summary as the PR comment (one, updated in place) and adds it to the job summary.
+      - name: Evals (ctx test)
+        id: gate
+        if: steps.creds.outputs.configured == 'true' && steps.skip.outcome == 'skipped'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CTX_HARNESS: ${{ vars.CTX_HARNESS }}
+          ALL_EVALS: ${{ contains(github.event.pull_request.labels.*.name, 'ctx:all-evals') }}
+          # Tells ctx test this workflow reads the ctx:all-evals label, so a capped run's comment may suggest it.
+          CTX_ALL_EVALS_LABEL: "1"
+        run: |
+          all=()
+          if [ "$ALL_EVALS" = "true" ]; then all=(--all-evals); fi
+          ctx test --repo . \
+            --base "${{ github.event.pull_request.base.sha }}" \
+            --head "${{ github.event.pull_request.head.sha }}" \
+            "${all[@]}" \
+            --report github \
+            --out "$RUNNER_TEMP/gate"
+
+      # The run folder (results, each try's queries, grader notes): the PR comment's "Run details" link points here.
+      - name: Upload results
+        if: always() && steps.creds.outputs.configured == 'true'
+        uses: actions/upload-artifact@v6
+        with:
+          name: ctx-test-run
+          # ctx keeps credentials out of this folder; the exclusion guards against an older ctx that did not.
+          path: |
+            ${{ runner.temp }}/gate/
+            !${{ runner.temp }}/gate/datahubenv
+          if-no-files-found: ignore
+          retention-days: 14
+
+      - name: Comment on the PR (skipped by label)
+        if: steps.skip.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          f="$RUNNER_TEMP/gate/summary.md"; [ -f "$f" ] || exit 0
+          cat "$f" >> "$GITHUB_STEP_SUMMARY"
+          id=$(gh api "repos/$GITHUB_REPOSITORY/issues/$PR/comments" --paginate \
+                 --jq '.[] | select(.body | startswith("<!-- ctx-eval-gate -->")) | .id' | tail -1)
+          if [ -n "$id" ]; then
+            gh api -X PATCH "repos/$GITHUB_REPOSITORY/issues/comments/$id" -F body=@"$f" > /dev/null
+          else
+            gh api -X POST "repos/$GITHUB_REPOSITORY/issues/$PR/comments" -F body=@"$f" > /dev/null
+          fi

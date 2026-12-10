@@ -1,0 +1,99 @@
+[
+  {
+    "urn": "urn:li:eval:daily-active-users",
+    "name": "Daily active users",
+    "description": "Daily active users for one day.",
+    "question": "How many distinct users had an event on 2026-06-01?",
+    "evalType": "SQL",
+    "agentUrn": null,
+    "origin": "NATIVE",
+    "referenceOutputs": [
+      {
+        "output": "SELECT COUNT(DISTINCT user_id) AS active_users\nFROM `my-project.analytics.events`\nWHERE event_date = '2026-06-01'"
+      },
+      {
+        "output": "SELECT COUNT(DISTINCT user_id) AS active_users\nFROM `my-project.analytics.sessions`\nWHERE session_date = '2026-06-01'"
+      }
+    ],
+    "conditions": [
+      {
+        "type": "LLM_JUDGE",
+        "llmJudge": {
+          "guidelines": "The answer counts distinct user_id values, not rows."
+        },
+        "assetReference": null
+      },
+      {
+        "type": "LLM_JUDGE",
+        "llmJudge": {
+          "guidelines": "The answer restricts event_date to 2026-06-01."
+        },
+        "assetReference": null
+      },
+      {
+        "type": "ASSET_REFERENCE",
+        "llmJudge": null,
+        "assetReference": {
+          "mustReference": [
+            "urn:li:dataset:(urn:li:dataPlatform:bigquery,my-project.analytics.events,PROD)"
+          ],
+          "mustNotReference": [
+            "urn:li:dataset:(urn:li:dataPlatform:bigquery,my-project.staging.events_raw,PROD)"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "urn": "urn:li:eval:daily-activity-table",
+    "name": "Daily activity table",
+    "description": "Where daily user activity lives.",
+    "question": "Which table should I use to count daily active users?",
+    "evalType": "METADATA",
+    "agentUrn": null,
+    "origin": "NATIVE",
+    "referenceOutputs": [
+      {
+        "output": "my-project.analytics.events"
+      },
+      {
+        "output": "`my-project.analytics.events`, one row per event."
+      },
+      {
+        "output": "my-project.analytics.sessions, one row per session."
+      }
+    ],
+    "conditions": [
+      {
+        "type": "LLM_JUDGE",
+        "llmJudge": {
+          "guidelines": "The answer names a table with one row per event or session and says why it fits."
+        },
+        "assetReference": null
+      }
+    ]
+  },
+  {
+    "urn": "urn:li:eval:active-users-by-country",
+    "name": "Active users by country",
+    "description": "Daily active users per country.",
+    "question": "How many users were active in each country on 2026-06-01?",
+    "evalType": "SQL",
+    "agentUrn": null,
+    "origin": "NATIVE",
+    "referenceOutputs": [
+      {
+        "output": "SELECT COALESCE(country, 'unknown') AS country, COUNT(DISTINCT user_id) AS active_users\nFROM `my-project.analytics.events`\nWHERE event_date = '2026-06-01'\nGROUP BY 1"
+      }
+    ],
+    "conditions": [
+      {
+        "type": "LLM_JUDGE",
+        "llmJudge": {
+          "guidelines": "The answer groups distinct users by country."
+        },
+        "assetReference": null
+      }
+    ]
+  }
+]

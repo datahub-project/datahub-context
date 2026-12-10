@@ -1,0 +1,26 @@
+$ ctx check --fix
+exit 1
+error ODC001 Data contract that does not parse (1)
+  domains/engagement/contracts/notes.yaml  not an ODCS contract: the file is not a YAML mapping
+  why: ctx explain ODC001
+error ODC002 Data contract in an ODCS version ctx does not read (1)
+  domains/sales/contracts/future.yaml:1  apiVersion v4.0.0: ctx and DataHub read ODCS v3.0.0, v3.0.1, v3.0.2, v3.1.0, v3.2.0
+  why: ctx explain ODC002
+error ODC003 Data contract that breaks the ODCS schema (3)
+  domains/sales/contracts/broken.yaml  ODCS v3.1.0: 'status' is a required property
+  domains/sales/contracts/broken.yaml  ODCS v3.1.0: schema/0/properties: 'not-a-list' is not of type 'array'
+  domains/sales/contracts/broken.yaml  ODCS v3.1.0: version: 1 is not of type 'string'
+  why: ctx explain ODC003
+error ODC004 Two data contracts with one id (1)
+  domains/sales/contracts/copy-of-accounts.yaml  contract id sales-accounts is also domains/sales/contracts/accounts.yaml's; each contract needs its own
+  why: ctx explain ODC004
+error ODC005 Data contract in a folder ctx does not read (1)
+  domains/sales/teamx/contracts/leads.yaml  not read as a contract: ctx reads contracts/ and each domain's contracts/ folder. domains/sales/teamx is not a domain in ctx.yaml. Move the file to domains/sales/contracts/, or declare domains/sales/teamx as a domain
+  why: ctx explain ODC005
+warning NEW001 Not written yet (2)
+  runbooks/events-late.md  the page has headings but no content yet
+  shared/policies/pii-handling.md  the page has headings but no content yet
+  why: ctx explain NEW001
+✗ 8 pages, 3 metrics, 2 semantic models, 6 data contracts, 2 evals: 7 errors, 2 warnings
+
+(no change)

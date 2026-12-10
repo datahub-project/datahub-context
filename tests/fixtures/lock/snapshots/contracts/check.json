@@ -1,0 +1,115 @@
+exit 1
+{
+  "codeowners_placeholders": [],
+  "command": "check",
+  "findings": [
+    {
+      "docs": "ctx explain ODC001",
+      "fix": null,
+      "level": "error",
+      "line": null,
+      "message": "not an ODCS contract: the file is not a YAML mapping",
+      "path": "domains/engagement/contracts/notes.yaml",
+      "rule": "ODC001"
+    },
+    {
+      "docs": "ctx explain ODC003",
+      "fix": null,
+      "level": "error",
+      "line": null,
+      "message": "ODCS v3.1.0: 'status' is a required property",
+      "path": "domains/sales/contracts/broken.yaml",
+      "rule": "ODC003"
+    },
+    {
+      "docs": "ctx explain ODC003",
+      "fix": null,
+      "level": "error",
+      "line": null,
+      "message": "ODCS v3.1.0: schema/0/properties: 'not-a-list' is not of type 'array'",
+      "path": "domains/sales/contracts/broken.yaml",
+      "rule": "ODC003"
+    },
+    {
+      "docs": "ctx explain ODC003",
+      "fix": null,
+      "level": "error",
+      "line": null,
+      "message": "ODCS v3.1.0: version: 1 is not of type 'string'",
+      "path": "domains/sales/contracts/broken.yaml",
+      "rule": "ODC003"
+    },
+    {
+      "docs": "ctx explain ODC004",
+      "fix": null,
+      "level": "error",
+      "line": null,
+      "message": "contract id sales-accounts is also domains/sales/contracts/accounts.yaml's; each contract needs its own",
+      "path": "domains/sales/contracts/copy-of-accounts.yaml",
+      "rule": "ODC004"
+    },
+    {
+      "docs": "ctx explain ODC002",
+      "fix": null,
+      "level": "error",
+      "line": 1,
+      "message": "apiVersion v4.0.0: ctx and DataHub read ODCS v3.0.0, v3.0.1, v3.0.2, v3.1.0, v3.2.0",
+      "path": "domains/sales/contracts/future.yaml",
+      "rule": "ODC002"
+    },
+    {
+      "docs": "ctx explain ODC005",
+      "fix": null,
+      "level": "error",
+      "line": null,
+      "message": "not read as a contract: ctx reads contracts/ and each domain's contracts/ folder. domains/sales/teamx is not a domain in ctx.yaml. Move the file to domains/sales/contracts/, or declare domains/sales/teamx as a domain",
+      "path": "domains/sales/teamx/contracts/leads.yaml",
+      "rule": "ODC005"
+    },
+    {
+      "docs": "ctx explain NEW001",
+      "fix": null,
+      "level": "warning",
+      "line": null,
+      "message": "the page has headings but no content yet",
+      "path": "runbooks/events-late.md",
+      "rule": "NEW001"
+    },
+    {
+      "docs": "ctx explain NEW001",
+      "fix": null,
+      "level": "warning",
+      "line": null,
+      "message": "the page has headings but no content yet",
+      "path": "shared/policies/pii-handling.md",
+      "rule": "NEW001"
+    }
+  ],
+  "fixed": [],
+  "held_back": [],
+  "in_place": [],
+  "moved": [],
+  "next": [],
+  "not_moved": [],
+  "ok": false,
+  "rules": {
+    "active": 49,
+    "presets": [
+      "recommended-2026.11"
+    ],
+    "source": "ctx.yaml"
+  },
+  "schema": "ctx/v1",
+  "summary": {
+    "contracts": 6,
+    "errors": 7,
+    "evals": 2,
+    "ignored": 0,
+    "metrics": 3,
+    "pages": 8,
+    "semantic_models": 2,
+    "skills": 0,
+    "warnings": 2
+  },
+  "todo": []
+}

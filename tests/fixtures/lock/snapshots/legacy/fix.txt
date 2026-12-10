@@ -1,0 +1,106 @@
+$ ctx check --fix
+exit 1
+fixed domains/sales/decisions/stage-names.md
+fixed domains/sales/guides/pipeline.md
+fixed domains/sales/tables/db.s.opps.md
+fixed index.md
+fixed domains/index.md
+fixed domains/sales/index.md
+fixed shared/index.md
+error OKF001 Concept without frontmatter (1)
+  README.md  no frontmatter; every concept needs at least `type` (OKF §4.1): a README takes `type: Readme`; add it, then run `ctx check --fix` to refresh the listings
+  why: ctx explain OKF001
+error OKF005 status that is not an OKF lifecycle (2)
+  domains/sales/decisions/stage-names.md:6  status: 'accepted' is not an OKF lifecycle status (draft, stable, deprecated)
+  domains/sales/tables/db.s.opps.md:6  status: 'curated' is not an OKF lifecycle status (draft, stable, deprecated)
+  fix: ctx upgrade
+error PRF001 profile.osi (1)
+  ctx.yaml:1  profile.osi: OSI is now Apache Ossie; use `ossie: 0.3.0.dev0` (`ctx migrate okf` does this)
+  fix: ctx upgrade
+error SCH001 Frontmatter that breaks the profile schema (6)
+  domains/sales/decisions/stage-names.md:6  status: 'accepted' is not one of ['draft', 'stable', 'deprecated']
+  domains/sales/guides/pipeline.md  a Guide page needs `title:`; add it to the frontmatter (its display name)
+  domains/sales/tables/db.s.opps.md:6  status: 'curated' is not one of ['draft', 'stable', 'deprecated']
+  domains/sales/tables/db.s.opps.md:6  status: 'curated' is not one of ['draft', 'stable', 'deprecated']
+  shared/routing/crm.md  a Routing page needs `title:`; add it to the frontmatter (its display name)
+  ... and 1 more (--verbose)
+  why: ctx explain SCH001
+warning LIF001 Invalid lifecycle setting (1)
+  ctx.yaml:15  lifecycle.certification.from_verified is deprecated: write requires: [human_verified] instead (ctx upgrade rewrites it)
+  why: ctx explain LIF001
+warning PRF003 Profile older than this ctx (1)
+  ctx.yaml:1  profile 0.6; this ctx writes 0.8
+  fix: ctx upgrade
+✗ 4 pages, 0 evals: 10 errors, 2 warnings
+next: ctx upgrade
+
+=== added domains/index.md
+# Subdirectories
+
+* [sales](sales/index.md)
+
+=== changed domains/sales/decisions/stage-names.md
+---
+id: decision:stage-names
+type: Decision
+domain: domain:sales
+title: Stage names
+status: accepted
+---
+
+# Stage names
+
+We use the CRM's stage names.
+
+=== changed domains/sales/guides/pipeline.md
+---
+id: guide:pipeline
+type: Guide
+domain: domain:sales
+name: Pipeline
+description: How to read the pipeline.
+---
+
+# Pipeline
+
+Use open opportunities only.
+
+=== changed domains/sales/index.md
+# Subdirectories
+
+* [decisions](decisions/)
+* [guides](guides/)
+* [tables](tables/)
+
+=== changed domains/sales/tables/db.s.opps.md
+---
+id: table:db.s.opps
+type: Table
+domain: domain:sales
+title: opps
+status: curated
+grain: one row per opportunity
+---
+
+# opps
+
+One row per opportunity.
+
+=== added index.md
+---
+okf_version: "0.2"
+---
+
+# Other
+
+* [README](README.md)
+
+# Subdirectories
+
+* [domains](domains/index.md)
+* [shared](shared/index.md)
+
+=== added shared/index.md
+# Subdirectories
+
+* [routing](routing/)

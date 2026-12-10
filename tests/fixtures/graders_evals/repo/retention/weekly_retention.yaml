@@ -1,0 +1,10 @@
+prompt: |-
+  What share of users active in the first week of June 2026 were active again the week after?
+graders:
+  - name: week_over_week
+    type: llm
+    rubric: |-
+      The answer compares the same users across two consecutive weeks.
+  - name: mentions_the_table
+    type: regex
+    pattern: 'events|sessions'

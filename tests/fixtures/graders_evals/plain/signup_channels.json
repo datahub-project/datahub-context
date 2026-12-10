@@ -1,0 +1,6 @@
+{
+  "name": "Signup channels",
+  "evalType": "METADATA",
+  "question": "Which field says how a user signed up?",
+  "referenceOutputs": ["my-project.analytics.signups.channel"]
+}

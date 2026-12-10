@@ -1,0 +1,113 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://datahubproject.io/schemas/ctx/v1/envelope.schema.json",
+  "title": "ctx/v1 JSON envelope",
+  "description": "What every ctx command prints with --json (the root: the base envelope), and ctx init's full, closed envelope ($defs/init). guide/output.md says what each field means; output.py has the same shapes as types.",
+  "$ref": "#/$defs/envelope",
+  "$defs": {
+    "todoItem": {
+      "type": "object",
+      "required": ["kind", "path", "detail"],
+      "properties": {
+        "kind": {"enum": ["edit", "review", "read", "split", "create"]},
+        "path": {"type": ["string", "null"]},
+        "detail": {"type": "string"},
+        "lines": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "envelope": {
+      "type": "object",
+      "required": ["schema", "command", "ok", "next"],
+      "properties": {
+        "schema": {"const": "ctx/v1"},
+        "command": {"type": "string"},
+        "ok": {"type": "boolean"},
+        "error": {"type": "string"},
+        "warnings": {"type": "array", "items": {"type": "string"}},
+        "notes": {"type": "array", "items": {"type": "string"}},
+        "todo": {"type": "array", "items": {"$ref": "#/$defs/todoItem"}},
+        "next": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "push": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["created", "push", "detail", "remote_main"],
+      "properties": {
+        "created": {"type": "boolean"},
+        "push": {"enum": ["pushed", "already_pushed", "not_pushed"]},
+        "detail": {"type": ["string", "null"]},
+        "remote_main": {"type": "boolean"}
+      }
+    },
+    "doctor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["ok", "lines", "error"],
+      "properties": {
+        "ok": {"type": ["boolean", "null"]},
+        "lines": {"type": "array", "items": {"type": "string"}},
+        "error": {"type": ["string", "null"]}
+      }
+    },
+    "protection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "applied", "applied_parts", "branch", "required_checks", "code_owner_review", "existing_rule",
+        "http_status", "plan_limit", "reason", "manual"
+      ],
+      "properties": {
+        "applied": {"type": "boolean"},
+        "applied_parts": {
+          "type": "array",
+          "items": {"enum": ["required_checks", "code_owner_review"]},
+          "uniqueItems": true
+        },
+        "branch": {"type": "string"},
+        "required_checks": {"type": "array", "items": {"type": "string"}},
+        "code_owner_review": {"type": "boolean"},
+        "existing_rule": {"type": "boolean"},
+        "http_status": {"type": ["integer", "null"]},
+        "plan_limit": {"type": ["boolean", "null"]},
+        "reason": {"type": ["string", "null"]},
+        "manual": {"type": ["string", "null"]}
+      }
+    },
+    "init": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema", "command", "ok", "dry_run", "path", "files", "steps", "github", "push", "secrets_set", "evals",
+        "doctor", "protection", "warnings", "notes", "todo", "next"
+      ],
+      "properties": {
+        "schema": {"const": "ctx/v1"},
+        "command": {"const": "init"},
+        "ok": {"type": "boolean"},
+        "error": {"type": "string"},
+        "dry_run": {"type": "boolean"},
+        "path": {"type": "string"},
+        "files": {"type": "array", "items": {"type": "string"}},
+        "steps": {"type": "array", "items": {"type": "string"}},
+        "github": {"type": ["string", "null"]},
+        "push": {"oneOf": [{"$ref": "#/$defs/push"}, {"type": "null"}]},
+        "secrets_set": {"type": "boolean"},
+        "evals": {"type": "array", "items": {"type": "string"}},
+        "doctor": {"oneOf": [{"$ref": "#/$defs/doctor"}, {"type": "null"}]},
+        "protection": {"oneOf": [{"$ref": "#/$defs/protection"}, {"type": "null"}]},
+        "warnings": {"type": "array", "items": {"type": "string"}},
+        "notes": {
+          "description": "Information, not work: among it, each ctx file left out because git shows it was deleted or moved, with how to restore it.",
+          "type": "array",
+          "items": {"type": "string"}
+        },
+        "todo": {"type": "array", "items": {"$ref": "#/$defs/todoItem"}},
+        "next": {"type": "array", "items": {"type": "string"}}
+      },
+      "if": {"properties": {"ok": {"const": false}}},
+      "then": {"required": ["error"], "properties": {"next": {"maxItems": 0}}},
+      "else": {"not": {"required": ["error"]}}
+    }
+  }
+}

@@ -1,0 +1,2 @@
+@prefix ex: <https://example.org/x#> .
+ex:A ex:b 

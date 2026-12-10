@@ -1,0 +1,61 @@
+profile:
+  name: context-as-code
+  version: '0.8'
+  okf: '0.2'
+  ossie: 0.2.0.dev0
+  rdf: '1.1'
+  odcs: 3.0.2
+project: Example context
+root: .
+domains:
+  engagement:
+    name: Engagement
+    path: domains/engagement
+  sales:
+    name: Sales
+    path: domains/sales
+layout: standard
+sync:
+  table_document_urn: urn:li:document:context-{fqn_dashed}
+  table_dataset_urn: urn:li:dataset:(urn:li:dataPlatform:snowflake,{fqn},PROD)
+vocabulary:
+  verbs:
+    filter:
+    - restrict to
+    - limit to
+    - scope to
+    join:
+    - link
+    - connect
+    deduplicate:
+    - dedupe
+    - dedup
+    - de-duplicate
+    remove:
+    - drop
+    - exclude
+    use:
+    - utilize
+    - leverage
+    - employ
+  terms:
+    soft-deleted row:
+    - tombstone
+    - deleted record
+    - deleted row
+publish:
+  targets:
+  - datahub:
+      okf: true
+      deploy: dry_run  # merges to main only dry-run (see the run's summary); set merge to publish
+lifecycle:
+  # Which pages ctx deploy certifies in DataHub (DataHub Cloud): each condition in requires must hold.
+  # human_verified: a person's verified stamp covers the page's current text. Add stable to also require
+  # status: stable. Remove requires to certify nothing. `ctx explain lifecycle` has the rest.
+  certification:
+    requires: [human_verified]
+rules:
+  # Which checks ctx check and ctx test run. Nothing is required: `ctx explain rules` lists every rule and
+  # why it exists. Add rules with select: [STG002], drop them with ignore: [LAY001], or remove extends to
+  # start from none.
+  extends: recommended-2026.11

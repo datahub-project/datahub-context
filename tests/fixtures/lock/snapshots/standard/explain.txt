@@ -1,0 +1,1329 @@
+=== ctx explain (exit 0)
+ctx keeps context for analytics agents (guides, gotchas, tables, metrics, evals) as plain files in git, tests
+every change against DataHub, and publishes it there. This is its guide: read the topic for the job at hand.
+
+Topics (ctx explain <topic>; --all prints them all):
+  start         Create a repo, connect it to DataHub, and see what to do next.
+  model         The files a context repo holds, who owns what, and which command does which job.
+  layout        What a file is, and where `ctx new` puts it.
+  domains       Domains in ctx.yaml and their links to DataHub Domains.
+  owners        Who owns a page or eval, how DataHub learns it, and what to do when an owner names no one in DataHub.
+  policies      Writing a Policy page and what it governs.
+  skills        A procedure an agent carries out, kept as an Agent Skills bundle, and how it differs from a guide or runbook.
+  identity-map  .ctx/datahub.yaml: the DataHub document each page is, the documents that are its copies, and the domain links.
+  deploy        Publish the repo's pages to DataHub from CI, and what its guards and failures mean.
+  lifecycle     Which pages publish and get certified (ctx.yaml lifecycle), and what to commit when a page replaces a DataHub document or a whole repo is done.
+  output        How to read what a command prints when you run it with --json.
+  rules         Every check is a rule with an id; a repo chooses which run, in ctx.yaml. ctx requires none.
+  plugins       What ctx test needs installed, and what it does without it.
+  import        When to import a wiki or doc tool into the repo and when to ingest it into DataHub directly, and how running an importer again brings in the source's changes, merged by git.
+  evals         The eval file's format: the apiVersion/kind header, each key, `extra`, and the schema.
+  telemetry     What ctx sends about its own runs, why, and how to turn it off.
+
+Rules (ctx explain <RULE> says why and how to fix):
+  OKF001  Concept without frontmatter
+  OKF002  Frontmatter that does not parse
+  OKF003  Concept without a type
+  OKF004  index.md or log.md with frontmatter
+  OKF005  status that is not an OKF lifecycle
+  OKF006  stale_after that is not an instant
+  OKF007  verified or generated in the wrong shape
+  OKF008  Actor outside OKF's convention
+  OSS001  Semantic model that does not parse
+  OSS002  Semantic model that breaks the Ossie schema
+  OSS003  Inline metric that is not an Ossie Metric
+  OSS004  DataHub extension that does not parse
+  OSS005  Two datasets with one name in a semantic model
+  OSS006  Model metric that names a field its dataset does not declare
+  OSS007  Semantic model in a newer Ossie than this ctx knows
+  RDF001  Ontology that does not parse
+  RDF002  Ontology not checked
+  ODC001  Data contract that does not parse
+  ODC002  Data contract in an ODCS version ctx does not read
+  ODC003  Data contract that breaks the ODCS schema
+  ODC004  Two data contracts with one id
+  ODC005  Data contract in a folder ctx does not read
+  ODC006  Data contract server whose environment contract_envs does not map
+  PRF001  profile.osi
+  PRF002  Standard version this ctx does not check
+  PRF003  Profile older than this ctx
+  IDX001  index.md out of date
+  SCH001  Frontmatter that breaks the profile schema
+  SCH002  Duplicate id
+  REF001  Reference to a page that does not exist
+  REF003  Reference listed twice
+  REF002  Depends on a superseded page
+  REF004  A URN DataHub cannot read
+  OVL001  Pages of one kind that cover the same tables
+  SKL001  SKILL.md that breaks the Agent Skills specification
+  SKL002  Skill named unlike its folder, or two skills with one name
+  SKL003  SKILL.md references a file the bundle does not hold
+  SKL004  Binary file in a skill bundle, or a bundle over its size caps
+  SKL006  Hidden characters or an encoded payload in a skill's instructions
+  SKL008  Notebook in a skill bundle with its outputs
+  DEF001  Concept defined outside its domain
+  DEF002  Concept with two homes
+  DEF003  Name with several definitions and no guidance
+  KND001  Id prefix disagrees with type
+  DOM001  Unknown domain
+  DOM002  Page declares another domain than its folder
+  DOM003  Nested domain without a declared parent, or with a reserved name
+  LIF001  Invalid lifecycle setting
+  DPL001  A reference ctx deploy would leave unlinked
+  DPL002  Invalid write_back, evals, deploy, drift_diff or contract_envs setting
+  LAY001  Page outside the standard folders
+  STG001  Harvested page without sources
+  STG002  Canonical page without an eval
+  NEW001  Not written yet
+  EVL001  snapshot_date that is not a date
+  EVL002  Eval graded on a value with no anchor
+  EVL003  Accepted query names a missing .sql file
+  EVL004  Empty or ambiguous item in an eval's list
+  EVL005  A key the eval's version does not have
+  EVL006  An eval file ctx cannot fully read
+  EVL007  An eval with no header, or one not written as ctx writes it
+  STL001  Page past stale_after
+  WRD001  Time-bound wording
+  WRD002  A date in guidance
+  IDN001  Page moved: it would publish as a new DataHub document
+  CHG001  An existing eval edited with the context it grades
+
+=== ctx explain --json (exit 0)
+{
+  "command": "explain",
+  "intro": "ctx keeps context for analytics agents (guides, gotchas, tables, metrics, evals) as plain files in git, tests\nevery change against DataHub, and publishes it there. This is its guide: read the topic for the job at hand.",
+  "next": [],
+  "ok": true,
+  "rules": [
+    {
+      "example": {
+        "bad": "# Revenue notes\n...",
+        "good": "---\ntype: Guide\nid: guide:revenue-notes\ntitle: Revenue notes\ndescription: How to answer revenue questions.\n---\n\n# Revenue notes\n..."
+      },
+      "fix": null,
+      "id": "OKF001",
+      "title": "Concept without frontmatter",
+      "why": "OKF 0.2 \u00a74.1: every markdown file except index.md and log.md is a concept, and a concept starts with YAML frontmatter holding at least `type`. Readers such as Google's Knowledge Catalog route by type. Start a page with `ctx new <kind> <name>`. A README needs `type: Readme`: add it, then run `ctx check --fix`, since the index.md listings now include the README (IDX001 until they are refreshed)."
+    },
+    {
+      "example": null,
+      "fix": null,
+      "id": "OKF002",
+      "title": "Frontmatter that does not parse",
+      "why": "The block between the first two `---` lines must be a YAML mapping, and an eval file must be YAML. ctx cannot read the page, so it lists, tests and links nothing in it until the YAML is fixed; the finding names the line where YAML stopped. Most often a value holds `: ` and needs quotes: `description: \"Handbook: retention and churn\"`."
+    },
+    {
+      "example": null,
+      "fix": null,
+      "id": "OKF003",
+      "title": "Concept without a type",
+      "why": "OKF 0.2 \u00a74.1: `type` is the one required key (Guide, Table, Decision, Runbook, Readme ...)."
+    },
+    {
+      "example": {
+        "bad": "domains/sales/index.md:\n---\nid: domain:sales\ntype: Domain\n---",
+        "good": "domains/sales/domain.md holds the frontmatter; index.md is a listing ctx check --fix writes."
+      },
+      "fix": {
+        "cmd": "ctx upgrade",
+        "safe": false
+      },
+      "id": "OKF004",
+      "title": "index.md or log.md with frontmatter",
+      "why": "OKF 0.2 \u00a78: index.md is a listing of its folder and takes no frontmatter (the root one may carry okf_version). A domain's own page is domain.md."
+    },
+    {
+      "example": null,
+      "fix": {
+        "cmd": "ctx upgrade",
+        "safe": false
+      },
+      "id": "OKF005",
+      "title": "status that is not an OKF lifecycle",
+      "why": "OKF 0.2 \u00a75.4: status is draft, stable or deprecated. An ADR's own state goes in decision_status."
+    },
+    {
+      "example": {
+        "bad": "stale_after: 90d",
+        "good": "stale_after: 2027-01-31T00:00:00Z"
+      },
+      "fix": null,
+      "id": "OKF006",
+      "title": "stale_after that is not an instant",
+      "why": "OKF 0.2 \u00a75.5: stale_after is an ISO 8601 datetime with a UTC offset, e.g. 2027-01-31T00:00:00Z, so every reader decides staleness the same way. Durations and bare dates are not read."
+    },
+    {
+      "example": {
+        "bad": "verified: 2026-10-01",
+        "good": "verified: {by: human:ana, at: 2026-10-01T00:00:00Z}"
+      },
+      "fix": null,
+      "id": "OKF007",
+      "title": "verified or generated in the wrong shape",
+      "why": "OKF 0.2 \u00a75.2: generated is {by, at}; verified is {by, at} or a list of them. Readers derive the trust tier from verified."
+    },
+    {
+      "example": null,
+      "fix": null,
+      "id": "OKF008",
+      "title": "Actor outside OKF's convention",
+      "why": "OKF 0.2 \u00a77: human:<id>, process:<id> or <producer>/<version>. Readers count a page as human-reviewed only when a human: actor verified it."
+    },
+    {
+      "example": null,
+      "fix": null,
+      "id": "OSS001",
+      "title": "Semantic model that does not parse",
+      "why": "Files under semantic/ are Apache Ossie semantic models in YAML or JSON."
+    },
+    {
+      "example": null,
+      "fix": null,
+      "id": "OSS002",
+      "title": "Semantic model that breaks the Ossie schema",
+      "why": "Each semantic model validates against the Apache Ossie core schema, so any Ossie tool can read it."
+    },
+    {
+      "example": {
+        "bad": "defines: [metric:engagement.mau]\nmetric:\n  sql: SELECT COUNT(DISTINCT user_id) FROM events",
+        "good": "defines: [metric:engagement.mau]\nmetric:\n  name: mau\n  expression:\n    dialects: [{dialect: SNOWFLAKE, expression: COUNT(DISTINCT events.user_id)}]\n  ai_context: {synonyms: [MAU]}"
+      },
+      "fix": null,
+      "id": "OSS003",
+      "title": "Inline metric that is not an Ossie Metric",
+      "why": "A page's metric: block is one Apache Ossie Metric (name, expression, description, ai_context, nonportable_extensions), named for the one metric the page defines, so any Ossie tool reads it as written."
+    },
+    {
+      "example": {
+        "bad": "nonportable_extensions:\n  - vendor_name: DATAHUB\n    data: {owner: ana@example.com}",
+        "good": "nonportable_extensions:\n  - vendor_name: DATAHUB\n    data:\n      owners: [ana@example.com]\n      glossary_terms: [engagement.active_user]"
+      },
+      "fix": null,
+      "id": "OSS004",
+      "title": "DataHub extension that does not parse",
+      "why": "DataHub metadata Ossie does not model rides in nonportable_extensions (custom_extensions in Ossie 0.2.0.dev0, whose data is a YAML string) with vendor_name DATAHUB; its data is a mapping of known keys (metric: display_name, owners, glossary_terms, upstream_datasets; dataset: urn, platform, env; model: owners, glossary_terms, domain)."
+    },
+    {
+      "example": {
+        "bad": "datasets:\n  - {name: accounts, source: db.s.accounts}\n  - {name: accounts, source: db.t.accounts}",
+        "good": "datasets:\n  - {name: s_accounts, source: db.s.accounts}\n  - {name: t_accounts, source: db.t.accounts}"
+      },
+      "fix": null,
+      "id": "OSS005",
+      "title": "Two datasets with one name in a semantic model",
+      "why": "Ossie names each dataset uniquely in its model, and a metric's expression names datasets by name; the JSON schema cannot say so. With two of one name, ctx deploy links only one of them to its table."
+    },
+    {
+      "example": {
+        "bad": "datasets:\n  - {name: accounts, source: db.s.accounts}\nmetrics:\n  - name: arr\n    expression: {sql: SUM(accounts.arr_usd)}",
+        "good": "datasets:\n  - name: accounts\n    source: db.s.accounts\n    fields:\n      - {name: arr_usd, expression: {sql: arr_usd}}\nmetrics:\n  - name: arr\n    expression: {sql: SUM(accounts.arr_usd)}"
+      },
+      "fix": null,
+      "id": "OSS006",
+      "title": "Model metric that names a field its dataset does not declare",
+      "why": "In Apache Ossie, a metric on the model reads its datasets' fields, named <dataset>.<field>, not their tables' columns; a dataset that declares no fields exposes nothing to it. A metric that reads one table can live on that dataset instead (datasets[].metrics), where source.<column> names the column. ctx upgrade adds the fields when it moves a 0.2.0.dev0 model."
+    },
+    {
+      "example": null,
+      "fix": {
+        "cmd": "pip install -U datahub-context",
+        "safe": false
+      },
+      "id": "OSS007",
+      "title": "Semantic model in a newer Ossie than this ctx knows",
+      "why": "ctx checks a model against the Ossie schema of the version it declares, and vendors only the versions it knows. A newer one would fail an older schema for no fault of its own, so ctx skips it and says so."
+    },
+    {
+      "example": null,
+      "fix": null,
+      "id": "RDF001",
+      "title": "Ontology that does not parse",
+      "why": "Files under ontology/ are RDF 1.1 Turtle."
+    },
+    {
+      "example": null,
+      "fix": {
+        "cmd": "pip install 'datahub-context[rdf]'",
+        "safe": false
+      },
+      "id": "RDF002",
+      "title": "Ontology not checked",
+      "why": "Parsing Turtle needs rdflib."
+    },
+    {
+      "example": null,
+      "fix": null,
+      "id": "ODC001",
+      "title": "Data contract that does not parse",
+      "why": "Files under contracts/ are Open Data Contract Standard (ODCS) v3 contracts, one YAML mapping each."
+    },
+    {
+      "example": null,
+      "fix": null,
+      "id": "ODC002",
+      "title": "Data contract in an ODCS version ctx does not read",
+      "why": "A contract's apiVersion is one DataHub reads (v3.0.0 to v3.2.0); DataHub skips any other."
+    },
+    {
+      "example": null,
+      "fix": null,
+      "id": "ODC003",
+      "title": "Data contract that breaks the ODCS schema",
+      "why": "Each contract validates against the ODCS JSON Schema for its apiVersion, so any ODCS tool reads it, and DataHub publishes it."
+    },
+    {
+      "example": null,
+      "fix": null,
+      "id": "ODC004",
+      "title": "Two data contracts with one id",
+      "why": "A contract's id names its datasets in DataHub; two contracts with one id would write over each other."
+    },
+    {
+      "example": null,
+      "fix": null,
+      "id": "ODC005",
+      "title": "Data contract in a folder ctx does not read",
+      "why": "ctx reads contracts from contracts/ and from each declared domain's contracts/ folder. A YAML file in any other contracts/ folder (a team folder inside a domain that ctx.yaml does not declare) would be neither checked nor published, so it is reported instead. Move it, or declare its folder as a domain."
+    },
+    {
+      "example": null,
+      "fix": null,
+      "id": "ODC006",
+      "title": "Data contract server whose environment contract_envs does not map",
+      "why": "With contract_envs set on the datahub target, ctx deploy links each contract server's table under the DataHub env its environment maps to (dev to DEV). A server whose environment the mapping leaves out would be linked under PROD, where the table may not be. Add the environment to contract_envs."
+    },
+    {
+      "example": null,
+      "fix": {
+        "cmd": "ctx upgrade",
+        "safe": false
+      },
+      "id": "PRF001",
+      "title": "profile.osi",
+      "why": "OSI is now Apache Ossie; ctx.yaml names it profile.ossie."
+    },
+    {
+      "example": null,
+      "fix": {
+        "cmd": "ctx upgrade",
+        "safe": false
+      },
+      "id": "PRF002",
+      "title": "Standard version this ctx does not check",
+      "why": "ctx.yaml pins a version of a standard other than the one this ctx validates. Upgrade ctx, or the repo."
+    },
+    {
+      "example": null,
+      "fix": {
+        "cmd": "ctx upgrade",
+        "safe": false
+      },
+      "id": "PRF003",
+      "title": "Profile older than this ctx",
+      "why": "The repo was written for an older profile; ctx upgrade moves pages, ctx.yaml, AGENTS.md and the workflows forward. Review its diff."
+    },
+    {
+      "example": null,
+      "fix": {
+        "cmd": "ctx check --fix",
+        "safe": true
+      },
+      "id": "IDX001",
+      "title": "index.md out of date",
+      "why": "index.md files are listings ctx writes from frontmatter (OKF \u00a78). They are never edited by hand."
+    },
+    {
+      "example": null,
+      "fix": null,
+      "id": "SCH001",
+      "title": "Frontmatter that breaks the profile schema",
+      "why": "Each page kind has a schema in schemas/. The message names the field."
+    },
+    {
+      "example": null,
+      "fix": null,
+      "id": "SCH002",
+      "title": "Duplicate id",
+      "why": "Every page has one id, and ids are unique: other pages, evals and DataHub refer to it."
+    },
+    {
+      "example": null,
+      "fix": null,
+      "id": "REF001",
+      "title": "Reference to a page that does not exist",
+      "why": "related, depends_on, decided_in, superseded_by and an eval's covers must name a page in the repo when they point at a guide, runbook, routing, decision or eval, and a skill bundle in the repo when they point at a skill (skill:<name>)."
+    },
+    {
+      "example": null,
+      "fix": null,
+      "id": "REF003",
+      "title": "Reference listed twice",
+      "why": "Each reference appears once."
+    },
+    {
+      "example": null,
+      "fix": null,
+      "id": "REF002",
+      "title": "Depends on a superseded page",
+      "why": "Follow superseded_by to the page that replaced it."
+    },
+    {
+      "example": null,
+      "fix": null,
+      "id": "REF004",
+      "title": "A URN DataHub cannot read",
+      "why": "Each URN in related_assets and applies_to must parse as a DataHub URN: a dataset is urn:li:dataset:(urn:li:dataPlatform:<platform>,<name>,<env>), not urn:li:dataset:<name>. ctx deploy leaves such a link out of the page and lists it as unresolved. Copy the URN from DataHub, or name a table by its id (table:<db>.<schema>.<table>)."
+    },
+    {
+      "example": {
+        "bad": "shared/guides/orders.md and shared/guides/orders-plugin.md, each covers: [table:db.s.orders, table:db.s.order_items]",
+        "good": "one shared/guides/orders.md holding what both said; or, both kept, each lists the other under related"
+      },
+      "fix": null,
+      "id": "OVL001",
+      "title": "Pages of one kind that cover the same tables",
+      "why": "Two guides (or decisions, runbooks, routing pages) whose covers name the same tables, at least two and 80% of the tables either covers, are often one piece of guidance written twice: two teams' copies, or a file imported from two repos. Agents read both, and once they drift apart they contradict each other. ctx compares only covers, never the text, so read the two side by side: merge them into one page, or, when both are meant (one for analysts, one for on-call), name each other under related and the finding goes away. `ctx import guides` lists such pairs after an import. Not in recommended-2026.11."
+    },
+    {
+      "example": {
+        "bad": "---\nname: Weekly Report\ndescription: Builds the weekly report.\nowners: [@example-org/analytics]\n---",
+        "good": "---\nname: weekly-report\ndescription: Builds the weekly revenue report from the revenue metrics. Use when asked for the weekly report.\nmetadata:\n  version: \"1.0\"\n---"
+      },
+      "fix": null,
+      "id": "SKL001",
+      "title": "SKILL.md that breaks the Agent Skills specification",
+      "why": "A skill is an Agent Skills bundle (agentskills.io), read by Claude Code, Codex and other hosts as it is. Its SKILL.md starts with YAML frontmatter holding name (1-64 lowercase letters, digits and hyphens, no hyphen at either end or two in a row) and description (what the skill does and when to use it, at most 1024 characters), and optionally license, compatibility (at most 500 characters), allowed-tools (one string) and metadata (strings to strings). No other key: ctx adds none, and a host's validator rejects any other. Team data goes under metadata. `ctx new skill <name>` writes one that passes."
+    },
+    {
+      "example": null,
+      "fix": null,
+      "id": "SKL002",
+      "title": "Skill named unlike its folder, or two skills with one name",
+      "why": "A skill's id is skill:<name>, from its folder, and the specification requires the folder and name to match. Evals and pages name a skill by that id, so it is unique in the repo: two bundles with one name, even in different domains, would publish to one DataHub skill. Rename the folder or the name."
+    },
+    {
+      "example": {
+        "bad": "Run [the build script](scripts/build.py). (no scripts/build.py in the bundle)",
+        "good": "skills/weekly-report/scripts/build.py, committed with the SKILL.md that names it"
+      },
+      "fix": null,
+      "id": "SKL003",
+      "title": "SKILL.md references a file the bundle does not hold",
+      "why": "An agent that loads the skill follows its links and paths (references/guide.md, scripts/build.py) from the bundle's folder. A file that is missing, or outside the bundle, is a step the agent cannot take. Add the file, or fix the path."
+    },
+    {
+      "example": null,
+      "fix": null,
+      "id": "SKL004",
+      "title": "Binary file in a skill bundle, or a bundle over its size caps",
+      "why": "A bundle holds reviewable text: instructions, references, small scripts and templates, reviewed in the pull request that changes them. A binary (an executable, an archive, an image, a file with NUL bytes or not in UTF-8) cannot be reviewed, so it is never in the repo: the skill names it as a pinned package in compatibility. Each file is at most 256 KB and the bundle at most 2 MB, so padding cannot hide a payload from a scanner."
+    },
+    {
+      "example": null,
+      "fix": null,
+      "id": "SKL006",
+      "title": "Hidden characters or an encoded payload in a skill's instructions",
+      "why": "SKILL.md and references/ are what an agent reads and follows. Bidirectional controls and zero-width characters make text read differently than it runs, and a long base64 run is a payload a reviewer cannot read: both are how malicious skills got past review. Remove them; keep instructions as plain text."
+    },
+    {
+      "example": null,
+      "fix": null,
+      "id": "SKL008",
+      "title": "Notebook in a skill bundle with its outputs",
+      "why": "A notebook's outputs can hold query results, so customer data, and they are not part of the procedure. Clear them before committing: `jupyter nbconvert --clear-output --inplace <file>`."
+    },
+    {
+      "example": null,
+      "fix": null,
+      "id": "DEF001",
+      "title": "Concept defined outside its domain",
+      "why": "metric:<domain>.<slug> lives in that domain; metric:<slug> is conformed and lives in shared/ or semantic/."
+    },
+    {
+      "example": null,
+      "fix": null,
+      "id": "DEF002",
+      "title": "Concept with two homes",
+      "why": "A metric, segment or entity is defined by exactly one page."
+    },
+    {
+      "example": {
+        "bad": "metric:sales.revenue and metric:finance.revenue, and no page says which to use",
+        "good": "shared/guides/revenue.md:\ndisambiguates: [metric:sales.revenue, metric:finance.revenue]\n# and the body says which to use when"
+      },
+      "fix": null,
+      "id": "DEF003",
+      "title": "Name with several definitions and no guidance",
+      "why": "Several definitions of one name are fine when a page in shared/ lists them under disambiguates and says which to use when."
+    },
+    {
+      "example": null,
+      "fix": null,
+      "id": "KND001",
+      "title": "Id prefix disagrees with type",
+      "why": "A page's kind comes from its `type`, and its id names the same kind: `type: Guide` takes `guide:<slug>`, `type: Table` takes `table:<db.schema.table>`. Other pages reference it by id, so the two must agree. Change whichever is wrong."
+    },
+    {
+      "example": null,
+      "fix": null,
+      "id": "DOM001",
+      "title": "Unknown domain",
+      "why": "`domain:` names a domain ctx.yaml does not declare. Declare it under `domains:` in ctx.yaml (a nested domain as `parent.child`), or fix the name."
+    },
+    {
+      "example": null,
+      "fix": null,
+      "id": "DOM002",
+      "title": "Page declares another domain than its folder",
+      "why": "The page sits in one domain's folder and declares another in `domain:`. The declaration wins, so the folder misleads readers. Move the file to the declared domain's folder, or fix `domain:`."
+    },
+    {
+      "example": null,
+      "fix": null,
+      "id": "DOM003",
+      "title": "Nested domain without a declared parent, or with a reserved name",
+      "why": "`finance.revenue` is a child of `finance`, which ctx.yaml must also declare. A child's slug cannot be a standard folder name (guides, tables, decisions, evals, policies, semantic, ontology): its folder would collide with its parent's."
+    },
+    {
+      "example": null,
+      "fix": null,
+      "id": "LIF001",
+      "title": "Invalid lifecycle setting",
+      "why": "ctx.yaml `lifecycle` (or a domain's) sets what a page with no status means (default_status: draft or stable), what ctx deploy publishes (publish.min_status: draft or stable; publish.require_verified), and when ctx certifies a page (certification.requires: human_verified, and optionally stable; not set, ctx certifies nothing) and what a change does to it (certification.on_content_change: keep, flag or revoke). Fix the value; `ctx explain lifecycle` describes each. The older certification.from_verified still works, with a warning to rename it (`ctx upgrade` does)."
+    },
+    {
+      "example": null,
+      "fix": null,
+      "id": "DPL001",
+      "title": "A reference ctx deploy would leave unlinked",
+      "why": "`ctx test` computes the plan `ctx deploy` publishes from. A reference that names nothing DataHub can link (a table with no `sync.table_dataset_urn`, a domain the identity map does not link, an asset of a kind a document cannot link) is published as text, not as an edge, so agents cannot follow it. Set the template, run `ctx reconcile --write`, or drop the reference."
+    },
+    {
+      "example": null,
+      "fix": null,
+      "id": "DPL002",
+      "title": "Invalid write_back, evals, deploy, drift_diff or contract_envs setting",
+      "why": "`write_back` on the datahub target brings edits made in DataHub back to the repo: `mode` (pull_request, the default, direct_commit, or proposals: DataHub proposals come back as pull requests, one per page and author, and an edit made directly in DataHub is replaced on the next deploy), `schedule` (a 5-field cron, UTC; hourly by default) and optionally `connection` (the GitHub App connection URN). It needs OKF on (no `okf: false`), or a page written back loses its frontmatter. `evals` (true, the default, or false) says whether ctx deploy publishes the repo's evals as DataHub's hosted evals. A deploy hook provisions both (SPEC.md 7.5). `deploy` says what a merge to main does: dry_run (a dry run; nothing is published) or merge (publish); release is not supported yet. `drift_diff` says what the hourly drift issue may show of DataHub's text and values: private_only (the default: only in a private GitHub repo), always, or never. `contract_envs` maps each data contract `servers[].environment` to the DataHub env its tables are ingested under (`dev: DEV`). Fix the value."
+    },
+    {
+      "example": null,
+      "fix": null,
+      "id": "LAY001",
+      "title": "Page outside the standard folders",
+      "why": "With `layout: standard`, each kind has its folders (ctx new writes there), so people and tools find pages without searching. Move the file, or set `layout: custom` in ctx.yaml for a repo that keeps its own layout. When the message says so, `ctx check --fix --move <path>` moves that one page and keeps its DataHub document; plain `ctx check --fix` never moves files."
+    },
+    {
+      "example": null,
+      "fix": null,
+      "id": "STG001",
+      "title": "Harvested page without sources",
+      "why": "stage: harvested means the page follows DataHub sources; list them in derived_from."
+    },
+    {
+      "example": null,
+      "fix": null,
+      "id": "STG002",
+      "title": "Canonical page without an eval",
+      "why": "stage: canonical means the page leads; an eval must cover it so a regression is caught."
+    },
+    {
+      "example": {
+        "bad": "## Rules\n\n<!-- What to do ... -->",
+        "good": "## Rules\n\n- Use ORDERS for order counts; never sum line items."
+      },
+      "fix": null,
+      "id": "NEW001",
+      "title": "Not written yet",
+      "why": "The page still holds only the sections `ctx new` wrote, or the eval has no reference query, or an Ossie metric's expression or dataset's source is still the placeholder `ctx new` wrote. Write the rules and cautions (a page), the SQL that answers the question (an eval), or the measure and the table (a metric: ctx deploy does not publish it until then). A locked eval with no query cannot grade anything, so it is an error."
+    },
+    {
+      "example": null,
+      "fix": null,
+      "id": "EVL001",
+      "title": "snapshot_date that is not a date",
+      "why": "Use YYYY-MM-DD."
+    },
+    {
+      "example": {
+        "bad": "grading: answer\n# no anchor: the right answer changes every day",
+        "good": "grading: answer\nsnapshot_date: 2026-09-30   # or stable_source: table:db.s.snapshot\n# or grade the query instead:\ngrading: query"
+      },
+      "fix": null,
+      "id": "EVL002",
+      "title": "Eval graded on a value with no anchor",
+      "why": "An eval graded on its answer needs snapshot_date or stable_source, or the expected value drifts with the data. Or grade the query instead. A METADATA eval (`eval_type: METADATA`) is exempt: its answer is about the catalog, which does not drift with the data."
+    },
+    {
+      "example": {
+        "bad": "reference_query: [dau.sql, dau.2.sql]   # and only dau.sql beside dau.yaml",
+        "good": "reference_query: [dau.sql, dau.2.sql]   # dau.sql and dau.2.sql both beside dau.yaml"
+      },
+      "fix": null,
+      "id": "EVL003",
+      "title": "Accepted query names a missing .sql file",
+      "why": "Each item of a `reference_query` list is one accepted answer: inline SQL, or the name of a `.sql` file beside the eval's YAML. An item naming a file that is not there publishes an empty accepted answer. Add the file, fix its name, or remove the item. Not in recommended-2026.11: `select: [EVL003]` runs it."
+    },
+    {
+      "example": {
+        "bad": "judge:\n  guidelines:\n    - {name: counts_users, rubric: Counts distinct users.}\n    - {name: counts_users}",
+        "good": "judge:\n  guidelines:\n    - {name: counts_users, rubric: Counts distinct users.}\n    - {name: one_day, rubric: Filters to the one day asked about.}"
+      },
+      "fix": null,
+      "id": "EVL004",
+      "title": "Empty or ambiguous item in an eval's list",
+      "why": "Each item of a `reference_query` or `reference_answer` list is one accepted answer, and each item of a `judge.guidelines` list is one judge condition, graded on its own. An empty item publishes an empty answer or a condition with no guidelines, which fails whatever the agent says; a `{name, rubric}` item needs its rubric; and a name labels the item's result in ctx test, so each is used once. Fill in or remove the item, or rename it. Not in recommended-2026.11: `select: [EVL004]` runs it."
+    },
+    {
+      "example": {
+        "bad": "apiVersion: \"1.0\"\nkind: Eval\nid: eval:dau\nrefrence_query: dau.sql\nteam_notes: flaky on Mondays",
+        "good": "apiVersion: \"1.0\"\nkind: Eval\nid: eval:dau\nreference_query: dau.sql\nextra:\n  team_notes: flaky on Mondays"
+      },
+      "fix": null,
+      "id": "EVL005",
+      "title": "A key the eval's version does not have",
+      "why": "An eval file is in a format with a version (`apiVersion`, SPEC \u00a75.2), and ctx checks it against that version's schema (`ctx explain evals` carries it). A key the version does not have, at the top or inside `judge`, `criteria`, `provenance` or `suggested_domain`, is one ctx ignores: a misspelled `refrence_query` is no error, just an eval with no accepted query. Fix its spelling, or put a team's own data under `extra`, which ctx neither reads nor checks. An error in a file with the header; a warning in one without, which keeps the leniency it had. Not in recommended-2026.11: `select: [EVL005]` runs it."
+    },
+    {
+      "example": {
+        "bad": "apiVersion: \"2.0\"   # written by a newer ctx than the one installed",
+        "good": "pip install -U datahub-context   # then ctx check reads it"
+      },
+      "fix": null,
+      "id": "EVL006",
+      "title": "An eval file ctx cannot fully read",
+      "why": "A newer minor `apiVersion` (1.1 when ctx reads 1.0) is read best effort, its new keys unchecked: a warning. A newer major (2.0), a version that does not parse, or a `namespace/version` ctx does not know is not read at all: an error, and ctx test lists the eval as not run while ctx deploy leaves its DataHub eval as it is (never retired). Upgrade ctx (pip install -U datahub-context). A YAML file with an `eval:` id and a `kind` other than Eval is not an eval at all: a warning. Not in recommended-2026.11: `select: [EVL006]` runs it."
+    },
+    {
+      "example": {
+        "bad": "id: eval:dau\ntier: candidate\nquestion: How many distinct users had an event on 2026-06-01?",
+        "good": "apiVersion: \"1.0\"\nkind: Eval\nid: eval:dau\ntier: candidate\nquestion: How many distinct users had an event on 2026-06-01?"
+      },
+      "fix": {
+        "cmd": "ctx check --fix",
+        "safe": true
+      },
+      "id": "EVL007",
+      "title": "An eval with no header, or one not written as ctx writes it",
+      "why": "An eval file starts with `apiVersion: \"1.0\"` and `kind: Eval`, so every reader (ctx, an editor, a team's own harness) can tell which format it is in. A file without them is read as 1.0. `apiVersion` is quoted: unquoted, YAML reads 1.10 as 1.1. `ctx check --fix` writes the two lines at the top as a text edit (comments, key order and `extra` stay byte for byte), but only in a file with no EVL005 or SCH001 finding, since the header turns EVL005's warnings into errors. In a file with no header, a v1 schema failure the older eval.schema.json did not check is EVL007 too, naming the key: the header would make it SCH001. Adding the header changes nothing ctx test grades or ctx deploy publishes. Not in recommended-2026.11: `select: [EVL007]` runs it."
+    },
+    {
+      "example": null,
+      "fix": null,
+      "id": "STL001",
+      "title": "Page past stale_after",
+      "why": "Re-verify the page (add a verified event) and move stale_after forward."
+    },
+    {
+      "example": {
+        "bad": "Currently, use the orders_v2 table.",
+        "good": "Use the orders_v2 table."
+      },
+      "fix": null,
+      "id": "WRD001",
+      "title": "Time-bound wording",
+      "why": "Guidance should still hold a year from now. Evidence and dates belong in the PR or a decision record."
+    },
+    {
+      "example": null,
+      "fix": null,
+      "id": "WRD002",
+      "title": "A date in guidance",
+      "why": "Dates belong in decision records."
+    },
+    {
+      "example": null,
+      "fix": {
+        "cmd": "ctx check --fix",
+        "safe": true
+      },
+      "id": "IDN001",
+      "title": "Page moved: it would publish as a new DataHub document",
+      "why": "A document's URN follows its file's path. A moved page keeps its document only through its entry in .ctx/datahub.yaml; without it, ctx deploy publishes a new document and removes the old one, with its usage and any edits made in DataHub. `ctx check --fix` moves the entry to the new path (or pins the old path's URN). Commit it with the move."
+    },
+    {
+      "example": {
+        "bad": "one PR edits domains/sales/guides/orders.md and changes the expected answer in the existing domains/sales/evals/orders.yaml (covers: [table:db.s.orders])",
+        "good": "PR 1: the eval edit, reviewed on its own. PR 2: the guide, which ctx test grades with the merged eval."
+      },
+      "fix": null,
+      "id": "CHG001",
+      "title": "An existing eval edited with the context it grades",
+      "why": "A change that edits an eval and the context it covers can loosen the test it is graded by. ctx test still grades the change with the default branch's version of the eval, but the edited eval is what grades every later change. Say in the PR why the eval changed, or open the eval edit as its own PR. A new eval added with its page is fine: it has no earlier answer to loosen. Not in recommended."
+    }
+  ],
+  "schema": "ctx/v1",
+  "topics": [
+    {
+      "name": "start",
+      "summary": "Create a repo, connect it to DataHub, and see what to do next.",
+      "title": "Starting a context repo"
+    },
+    {
+      "name": "model",
+      "summary": "The files a context repo holds, who owns what, and which command does which job.",
+      "title": "What ctx is and how a change flows"
+    },
+    {
+      "name": "layout",
+      "summary": "What a file is, and where `ctx new` puts it.",
+      "title": "What a file is, and where it goes"
+    },
+    {
+      "name": "domains",
+      "summary": "Domains in ctx.yaml and their links to DataHub Domains.",
+      "title": "Domains, in the repo and in DataHub"
+    },
+    {
+      "name": "owners",
+      "summary": "Who owns a page or eval, how DataHub learns it, and what to do when an owner names no one in DataHub.",
+      "title": "Owners: CODEOWNERS first, owners.map where names differ, frontmatter for one page"
+    },
+    {
+      "name": "policies",
+      "summary": "Writing a Policy page and what it governs.",
+      "title": "Policy pages"
+    },
+    {
+      "name": "skills",
+      "summary": "A procedure an agent carries out, kept as an Agent Skills bundle, and how it differs from a guide or runbook.",
+      "title": "Skills"
+    },
+    {
+      "name": "identity-map",
+      "summary": ".ctx/datahub.yaml: the DataHub document each page is, the documents that are its copies, and the domain links.",
+      "title": "The identity map: which DataHub document each page is"
+    },
+    {
+      "name": "deploy",
+      "summary": "Publish the repo's pages to DataHub from CI, and what its guards and failures mean.",
+      "title": "ctx deploy: what it publishes and what stops it"
+    },
+    {
+      "name": "lifecycle",
+      "summary": "Which pages publish and get certified (ctx.yaml lifecycle), and what to commit when a page replaces a DataHub document or a whole repo is done.",
+      "title": "Publishing, certifying, replacing and retiring content in DataHub"
+    },
+    {
+      "name": "output",
+      "summary": "How to read what a command prints when you run it with --json.",
+      "title": "JSON output and exit codes"
+    },
+    {
+      "name": "rules",
+      "summary": "Every check is a rule with an id; a repo chooses which run, in ctx.yaml. ctx requires none.",
+      "title": "Rules: what ctx check and ctx test report"
+    },
+    {
+      "name": "plugins",
+      "summary": "What ctx test needs installed, and what it does without it.",
+      "title": "Plugins: who answers, who grades, extra checks, where results go, importers"
+    },
+    {
+      "name": "import",
+      "summary": "When to import a wiki or doc tool into the repo and when to ingest it into DataHub directly, and how running an importer again brings in the source's changes, merged by git.",
+      "title": "Import: bringing in context from other places"
+    },
+    {
+      "name": "evals",
+      "summary": "The eval file's format: the apiVersion/kind header, each key, `extra`, and the schema.",
+      "title": "Evals: the eval file's format"
+    },
+    {
+      "name": "telemetry",
+      "summary": "What ctx sends about its own runs, why, and how to turn it off.",
+      "title": "Telemetry"
+    }
+  ]
+}
+
+=== CHG001 (exit 0)
+CHG001: An existing eval edited with the context it grades
+
+A change that edits an eval and the context it covers can loosen the test it is graded by. ctx test still grades the change with the default branch's version of the eval, but the edited eval is what grades every later change. Say in the PR why the eval changed, or open the eval edit as its own PR. A new eval added with its page is fine: it has no earlier answer to loosen. Not in recommended.
+
+bad:
+  one PR edits domains/sales/guides/orders.md and changes the expected answer in the existing domains/sales/evals/orders.yaml (covers: [table:db.s.orders])
+good:
+  PR 1: the eval edit, reviewed on its own. PR 2: the guide, which ctx test grades with the merged eval.
+
+
+=== DEF001 (exit 0)
+DEF001: Concept defined outside its domain
+
+metric:<domain>.<slug> lives in that domain; metric:<slug> is conformed and lives in shared/ or semantic/.
+
+
+=== DEF002 (exit 0)
+DEF002: Concept with two homes
+
+A metric, segment or entity is defined by exactly one page.
+
+
+=== DEF003 (exit 0)
+DEF003: Name with several definitions and no guidance
+
+Several definitions of one name are fine when a page in shared/ lists them under disambiguates and says which to use when.
+
+bad:
+  metric:sales.revenue and metric:finance.revenue, and no page says which to use
+good:
+  shared/guides/revenue.md:
+  disambiguates: [metric:sales.revenue, metric:finance.revenue]
+  # and the body says which to use when
+
+
+=== DOM001 (exit 0)
+DOM001: Unknown domain
+
+`domain:` names a domain ctx.yaml does not declare. Declare it under `domains:` in ctx.yaml (a nested domain as `parent.child`), or fix the name.
+
+
+=== DOM002 (exit 0)
+DOM002: Page declares another domain than its folder
+
+The page sits in one domain's folder and declares another in `domain:`. The declaration wins, so the folder misleads readers. Move the file to the declared domain's folder, or fix `domain:`.
+
+
+=== DOM003 (exit 0)
+DOM003: Nested domain without a declared parent, or with a reserved name
+
+`finance.revenue` is a child of `finance`, which ctx.yaml must also declare. A child's slug cannot be a standard folder name (guides, tables, decisions, evals, policies, semantic, ontology): its folder would collide with its parent's.
+
+
+=== DPL001 (exit 0)
+DPL001: A reference ctx deploy would leave unlinked
+
+`ctx test` computes the plan `ctx deploy` publishes from. A reference that names nothing DataHub can link (a table with no `sync.table_dataset_urn`, a domain the identity map does not link, an asset of a kind a document cannot link) is published as text, not as an edge, so agents cannot follow it. Set the template, run `ctx reconcile --write`, or drop the reference.
+
+
+=== DPL002 (exit 0)
+DPL002: Invalid write_back, evals, deploy, drift_diff or contract_envs setting
+
+`write_back` on the datahub target brings edits made in DataHub back to the repo: `mode` (pull_request, the default, direct_commit, or proposals: DataHub proposals come back as pull requests, one per page and author, and an edit made directly in DataHub is replaced on the next deploy), `schedule` (a 5-field cron, UTC; hourly by default) and optionally `connection` (the GitHub App connection URN). It needs OKF on (no `okf: false`), or a page written back loses its frontmatter. `evals` (true, the default, or false) says whether ctx deploy publishes the repo's evals as DataHub's hosted evals. A deploy hook provisions both (SPEC.md 7.5). `deploy` says what a merge to main does: dry_run (a dry run; nothing is published) or merge (publish); release is not supported yet. `drift_diff` says what the hourly drift issue may show of DataHub's text and values: private_only (the default: only in a private GitHub repo), always, or never. `contract_envs` maps each data contract `servers[].environment` to the DataHub env its tables are ingested under (`dev: DEV`). Fix the value.
+
+
+=== EVL001 (exit 0)
+EVL001: snapshot_date that is not a date
+
+Use YYYY-MM-DD.
+
+
+=== EVL002 (exit 0)
+EVL002: Eval graded on a value with no anchor
+
+An eval graded on its answer needs snapshot_date or stable_source, or the expected value drifts with the data. Or grade the query instead. A METADATA eval (`eval_type: METADATA`) is exempt: its answer is about the catalog, which does not drift with the data.
+
+bad:
+  grading: answer
+  # no anchor: the right answer changes every day
+good:
+  grading: answer
+  snapshot_date: 2026-09-30   # or stable_source: table:db.s.snapshot
+  # or grade the query instead:
+  grading: query
+
+
+=== EVL003 (exit 0)
+EVL003: Accepted query names a missing .sql file
+
+Each item of a `reference_query` list is one accepted answer: inline SQL, or the name of a `.sql` file beside the eval's YAML. An item naming a file that is not there publishes an empty accepted answer. Add the file, fix its name, or remove the item. Not in recommended-2026.11: `select: [EVL003]` runs it.
+
+bad:
+  reference_query: [dau.sql, dau.2.sql]   # and only dau.sql beside dau.yaml
+good:
+  reference_query: [dau.sql, dau.2.sql]   # dau.sql and dau.2.sql both beside dau.yaml
+
+
+=== EVL004 (exit 0)
+EVL004: Empty or ambiguous item in an eval's list
+
+Each item of a `reference_query` or `reference_answer` list is one accepted answer, and each item of a `judge.guidelines` list is one judge condition, graded on its own. An empty item publishes an empty answer or a condition with no guidelines, which fails whatever the agent says; a `{name, rubric}` item needs its rubric; and a name labels the item's result in ctx test, so each is used once. Fill in or remove the item, or rename it. Not in recommended-2026.11: `select: [EVL004]` runs it.
+
+bad:
+  judge:
+    guidelines:
+      - {name: counts_users, rubric: Counts distinct users.}
+      - {name: counts_users}
+good:
+  judge:
+    guidelines:
+      - {name: counts_users, rubric: Counts distinct users.}
+      - {name: one_day, rubric: Filters to the one day asked about.}
+
+
+=== EVL005 (exit 0)
+EVL005: A key the eval's version does not have
+
+An eval file is in a format with a version (`apiVersion`, SPEC §5.2), and ctx checks it against that version's schema (`ctx explain evals` carries it). A key the version does not have, at the top or inside `judge`, `criteria`, `provenance` or `suggested_domain`, is one ctx ignores: a misspelled `refrence_query` is no error, just an eval with no accepted query. Fix its spelling, or put a team's own data under `extra`, which ctx neither reads nor checks. An error in a file with the header; a warning in one without, which keeps the leniency it had. Not in recommended-2026.11: `select: [EVL005]` runs it.
+
+bad:
+  apiVersion: "1.0"
+  kind: Eval
+  id: eval:dau
+  refrence_query: dau.sql
+  team_notes: flaky on Mondays
+good:
+  apiVersion: "1.0"
+  kind: Eval
+  id: eval:dau
+  reference_query: dau.sql
+  extra:
+    team_notes: flaky on Mondays
+
+
+=== EVL006 (exit 0)
+EVL006: An eval file ctx cannot fully read
+
+A newer minor `apiVersion` (1.1 when ctx reads 1.0) is read best effort, its new keys unchecked: a warning. A newer major (2.0), a version that does not parse, or a `namespace/version` ctx does not know is not read at all: an error, and ctx test lists the eval as not run while ctx deploy leaves its DataHub eval as it is (never retired). Upgrade ctx (pip install -U datahub-context). A YAML file with an `eval:` id and a `kind` other than Eval is not an eval at all: a warning. Not in recommended-2026.11: `select: [EVL006]` runs it.
+
+bad:
+  apiVersion: "2.0"   # written by a newer ctx than the one installed
+good:
+  pip install -U datahub-context   # then ctx check reads it
+
+
+=== EVL007 (exit 0)
+EVL007: An eval with no header, or one not written as ctx writes it
+
+An eval file starts with `apiVersion: "1.0"` and `kind: Eval`, so every reader (ctx, an editor, a team's own harness) can tell which format it is in. A file without them is read as 1.0. `apiVersion` is quoted: unquoted, YAML reads 1.10 as 1.1. `ctx check --fix` writes the two lines at the top as a text edit (comments, key order and `extra` stay byte for byte), but only in a file with no EVL005 or SCH001 finding, since the header turns EVL005's warnings into errors. In a file with no header, a v1 schema failure the older eval.schema.json did not check is EVL007 too, naming the key: the header would make it SCH001. Adding the header changes nothing ctx test grades or ctx deploy publishes. Not in recommended-2026.11: `select: [EVL007]` runs it.
+
+bad:
+  id: eval:dau
+  tier: candidate
+  question: How many distinct users had an event on 2026-06-01?
+good:
+  apiVersion: "1.0"
+  kind: Eval
+  id: eval:dau
+  tier: candidate
+  question: How many distinct users had an event on 2026-06-01?
+
+fix: ctx check --fix  (safe: ctx check --fix applies it)
+
+=== IDN001 (exit 0)
+IDN001: Page moved: it would publish as a new DataHub document
+
+A document's URN follows its file's path. A moved page keeps its document only through its entry in .ctx/datahub.yaml; without it, ctx deploy publishes a new document and removes the old one, with its usage and any edits made in DataHub. `ctx check --fix` moves the entry to the new path (or pins the old path's URN). Commit it with the move.
+
+fix: ctx check --fix  (safe: ctx check --fix applies it)
+
+=== IDX001 (exit 0)
+IDX001: index.md out of date
+
+index.md files are listings ctx writes from frontmatter (OKF §8). They are never edited by hand.
+
+fix: ctx check --fix  (safe: ctx check --fix applies it)
+
+=== KND001 (exit 0)
+KND001: Id prefix disagrees with type
+
+A page's kind comes from its `type`, and its id names the same kind: `type: Guide` takes `guide:<slug>`, `type: Table` takes `table:<db.schema.table>`. Other pages reference it by id, so the two must agree. Change whichever is wrong.
+
+
+=== LAY001 (exit 0)
+LAY001: Page outside the standard folders
+
+With `layout: standard`, each kind has its folders (ctx new writes there), so people and tools find pages without searching. Move the file, or set `layout: custom` in ctx.yaml for a repo that keeps its own layout. When the message says so, `ctx check --fix --move <path>` moves that one page and keeps its DataHub document; plain `ctx check --fix` never moves files.
+
+
+=== LIF001 (exit 0)
+LIF001: Invalid lifecycle setting
+
+ctx.yaml `lifecycle` (or a domain's) sets what a page with no status means (default_status: draft or stable), what ctx deploy publishes (publish.min_status: draft or stable; publish.require_verified), and when ctx certifies a page (certification.requires: human_verified, and optionally stable; not set, ctx certifies nothing) and what a change does to it (certification.on_content_change: keep, flag or revoke). Fix the value; `ctx explain lifecycle` describes each. The older certification.from_verified still works, with a warning to rename it (`ctx upgrade` does).
+
+
+=== NEW001 (exit 0)
+NEW001: Not written yet
+
+The page still holds only the sections `ctx new` wrote, or the eval has no reference query, or an Ossie metric's expression or dataset's source is still the placeholder `ctx new` wrote. Write the rules and cautions (a page), the SQL that answers the question (an eval), or the measure and the table (a metric: ctx deploy does not publish it until then). A locked eval with no query cannot grade anything, so it is an error.
+
+bad:
+  ## Rules
+  
+  <!-- What to do ... -->
+good:
+  ## Rules
+  
+  - Use ORDERS for order counts; never sum line items.
+
+
+=== ODC001 (exit 0)
+ODC001: Data contract that does not parse
+
+Files under contracts/ are Open Data Contract Standard (ODCS) v3 contracts, one YAML mapping each.
+
+
+=== ODC002 (exit 0)
+ODC002: Data contract in an ODCS version ctx does not read
+
+A contract's apiVersion is one DataHub reads (v3.0.0 to v3.2.0); DataHub skips any other.
+
+
+=== ODC003 (exit 0)
+ODC003: Data contract that breaks the ODCS schema
+
+Each contract validates against the ODCS JSON Schema for its apiVersion, so any ODCS tool reads it, and DataHub publishes it.
+
+
+=== ODC004 (exit 0)
+ODC004: Two data contracts with one id
+
+A contract's id names its datasets in DataHub; two contracts with one id would write over each other.
+
+
+=== ODC005 (exit 0)
+ODC005: Data contract in a folder ctx does not read
+
+ctx reads contracts from contracts/ and from each declared domain's contracts/ folder. A YAML file in any other contracts/ folder (a team folder inside a domain that ctx.yaml does not declare) would be neither checked nor published, so it is reported instead. Move it, or declare its folder as a domain.
+
+
+=== ODC006 (exit 0)
+ODC006: Data contract server whose environment contract_envs does not map
+
+With contract_envs set on the datahub target, ctx deploy links each contract server's table under the DataHub env its environment maps to (dev to DEV). A server whose environment the mapping leaves out would be linked under PROD, where the table may not be. Add the environment to contract_envs.
+
+
+=== OKF001 (exit 0)
+OKF001: Concept without frontmatter
+
+OKF 0.2 §4.1: every markdown file except index.md and log.md is a concept, and a concept starts with YAML frontmatter holding at least `type`. Readers such as Google's Knowledge Catalog route by type. Start a page with `ctx new <kind> <name>`. A README needs `type: Readme`: add it, then run `ctx check --fix`, since the index.md listings now include the README (IDX001 until they are refreshed).
+
+bad:
+  # Revenue notes
+  ...
+good:
+  ---
+  type: Guide
+  id: guide:revenue-notes
+  title: Revenue notes
+  description: How to answer revenue questions.
+  ---
+  
+  # Revenue notes
+  ...
+
+
+=== OKF002 (exit 0)
+OKF002: Frontmatter that does not parse
+
+The block between the first two `---` lines must be a YAML mapping, and an eval file must be YAML. ctx cannot read the page, so it lists, tests and links nothing in it until the YAML is fixed; the finding names the line where YAML stopped. Most often a value holds `: ` and needs quotes: `description: "Handbook: retention and churn"`.
+
+
+=== OKF003 (exit 0)
+OKF003: Concept without a type
+
+OKF 0.2 §4.1: `type` is the one required key (Guide, Table, Decision, Runbook, Readme ...).
+
+
+=== OKF004 (exit 0)
+OKF004: index.md or log.md with frontmatter
+
+OKF 0.2 §8: index.md is a listing of its folder and takes no frontmatter (the root one may carry okf_version). A domain's own page is domain.md.
+
+bad:
+  domains/sales/index.md:
+  ---
+  id: domain:sales
+  type: Domain
+  ---
+good:
+  domains/sales/domain.md holds the frontmatter; index.md is a listing ctx check --fix writes.
+
+fix: ctx upgrade
+
+=== OKF005 (exit 0)
+OKF005: status that is not an OKF lifecycle
+
+OKF 0.2 §5.4: status is draft, stable or deprecated. An ADR's own state goes in decision_status.
+
+fix: ctx upgrade
+
+=== OKF006 (exit 0)
+OKF006: stale_after that is not an instant
+
+OKF 0.2 §5.5: stale_after is an ISO 8601 datetime with a UTC offset, e.g. 2027-01-31T00:00:00Z, so every reader decides staleness the same way. Durations and bare dates are not read.
+
+bad:
+  stale_after: 90d
+good:
+  stale_after: 2027-01-31T00:00:00Z
+
+
+=== OKF007 (exit 0)
+OKF007: verified or generated in the wrong shape
+
+OKF 0.2 §5.2: generated is {by, at}; verified is {by, at} or a list of them. Readers derive the trust tier from verified.
+
+bad:
+  verified: 2026-10-01
+good:
+  verified: {by: human:ana, at: 2026-10-01T00:00:00Z}
+
+
+=== OKF008 (exit 0)
+OKF008: Actor outside OKF's convention
+
+OKF 0.2 §7: human:<id>, process:<id> or <producer>/<version>. Readers count a page as human-reviewed only when a human: actor verified it.
+
+
+=== OSS001 (exit 0)
+OSS001: Semantic model that does not parse
+
+Files under semantic/ are Apache Ossie semantic models in YAML or JSON.
+
+
+=== OSS002 (exit 0)
+OSS002: Semantic model that breaks the Ossie schema
+
+Each semantic model validates against the Apache Ossie core schema, so any Ossie tool can read it.
+
+
+=== OSS003 (exit 0)
+OSS003: Inline metric that is not an Ossie Metric
+
+A page's metric: block is one Apache Ossie Metric (name, expression, description, ai_context, nonportable_extensions), named for the one metric the page defines, so any Ossie tool reads it as written.
+
+bad:
+  defines: [metric:engagement.mau]
+  metric:
+    sql: SELECT COUNT(DISTINCT user_id) FROM events
+good:
+  defines: [metric:engagement.mau]
+  metric:
+    name: mau
+    expression:
+      dialects: [{dialect: SNOWFLAKE, expression: COUNT(DISTINCT events.user_id)}]
+    ai_context: {synonyms: [MAU]}
+
+
+=== OSS004 (exit 0)
+OSS004: DataHub extension that does not parse
+
+DataHub metadata Ossie does not model rides in nonportable_extensions (custom_extensions in Ossie 0.2.0.dev0, whose data is a YAML string) with vendor_name DATAHUB; its data is a mapping of known keys (metric: display_name, owners, glossary_terms, upstream_datasets; dataset: urn, platform, env; model: owners, glossary_terms, domain).
+
+bad:
+  nonportable_extensions:
+    - vendor_name: DATAHUB
+      data: {owner: ana@example.com}
+good:
+  nonportable_extensions:
+    - vendor_name: DATAHUB
+      data:
+        owners: [ana@example.com]
+        glossary_terms: [engagement.active_user]
+
+
+=== OSS005 (exit 0)
+OSS005: Two datasets with one name in a semantic model
+
+Ossie names each dataset uniquely in its model, and a metric's expression names datasets by name; the JSON schema cannot say so. With two of one name, ctx deploy links only one of them to its table.
+
+bad:
+  datasets:
+    - {name: accounts, source: db.s.accounts}
+    - {name: accounts, source: db.t.accounts}
+good:
+  datasets:
+    - {name: s_accounts, source: db.s.accounts}
+    - {name: t_accounts, source: db.t.accounts}
+
+
+=== OSS006 (exit 0)
+OSS006: Model metric that names a field its dataset does not declare
+
+In Apache Ossie, a metric on the model reads its datasets' fields, named <dataset>.<field>, not their tables' columns; a dataset that declares no fields exposes nothing to it. A metric that reads one table can live on that dataset instead (datasets[].metrics), where source.<column> names the column. ctx upgrade adds the fields when it moves a 0.2.0.dev0 model.
+
+bad:
+  datasets:
+    - {name: accounts, source: db.s.accounts}
+  metrics:
+    - name: arr
+      expression: {sql: SUM(accounts.arr_usd)}
+good:
+  datasets:
+    - name: accounts
+      source: db.s.accounts
+      fields:
+        - {name: arr_usd, expression: {sql: arr_usd}}
+  metrics:
+    - name: arr
+      expression: {sql: SUM(accounts.arr_usd)}
+
+
+=== OSS007 (exit 0)
+OSS007: Semantic model in a newer Ossie than this ctx knows
+
+ctx checks a model against the Ossie schema of the version it declares, and vendors only the versions it knows. A newer one would fail an older schema for no fault of its own, so ctx skips it and says so.
+
+fix: pip install -U datahub-context
+
+=== OVL001 (exit 0)
+OVL001: Pages of one kind that cover the same tables
+
+Two guides (or decisions, runbooks, routing pages) whose covers name the same tables, at least two and 80% of the tables either covers, are often one piece of guidance written twice: two teams' copies, or a file imported from two repos. Agents read both, and once they drift apart they contradict each other. ctx compares only covers, never the text, so read the two side by side: merge them into one page, or, when both are meant (one for analysts, one for on-call), name each other under related and the finding goes away. `ctx import guides` lists such pairs after an import. Not in recommended-2026.11.
+
+bad:
+  shared/guides/orders.md and shared/guides/orders-plugin.md, each covers: [table:db.s.orders, table:db.s.order_items]
+good:
+  one shared/guides/orders.md holding what both said; or, both kept, each lists the other under related
+
+
+=== PRF001 (exit 0)
+PRF001: profile.osi
+
+OSI is now Apache Ossie; ctx.yaml names it profile.ossie.
+
+fix: ctx upgrade
+
+=== PRF002 (exit 0)
+PRF002: Standard version this ctx does not check
+
+ctx.yaml pins a version of a standard other than the one this ctx validates. Upgrade ctx, or the repo.
+
+fix: ctx upgrade
+
+=== PRF003 (exit 0)
+PRF003: Profile older than this ctx
+
+The repo was written for an older profile; ctx upgrade moves pages, ctx.yaml, AGENTS.md and the workflows forward. Review its diff.
+
+fix: ctx upgrade
+
+=== RDF001 (exit 0)
+RDF001: Ontology that does not parse
+
+Files under ontology/ are RDF 1.1 Turtle.
+
+
+=== RDF002 (exit 0)
+RDF002: Ontology not checked
+
+Parsing Turtle needs rdflib.
+
+fix: pip install 'datahub-context[rdf]'
+
+=== REF001 (exit 0)
+REF001: Reference to a page that does not exist
+
+related, depends_on, decided_in, superseded_by and an eval's covers must name a page in the repo when they point at a guide, runbook, routing, decision or eval, and a skill bundle in the repo when they point at a skill (skill:<name>).
+
+
+=== REF002 (exit 0)
+REF002: Depends on a superseded page
+
+Follow superseded_by to the page that replaced it.
+
+
+=== REF003 (exit 0)
+REF003: Reference listed twice
+
+Each reference appears once.
+
+
+=== REF004 (exit 0)
+REF004: A URN DataHub cannot read
+
+Each URN in related_assets and applies_to must parse as a DataHub URN: a dataset is urn:li:dataset:(urn:li:dataPlatform:<platform>,<name>,<env>), not urn:li:dataset:<name>. ctx deploy leaves such a link out of the page and lists it as unresolved. Copy the URN from DataHub, or name a table by its id (table:<db>.<schema>.<table>).
+
+
+=== SCH001 (exit 0)
+SCH001: Frontmatter that breaks the profile schema
+
+Each page kind has a schema in schemas/. The message names the field.
+
+
+=== SCH002 (exit 0)
+SCH002: Duplicate id
+
+Every page has one id, and ids are unique: other pages, evals and DataHub refer to it.
+
+
+=== SKL001 (exit 0)
+SKL001: SKILL.md that breaks the Agent Skills specification
+
+A skill is an Agent Skills bundle (agentskills.io), read by Claude Code, Codex and other hosts as it is. Its SKILL.md starts with YAML frontmatter holding name (1-64 lowercase letters, digits and hyphens, no hyphen at either end or two in a row) and description (what the skill does and when to use it, at most 1024 characters), and optionally license, compatibility (at most 500 characters), allowed-tools (one string) and metadata (strings to strings). No other key: ctx adds none, and a host's validator rejects any other. Team data goes under metadata. `ctx new skill <name>` writes one that passes.
+
+bad:
+  ---
+  name: Weekly Report
+  description: Builds the weekly report.
+  owners: [@example-org/analytics]
+  ---
+good:
+  ---
+  name: weekly-report
+  description: Builds the weekly revenue report from the revenue metrics. Use when asked for the weekly report.
+  metadata:
+    version: "1.0"
+  ---
+
+
+=== SKL002 (exit 0)
+SKL002: Skill named unlike its folder, or two skills with one name
+
+A skill's id is skill:<name>, from its folder, and the specification requires the folder and name to match. Evals and pages name a skill by that id, so it is unique in the repo: two bundles with one name, even in different domains, would publish to one DataHub skill. Rename the folder or the name.
+
+
+=== SKL003 (exit 0)
+SKL003: SKILL.md references a file the bundle does not hold
+
+An agent that loads the skill follows its links and paths (references/guide.md, scripts/build.py) from the bundle's folder. A file that is missing, or outside the bundle, is a step the agent cannot take. Add the file, or fix the path.
+
+bad:
+  Run [the build script](scripts/build.py). (no scripts/build.py in the bundle)
+good:
+  skills/weekly-report/scripts/build.py, committed with the SKILL.md that names it
+
+
+=== SKL004 (exit 0)
+SKL004: Binary file in a skill bundle, or a bundle over its size caps
+
+A bundle holds reviewable text: instructions, references, small scripts and templates, reviewed in the pull request that changes them. A binary (an executable, an archive, an image, a file with NUL bytes or not in UTF-8) cannot be reviewed, so it is never in the repo: the skill names it as a pinned package in compatibility. Each file is at most 256 KB and the bundle at most 2 MB, so padding cannot hide a payload from a scanner.
+
+
+=== SKL006 (exit 0)
+SKL006: Hidden characters or an encoded payload in a skill's instructions
+
+SKILL.md and references/ are what an agent reads and follows. Bidirectional controls and zero-width characters make text read differently than it runs, and a long base64 run is a payload a reviewer cannot read: both are how malicious skills got past review. Remove them; keep instructions as plain text.
+
+
+=== SKL008 (exit 0)
+SKL008: Notebook in a skill bundle with its outputs
+
+A notebook's outputs can hold query results, so customer data, and they are not part of the procedure. Clear them before committing: `jupyter nbconvert --clear-output --inplace <file>`.
+
+
+=== STG001 (exit 0)
+STG001: Harvested page without sources
+
+stage: harvested means the page follows DataHub sources; list them in derived_from.
+
+
+=== STG002 (exit 0)
+STG002: Canonical page without an eval
+
+stage: canonical means the page leads; an eval must cover it so a regression is caught.
+
+
+=== STL001 (exit 0)
+STL001: Page past stale_after
+
+Re-verify the page (add a verified event) and move stale_after forward.
+
+
+=== WRD001 (exit 0)
+WRD001: Time-bound wording
+
+Guidance should still hold a year from now. Evidence and dates belong in the PR or a decision record.
+
+bad:
+  Currently, use the orders_v2 table.
+good:
+  Use the orders_v2 table.
+
+
+=== WRD002 (exit 0)
+WRD002: A date in guidance
+
+Dates belong in decision records.
+

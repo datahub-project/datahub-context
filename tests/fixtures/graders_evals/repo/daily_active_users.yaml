@@ -1,0 +1,36 @@
+prompt: |-
+  How many distinct users had an event on 2026-06-01?
+runs: 5
+source: analytics help channel
+graders:
+  - name: counts_distinct_users
+    type: llm
+    rubric: |-
+      The answer counts distinct user_id values, not rows.
+  - name: filters_the_day
+    type: llm
+    rubric: |-
+      The answer restricts event_date to 2026-06-01.
+  - name: no_select_star
+    type: regex
+    pattern: '(?i)select\s+\*'
+    match: false
+datahub:
+  urn: "urn:li:eval:daily-active-users"
+  description: |-
+    Daily active users for one day.
+  evalType: SQL
+  assetReference:
+    mustReference:
+      - "urn:li:dataset:(urn:li:dataPlatform:bigquery,my-project.analytics.events,PROD)"
+    mustNotReference:
+      - "urn:li:dataset:(urn:li:dataPlatform:bigquery,my-project.staging.events_raw,PROD)"
+  referenceOutputs:
+    - |-
+      SELECT COUNT(DISTINCT user_id) AS active_users
+      FROM `my-project.analytics.events`
+      WHERE event_date = '2026-06-01'
+    - |-
+      SELECT COUNT(DISTINCT user_id) AS active_users
+      FROM `my-project.analytics.sessions`
+      WHERE session_date = '2026-06-01'

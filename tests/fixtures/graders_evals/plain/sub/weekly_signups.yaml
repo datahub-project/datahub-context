@@ -1,0 +1,18 @@
+urn: "urn:li:eval:weekly-signups"
+name: Weekly signups
+description: New users per week.
+evalType: SQL
+question: How many users signed up in the week of 2026-06-01?
+referenceOutputs:
+  - output: |-
+      SELECT COUNT(*) AS signups
+      FROM `my-project.analytics.signups`
+      WHERE signup_week = '2026-06-01'
+conditions:
+  - type: LLM_JUDGE
+    llmJudge:
+      guidelines: The answer counts signups in that one week.
+assetReference:
+  mustReference:
+    - "urn:li:dataset:(urn:li:dataPlatform:bigquery,my-project.analytics.signups,PROD)"
+owner_team: growth

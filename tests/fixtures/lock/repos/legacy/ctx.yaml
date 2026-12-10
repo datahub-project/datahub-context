@@ -1,0 +1,17 @@
+profile:
+  name: context-as-code
+  version: '0.6'
+  okf: '0.2'
+  osi: '0.1'
+project: Legacy example
+domains:
+  sales:
+    name: Sales
+sync:
+  table_dataset_urn: urn:li:dataset:(urn:li:dataPlatform:snowflake,{fqn},PROD)
+publish:
+  targets:
+  - datahub
+lifecycle:
+  certification:
+    from_verified: true

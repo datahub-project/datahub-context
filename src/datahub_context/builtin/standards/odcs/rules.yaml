@@ -1,0 +1,25 @@
+# The rules the ODCS standard checks. `ctx explain <id>` prints each; `rules.py` merges them into the catalog.
+# id, title, why; optional: fix (a command that fixes it), safe (`ctx check --fix` applies it), bad and good.
+- id: ODC001
+  title: Data contract that does not parse
+  why: Files under contracts/ are Open Data Contract Standard (ODCS) v3 contracts, one YAML mapping each.
+- id: ODC002
+  title: Data contract in an ODCS version ctx does not read
+  why: A contract's apiVersion is one DataHub reads (v3.0.0 to v3.2.0); DataHub skips any other.
+- id: ODC003
+  title: Data contract that breaks the ODCS schema
+  why: Each contract validates against the ODCS JSON Schema for its apiVersion, so any ODCS tool reads it, and DataHub
+    publishes it.
+- id: ODC004
+  title: Two data contracts with one id
+  why: A contract's id names its datasets in DataHub; two contracts with one id would write over each other.
+- id: ODC005
+  title: Data contract in a folder ctx does not read
+  why: ctx reads contracts from contracts/ and from each declared domain's contracts/ folder. A YAML file in any other
+    contracts/ folder (a team folder inside a domain that ctx.yaml does not declare) would be neither checked nor
+    published, so it is reported instead. Move it, or declare its folder as a domain.
+- id: ODC006
+  title: Data contract server whose environment contract_envs does not map
+  why: With contract_envs set on the datahub target, ctx deploy links each contract server's table under the DataHub
+    env its environment maps to (dev to DEV). A server whose environment the mapping leaves out would be linked
+    under PROD, where the table may not be. Add the environment to contract_envs.

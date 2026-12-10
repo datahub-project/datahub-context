@@ -1,0 +1,14 @@
+id: eval:accounts-owner
+# tier: candidate reports its result on pull requests but never blocks a merge.
+# To make it block, set tier: locked and replace TODO(owner) with a real owner (an email or a group).
+tier: candidate
+owners:
+- finance@example.com
+question: Who owns the accounts table?
+covers:
+- table:db.s.accounts
+grading: answer
+# The answer a correct response gives, in words. The grader compares the agent's answer to it.
+reference_answer: The finance team owns db.s.accounts.
+# The date reference_answer was true. Answers about your data change; this says when this one held.
+snapshot_date: 2026-11-20

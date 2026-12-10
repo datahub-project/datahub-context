@@ -1,0 +1,86 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "datahub-context"
+version = "0.1.0"
+description = "An open source CLI from DataHub to manage context the same way you manage code, on top of open standards."
+requires-python = ">=3.11"
+readme = "README.md"
+license = {text = "Apache-2.0"}
+dependencies = [
+    "click>=8",
+    "PyYAML>=5,<7.0.0",
+    "requests>=2.28",
+    "jsonschema>=4.18",
+]
+
+[project.urls]
+Homepage = "https://github.com/datahub-project/datahub-context"
+Repository = "https://github.com/datahub-project/datahub-context"
+Issues = "https://github.com/datahub-project/datahub-context/issues"
+Specification = "https://github.com/datahub-project/datahub-context/blob/main/SPEC.md"
+DataHub = "https://datahub.com"
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pytest-cov>=5"]
+# Eval import parses reference SQL to find the tables an eval covers.
+evals = ["sqlglot>=25"]
+# Parse the ontology (RDF Turtle) in `ctx test`.
+rdf = ["rdflib>=7"]
+# Publish pages with DataHub's GitHub documents source, read from the local clone, and ODCS contracts with its
+# odcs source (`ctx deploy`).
+deploy = ["acryl-datahub[odcs]==1.9.0.1rc2"]
+
+[project.scripts]
+ctx = "datahub_context.cli:main"
+
+# The plugins ctx ships, through the same entry points as anyone's (SPEC.md §8.4). ctx ships no eval
+# harness: one is installed next to it (a package that registers ctx.eval_harnesses).
+[project.entry-points."ctx.judges"]
+sql-match = "datahub_context.builtin.judges:SqlMatchJudge"
+
+[project.entry-points."ctx.checks"]
+deploy-plan = "datahub_context.builtin.checks:DeployPlanCheck"
+
+[project.entry-points."ctx.reporters"]
+github = "datahub_context.builtin.reporters:GitHubReporter"
+json = "datahub_context.builtin.reporters:JsonReporter"
+
+# Where anonymous telemetry goes (ctx explain telemetry); an installed sink replaces this one.
+[project.entry-points."ctx.telemetry_sinks"]
+datahub = "datahub_context.telemetry:MixpanelSink"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"datahub_context" = ["templates/*", "templates/schemas/*", "skills/*/*", "guide/*", "builtin/standards/*/rules.yaml", "builtin/standards/*/schemas/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.coverage.run]
+source = ["datahub_context"]
+
+[tool.coverage.report]
+# A floor, not a target: CI fails when a change lowers coverage below it. Raise it as coverage grows.
+fail_under = 80
+show_missing = true
+skip_covered = true
+
+[tool.ruff]
+target-version = "py311"
+line-length = 88
+exclude = ["venv", ".venv", "build", "dist"]
+
+[tool.ruff.lint]
+extend-select = ["B", "E", "F", "I"]
+ignore = ["E501"]
+
+[tool.mypy]
+python_version = "3.11"
+ignore_missing_imports = true
+follow_imports = "silent"
+exclude = ["venv", ".venv", "build", "dist", "templates"]

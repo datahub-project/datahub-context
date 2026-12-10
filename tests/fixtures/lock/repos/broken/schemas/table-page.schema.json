@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "table page frontmatter",
+  "type": "object",
+  "required": [
+    "id",
+    "type",
+    "title",
+    "domain",
+    "grain"
+  ],
+  "properties": {
+    "type": {
+      "const": "Table"
+    },
+    "status": {
+      "enum": [
+        "draft",
+        "stable",
+        "deprecated"
+      ]
+    },
+    "tier": {
+      "type": "string",
+      "description": "The table's layer as the team names it: raw, staging, canonical, mart."
+    },
+    "freshness": {
+      "type": "string",
+      "description": "How fresh the data is, as a reader needs it: a sync interval or a schedule."
+    },
+    "hygiene_filter": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "required_filters": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "sql"
+        ]
+      }
+    },
+    "join_keys": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "column",
+          "references"
+        ],
+        "properties": {
+          "column": {
+            "type": "string"
+          },
+          "references": {
+            "type": "string",
+            "pattern": "^table:"
+          },
+          "references_column": {
+            "type": "string",
+            "description": "Column on the referenced table. Required for new entries; backfilled from the target's primary key where known."
+          }
+        }
+      }
+    },
+    "superseded_by": {
+      "type": "string",
+      "pattern": "^table:"
+    }
+  }
+}

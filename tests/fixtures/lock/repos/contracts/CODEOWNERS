@@ -1,0 +1,8 @@
+# Review routing. Replace the placeholder teams with your GitHub teams.
+* @example-org/context-admins
+/semantic/ @example-org/context-admins  # conformed metrics and dimensions: the named metric owner must approve
+/ontology/ @example-org/context-admins  # classes and relations every domain shares
+/shared/ @example-org/context-admins
+/runbooks/ @example-org/context-admins
+/domains/engagement/ @example-org/engagement-owners
+/domains/sales/ @example-org/sales-owners

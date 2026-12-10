@@ -1,0 +1,76 @@
+# The rules the Ossie standard checks. `ctx explain <id>` prints each; `rules.py` merges them into the catalog.
+# id, title, why; optional: fix (a command that fixes it), safe (`ctx check --fix` applies it), bad and good.
+- id: OSS001
+  title: Semantic model that does not parse
+  why: Files under semantic/ are Apache Ossie semantic models in YAML or JSON.
+- id: OSS002
+  title: Semantic model that breaks the Ossie schema
+  why: Each semantic model validates against the Apache Ossie core schema, so any Ossie tool can read it.
+- id: OSS003
+  title: Inline metric that is not an Ossie Metric
+  why: 'A page''s metric: block is one Apache Ossie Metric (name, expression, description, ai_context, nonportable_extensions),
+    named for the one metric the page defines, so any Ossie tool reads it as written.'
+  bad: |-
+    defines: [metric:engagement.mau]
+    metric:
+      sql: SELECT COUNT(DISTINCT user_id) FROM events
+  good: |-
+    defines: [metric:engagement.mau]
+    metric:
+      name: mau
+      expression:
+        dialects: [{dialect: SNOWFLAKE, expression: COUNT(DISTINCT events.user_id)}]
+      ai_context: {synonyms: [MAU]}
+- id: OSS004
+  title: DataHub extension that does not parse
+  why: 'DataHub metadata Ossie does not model rides in nonportable_extensions (custom_extensions in Ossie 0.2.0.dev0,
+    whose data is a YAML string) with vendor_name DATAHUB; its data is a mapping of known keys (metric: display_name, owners, glossary_terms, upstream_datasets; dataset: urn, platform,
+    env; model: owners, glossary_terms, domain).'
+  bad: |-
+    nonportable_extensions:
+      - vendor_name: DATAHUB
+        data: {owner: ana@example.com}
+  good: |-
+    nonportable_extensions:
+      - vendor_name: DATAHUB
+        data:
+          owners: [ana@example.com]
+          glossary_terms: [engagement.active_user]
+- id: OSS005
+  title: Two datasets with one name in a semantic model
+  why: Ossie names each dataset uniquely in its model, and a metric's expression names datasets by name; the JSON
+    schema cannot say so. With two of one name, ctx deploy links only one of them to its table.
+  bad: |-
+    datasets:
+      - {name: accounts, source: db.s.accounts}
+      - {name: accounts, source: db.t.accounts}
+  good: |-
+    datasets:
+      - {name: s_accounts, source: db.s.accounts}
+      - {name: t_accounts, source: db.t.accounts}
+- id: OSS006
+  title: Model metric that names a field its dataset does not declare
+  why: 'In Apache Ossie, a metric on the model reads its datasets'' fields, named <dataset>.<field>, not their
+    tables'' columns; a dataset that declares no fields exposes nothing to it. A metric that reads one table can
+    live on that dataset instead (datasets[].metrics), where source.<column> names the column. ctx upgrade adds
+    the fields when it moves a 0.2.0.dev0 model.'
+  bad: |-
+    datasets:
+      - {name: accounts, source: db.s.accounts}
+    metrics:
+      - name: arr
+        expression: {sql: SUM(accounts.arr_usd)}
+  good: |-
+    datasets:
+      - name: accounts
+        source: db.s.accounts
+        fields:
+          - {name: arr_usd, expression: {sql: arr_usd}}
+    metrics:
+      - name: arr
+        expression: {sql: SUM(accounts.arr_usd)}
+- id: OSS007
+  title: Semantic model in a newer Ossie than this ctx knows
+  why: ctx checks a model against the Ossie schema of the version it declares, and vendors only the versions it
+    knows. A newer one would fail an older schema for no fault of its own, so ctx skips it and says so.
+  fix: pip install -U datahub-context

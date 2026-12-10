@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "recipe",
+  "type": "object",
+  "required": [
+    "id",
+    "title",
+    "status",
+    "owners",
+    "question_triggers",
+    "depends_on"
+  ]
+}

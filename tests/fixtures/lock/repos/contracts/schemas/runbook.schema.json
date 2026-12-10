@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "runbook frontmatter",
+  "type": "object",
+  "required": [
+    "id",
+    "type",
+    "title"
+  ],
+  "properties": {
+    "type": {
+      "const": "Runbook"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^runbook:"
+    },
+    "title": {
+      "type": "string"
+    },
+    "covers": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^table:"
+      }
+    }
+  }
+}

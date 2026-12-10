@@ -1,0 +1,241 @@
+{
+  "no_judge": {
+    "urn": "urn:li:eval:no-judge",
+    "name": "Events table only",
+    "description": "Events table only.",
+    "question": "Events table only?",
+    "evalType": "METADATA",
+    "agentUrn": null,
+    "origin": "NATIVE",
+    "referenceOutputs": [
+      {
+        "output": "my-project.analytics.events"
+      }
+    ],
+    "conditions": [
+      {
+        "type": "ASSET_REFERENCE",
+        "llmJudge": null,
+        "assetReference": {
+          "mustReference": [
+            "urn:li:dataset:(urn:li:dataPlatform:bigquery,my-project.analytics.events,PROD)"
+          ],
+          "mustNotReference": null
+        }
+      }
+    ]
+  },
+  "must_not_reference": {
+    "urn": "urn:li:eval:must-not",
+    "name": "Not the raw table",
+    "description": "Not the raw table.",
+    "question": "Not the raw table?",
+    "evalType": "SQL",
+    "agentUrn": null,
+    "origin": "NATIVE",
+    "referenceOutputs": [
+      {
+        "output": "SELECT COUNT(DISTINCT user_id) FROM `my-project.analytics.events` WHERE event_date = '2026-06-01'"
+      }
+    ],
+    "conditions": [
+      {
+        "type": "LLM_JUDGE",
+        "llmJudge": {
+          "guidelines": "Counts distinct users."
+        },
+        "assetReference": null
+      },
+      {
+        "type": "ASSET_REFERENCE",
+        "llmJudge": null,
+        "assetReference": {
+          "mustReference": [
+            "urn:li:dataset:(urn:li:dataPlatform:bigquery,my-project.analytics.events,PROD)"
+          ],
+          "mustNotReference": [
+            "urn:li:dataset:(urn:li:dataPlatform:bigquery,my-project.staging.events_raw,PROD)"
+          ]
+        }
+      }
+    ]
+  },
+  "asset_conditions_around_a_judge": {
+    "urn": "urn:li:eval:interleaved",
+    "name": "Two required tables",
+    "description": "Two required tables.",
+    "question": "Two required tables?",
+    "evalType": "SQL",
+    "agentUrn": null,
+    "origin": "NATIVE",
+    "referenceOutputs": [
+      {
+        "output": "SELECT COUNT(DISTINCT user_id) FROM `my-project.analytics.events` WHERE event_date = '2026-06-01'"
+      }
+    ],
+    "conditions": [
+      {
+        "type": "ASSET_REFERENCE",
+        "llmJudge": null,
+        "assetReference": {
+          "mustReference": [
+            "urn:li:dataset:(urn:li:dataPlatform:bigquery,my-project.analytics.events,PROD)"
+          ],
+          "mustNotReference": null
+        }
+      },
+      {
+        "type": "LLM_JUDGE",
+        "llmJudge": {
+          "guidelines": "Counts distinct users."
+        },
+        "assetReference": null
+      },
+      {
+        "type": "ASSET_REFERENCE",
+        "llmJudge": null,
+        "assetReference": {
+          "mustReference": [
+            "urn:li:dataset:(urn:li:dataPlatform:bigquery,my-project.analytics.sessions,PROD)"
+          ],
+          "mustNotReference": null
+        }
+      }
+    ]
+  },
+  "a_urn_the_template_cannot_rebuild": {
+    "urn": "urn:li:eval:dev-table",
+    "name": "A dev table",
+    "description": "A dev table.",
+    "question": "A dev table?",
+    "evalType": "SQL",
+    "agentUrn": null,
+    "origin": "NATIVE",
+    "referenceOutputs": [
+      {
+        "output": "SELECT COUNT(DISTINCT user_id) FROM `my-project.analytics.events` WHERE event_date = '2026-06-01'"
+      }
+    ],
+    "conditions": [
+      {
+        "type": "LLM_JUDGE",
+        "llmJudge": {
+          "guidelines": "Counts distinct users."
+        },
+        "assetReference": null
+      },
+      {
+        "type": "ASSET_REFERENCE",
+        "llmJudge": null,
+        "assetReference": {
+          "mustReference": [
+            "urn:li:dataset:(urn:li:dataPlatform:bigquery,my-project.analytics.events,DEV)"
+          ],
+          "mustNotReference": null
+        }
+      }
+    ]
+  },
+  "an_empty_accepted_answer": {
+    "urn": "urn:li:eval:empty-item",
+    "name": "An empty answer",
+    "description": "An empty answer.",
+    "question": "An empty answer?",
+    "evalType": "METADATA",
+    "agentUrn": null,
+    "origin": "NATIVE",
+    "referenceOutputs": [
+      {
+        "output": "my-project.analytics.events"
+      },
+      {
+        "output": ""
+      }
+    ],
+    "conditions": [
+      {
+        "type": "LLM_JUDGE",
+        "llmJudge": {
+          "guidelines": "Names the events table."
+        },
+        "assetReference": null
+      }
+    ]
+  },
+  "null_eval_type": {
+    "urn": "urn:li:eval:null-type",
+    "name": "No type",
+    "description": "No type.",
+    "question": "No type?",
+    "evalType": null,
+    "agentUrn": null,
+    "origin": "NATIVE",
+    "referenceOutputs": [
+      {
+        "output": "SELECT COUNT(DISTINCT user_id) FROM `my-project.analytics.events` WHERE event_date = '2026-06-01'"
+      }
+    ],
+    "conditions": [
+      {
+        "type": "LLM_JUDGE",
+        "llmJudge": {
+          "guidelines": "Counts distinct users."
+        },
+        "assetReference": null
+      }
+    ]
+  },
+  "description_with_trailing_whitespace": {
+    "urn": "urn:li:eval:desc-space",
+    "name": "Spaced description",
+    "description": "Spaced description.\n\n",
+    "question": "Spaced description?",
+    "evalType": "SQL",
+    "agentUrn": null,
+    "origin": "NATIVE",
+    "referenceOutputs": [
+      {
+        "output": "SELECT COUNT(DISTINCT user_id) FROM `my-project.analytics.events` WHERE event_date = '2026-06-01'"
+      }
+    ],
+    "conditions": [
+      {
+        "type": "LLM_JUDGE",
+        "llmJudge": {
+          "guidelines": "Counts distinct users."
+        },
+        "assetReference": null
+      }
+    ]
+  },
+  "null_judge_guidelines": {
+    "urn": "urn:li:eval:null-judge",
+    "name": "A judge without guidelines",
+    "description": "A judge without guidelines.",
+    "question": "A judge without guidelines?",
+    "evalType": "SQL",
+    "agentUrn": null,
+    "origin": "NATIVE",
+    "referenceOutputs": [
+      {
+        "output": "SELECT COUNT(DISTINCT user_id) FROM `my-project.analytics.events` WHERE event_date = '2026-06-01'"
+      }
+    ],
+    "conditions": [
+      {
+        "type": "LLM_JUDGE",
+        "llmJudge": {
+          "guidelines": null
+        },
+        "assetReference": null
+      },
+      {
+        "type": "LLM_JUDGE",
+        "llmJudge": {
+          "guidelines": "Counts distinct users."
+        },
+        "assetReference": null
+      }
+    ]
+  }
+}

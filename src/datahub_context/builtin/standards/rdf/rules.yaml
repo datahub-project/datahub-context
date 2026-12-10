@@ -1,0 +1,9 @@
+# The rules the RDF standard checks. `ctx explain <id>` prints each; `rules.py` merges them into the catalog.
+# id, title, why; optional: fix (a command that fixes it), safe (`ctx check --fix` applies it), bad and good.
+- id: RDF001
+  title: Ontology that does not parse
+  why: Files under ontology/ are RDF 1.1 Turtle.
+- id: RDF002
+  title: Ontology not checked
+  why: Parsing Turtle needs rdflib.
+  fix: pip install 'datahub-context[rdf]'

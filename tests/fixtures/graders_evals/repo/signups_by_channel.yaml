@@ -1,0 +1,10 @@
+prompt: |-
+  How many users signed up through each channel last week?
+runs: 2
+graders:
+  - type: llm
+    rubric: |-
+      The answer counts new users per signup channel for the last full week.
+  - name: used_the_sql_skill
+    type: skill_used
+    skill: write-sql

@@ -1,0 +1,127 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "fields every page may carry",
+  "description": "Relationships are stored in one direction only; ctx derives the inverse (who covers, defines or depends on a page) so the two sides cannot drift. Ownership is `owners`, not a relationship.",
+  "type": "object",
+  "$defs": {
+    "ref": {
+      "type": "string",
+      "pattern": "^(table|guide|runbook|routing|decision|policy|metric|segment|entity|domain|eval|skill):"
+    }
+  },
+  "properties": {
+    "owners": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "defines": {
+      "description": "Concepts this page is the home of: metric:<domain>.<slug> for a domain's own, metric:<slug> for a conformed one (likewise segment: and entity:). One home per id.",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^(metric|segment|entity):"
+      }
+    },
+    "disambiguates": {
+      "description": "Definitions that share a name (metric:sales.revenue, metric:finance.revenue). The page says which to use when.",
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "string",
+        "pattern": "^(metric|segment|entity):"
+      }
+    },
+    "depends_on": {
+      "description": "Entries this page's guidance assumes; when one changes, this page needs review.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/ref"
+      }
+    },
+    "decided_in": {
+      "description": "Decision records that explain why this page says what it says.",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^decision:"
+      }
+    },
+    "superseded_by": {
+      "description": "The entry to use instead. Set on the old entry, where a reader lands.",
+      "$ref": "#/$defs/ref"
+    },
+    "related": {
+      "description": "See also. Use a typed relationship when one fits.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/ref"
+      }
+    },
+    "derived_from": {
+      "description": "Sources outside the repo this page was harvested from (DataHub URNs or URLs). A change to one means this page may need review.",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^(urn:|https?://)"
+      }
+    },
+    "related_assets": {
+      "description": "DataHub entities this page is about (datasets, dashboards, metrics), by URN. ctx deploy links the page's document to each; table ids in covers are added through sync.table_dataset_urn.",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^urn:li:"
+      }
+    },
+    "glossary_terms": {
+      "description": "Glossary terms the page uses, by URN or term name. ctx deploy adds them to the page's document.",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "metric": {
+      "description": "The metric this page defines, as one Apache Ossie Metric (name, expression, description, ai_context, nonportable_extensions), checked by OSS003. DataHub-only metadata goes in a nonportable extension with vendor_name DATAHUB (OSS004). ctx deploy publishes it as a DataHub Metric.",
+      "type": "object"
+    },
+    "stage": {
+      "description": "harvested: the sources in derived_from lead and the page follows them. canonical: the page leads and sources that disagree with it are flagged. Promotion is an owner decision.",
+      "enum": [
+        "harvested",
+        "canonical"
+      ]
+    },
+    "status": {
+      "enum": [
+        "draft",
+        "stable",
+        "deprecated"
+      ],
+      "description": "OKF lifecycle (§5.4); absent means ctx.yaml lifecycle.default_status (stable unless set). lifecycle.publish.min_status decides whether draft pages publish."
+    },
+    "stale_after": {
+      "description": "OKF §5.5: an ISO 8601 datetime with a UTC offset, e.g. 2027-01-31T00:00:00Z."
+    },
+    "verified": {
+      "description": "OKF §5.2: {by, at} or a list of them; by is human:<id>, process:<id> or <producer>/<version>. In human:<id>, <id> is the person's DataHub user id (the <id> in urn:li:corpuser:<id>); their DataHub email or user URN also works. A human: stamp is a person's review: added by that person in the pull request that settles the text, never by an agent. On DataHub Cloud it certifies the page while it covers the current text, when ctx.yaml lifecycle.certification.requires lists human_verified."
+    },
+    "generated": {
+      "type": "object",
+      "required": [
+        "by"
+      ],
+      "description": "OKF §5.2: {by, at}."
+    },
+    "ctx_ignore": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Z]{3}[0-9]{3}$"
+      },
+      "description": "Rules `ctx check` does not report for this file (ids from `ctx explain`). Say why in the PR."
+    }
+  }
+}

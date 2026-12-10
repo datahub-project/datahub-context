@@ -1,0 +1,85 @@
+# Build datahub-context and publish it with PyPI trusted publishing (no API tokens).
+#   - Run by hand with a version (for example 0.1.0rc1): publishes to TestPyPI.
+#   - Push a tag vX.Y.Z: publishes X.Y.Z to PyPI. Only v* tags can use the pypi environment.
+name: release
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version to publish to TestPyPI (PEP 440, for example 0.1.0rc1)"
+        required: true
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: astral-sh/setup-uv@v7
+
+      - name: Stamp version
+        id: version
+        env:
+          INPUT_VERSION: ${{ inputs.version }}
+          REF_NAME: ${{ github.ref_name }}
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = "push" ]; then version="${REF_NAME#v}"; else version="$INPUT_VERSION"; fi
+          uv run --no-project --with packaging python -c "from packaging.version import Version; Version('$version')"
+          sed -i "s/^version = \".*\"$/version = \"${version}\"/" pyproject.toml
+          grep -q "^version = \"${version}\"$" pyproject.toml
+          echo "version=${version}" >> "$GITHUB_OUTPUT"
+
+      - name: Build
+        run: uv build --out-dir dist
+
+      - name: Install the wheel and run the CLI
+        run: |
+          uv venv --python 3.11 "$RUNNER_TEMP/check"
+          uv pip install --python "$RUNNER_TEMP/check/bin/python" "dist/datahub_context-${{ steps.version.outputs.version }}-py3-none-any.whl"
+          "$RUNNER_TEMP/check/bin/ctx" --version
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/
+
+  testpypi:
+    if: github.event_name == 'workflow_dispatch'
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: testpypi
+      url: https://test.pypi.org/project/datahub-context/${{ needs.build.outputs.version }}/
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          repository-url: https://test.pypi.org/legacy/
+
+  pypi:
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/project/datahub-context/${{ needs.build.outputs.version }}/
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@release/v1

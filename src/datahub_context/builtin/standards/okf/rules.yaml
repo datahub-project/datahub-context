@@ -1,0 +1,61 @@
+# The rules the OKF standard checks. `ctx explain <id>` prints each; `rules.py` merges them into the catalog.
+# id, title, why; optional: fix (a command that fixes it), safe (`ctx check --fix` applies it), bad and good.
+- id: OKF001
+  title: Concept without frontmatter
+  why: 'OKF 0.2 §4.1: every markdown file except index.md and log.md is a concept, and a concept starts with YAML
+    frontmatter holding at least `type`. Readers such as Google''s Knowledge Catalog route by type. Start a page
+    with `ctx new <kind> <name>`. A README needs `type: Readme`: add it, then run `ctx check --fix`, since the
+    index.md listings now include the README (IDX001 until they are refreshed).'
+  bad: |-
+    # Revenue notes
+    ...
+  good: |-
+    ---
+    type: Guide
+    id: guide:revenue-notes
+    title: Revenue notes
+    description: How to answer revenue questions.
+    ---
+
+    # Revenue notes
+    ...
+- id: OKF002
+  title: Frontmatter that does not parse
+  why: 'The block between the first two `---` lines must be a YAML mapping, and an eval file must be YAML. ctx cannot
+    read the page, so it lists, tests and links nothing in it until the YAML is fixed; the finding names the line
+    where YAML stopped. Most often a value holds `: ` and needs quotes: `description: "Handbook: retention and churn"`.'
+- id: OKF003
+  title: Concept without a type
+  why: 'OKF 0.2 §4.1: `type` is the one required key (Guide, Table, Decision, Runbook, Readme ...).'
+- id: OKF004
+  title: index.md or log.md with frontmatter
+  why: 'OKF 0.2 §8: index.md is a listing of its folder and takes no frontmatter (the root one may carry okf_version).
+    A domain''s own page is domain.md.'
+  fix: ctx upgrade
+  bad: |-
+    domains/sales/index.md:
+    ---
+    id: domain:sales
+    type: Domain
+    ---
+  good: domains/sales/domain.md holds the frontmatter; index.md is a listing ctx check --fix writes.
+- id: OKF005
+  title: status that is not an OKF lifecycle
+  why: 'OKF 0.2 §5.4: status is draft, stable or deprecated. An ADR''s own state goes in decision_status.'
+  fix: ctx upgrade
+- id: OKF006
+  title: stale_after that is not an instant
+  why: 'OKF 0.2 §5.5: stale_after is an ISO 8601 datetime with a UTC offset, e.g. 2027-01-31T00:00:00Z, so every
+    reader decides staleness the same way. Durations and bare dates are not read.'
+  bad: 'stale_after: 90d'
+  good: 'stale_after: 2027-01-31T00:00:00Z'
+- id: OKF007
+  title: verified or generated in the wrong shape
+  why: 'OKF 0.2 §5.2: generated is {by, at}; verified is {by, at} or a list of them. Readers derive the trust tier
+    from verified.'
+  bad: 'verified: 2026-10-01'
+  good: 'verified: {by: human:ana, at: 2026-10-01T00:00:00Z}'
+- id: OKF008
+  title: Actor outside OKF's convention
+  why: 'OKF 0.2 §7: human:<id>, process:<id> or <producer>/<version>. Readers count a page as human-reviewed only
+    when a human: actor verified it.'

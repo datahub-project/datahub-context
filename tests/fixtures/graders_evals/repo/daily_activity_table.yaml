@@ -1,0 +1,23 @@
+prompt: |-
+  Which table should I use to count daily active users?
+source: onboarding questions
+graders:
+  - name: names_the_table
+    type: llm
+    rubric: |-
+      The answer names a table with one row per event or session and says why it fits.
+  - name: looked_it_up
+    type: tool_used
+    tool: search
+datahub:
+  urn: "urn:li:eval:daily-activity-table"
+  description: |-
+    Where daily user activity lives.
+  evalType: METADATA
+  referenceOutputs:
+    - |-
+      my-project.analytics.events
+    - |-
+      `my-project.analytics.events`, one row per event.
+    - |-
+      my-project.analytics.sessions, one row per session.

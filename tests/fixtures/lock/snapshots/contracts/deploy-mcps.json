@@ -1,0 +1,3890 @@
+[
+  {
+    "aspect": {
+      "json": {
+        "customProperties": {
+          "odcs.assertion": "schema-compliance",
+          "odcs.id": "sales-accounts",
+          "odcs.scope": "schema"
+        },
+        "description": "Schema compliance with ODCS contract 'sales-accounts' schema 'accounts'",
+        "schemaAssertion": {
+          "compatibility": "SUPERSET",
+          "entity": "urn:li:dataset:(urn:li:dataPlatform:odcs,sales-accounts.accounts,PROD)",
+          "schema": {
+            "created": {
+              "actor": "urn:li:corpuser:unknown",
+              "time": 0
+            },
+            "fields": [
+              {
+                "fieldPath": "account_id",
+                "isPartOfKey": true,
+                "nativeDataType": "varchar",
+                "nullable": false,
+                "recursive": false,
+                "type": {
+                  "type": {
+                    "com.linkedin.schema.StringType": {}
+                  }
+                }
+              },
+              {
+                "description": "Annual recurring revenue, in USD.",
+                "fieldPath": "arr",
+                "isPartOfKey": false,
+                "nativeDataType": "number(18,2)",
+                "nullable": true,
+                "recursive": false,
+                "type": {
+                  "type": {
+                    "com.linkedin.schema.NumberType": {}
+                  }
+                }
+              }
+            ],
+            "hash": "",
+            "lastModified": {
+              "actor": "urn:li:corpuser:unknown",
+              "time": 0
+            },
+            "platform": "urn:li:dataPlatform:odcs",
+            "platformSchema": {
+              "com.linkedin.schema.OtherSchema": {
+                "rawSchema": ""
+              }
+            },
+            "schemaName": "accounts",
+            "version": 0
+          }
+        },
+        "source": {
+          "created": {
+            "actor": "urn:li:corpuser:__datahub_system",
+            "time": "<NOW>"
+          },
+          "type": "EXTERNAL"
+        },
+        "type": "DATA_SCHEMA"
+      }
+    },
+    "aspectName": "assertionInfo",
+    "changeType": "UPSERT",
+    "entityType": "assertion",
+    "entityUrn": "urn:li:assertion:1ae552b75ad4f4cafea6e9d0c616f166"
+  },
+  {
+    "aspect": {
+      "json": {
+        "platform": "urn:li:dataPlatform:odcs"
+      }
+    },
+    "aspectName": "dataPlatformInstance",
+    "changeType": "UPSERT",
+    "entityType": "assertion",
+    "entityUrn": "urn:li:assertion:1ae552b75ad4f4cafea6e9d0c616f166"
+  },
+  {
+    "aspect": {
+      "json": {
+        "removed": false
+      }
+    },
+    "aspectName": "status",
+    "changeType": "UPSERT",
+    "entityType": "assertion",
+    "entityUrn": "urn:li:assertion:1ae552b75ad4f4cafea6e9d0c616f166"
+  },
+  {
+    "aspect": {
+      "json": {
+        "customAssertion": {
+          "entity": "urn:li:dataset:(urn:li:dataPlatform:odcs,sales-accounts.accounts,PROD)",
+          "logic": "nullValues arguments={\"property\": \"account_id\"} mustBe 0",
+          "type": "nullValues"
+        },
+        "customProperties": {
+          "odcs.id": "sales-accounts",
+          "odcs.rule": "true",
+          "odcs.rule.arguments": "{\"property\": \"account_id\"}",
+          "odcs.rule.metric": "nullValues",
+          "odcs.rule.type": "library",
+          "odcs.scope": "schema"
+        },
+        "description": "nullValues",
+        "source": {
+          "created": {
+            "actor": "urn:li:corpuser:__datahub_system",
+            "time": "<NOW>"
+          },
+          "type": "EXTERNAL"
+        },
+        "type": "CUSTOM"
+      }
+    },
+    "aspectName": "assertionInfo",
+    "changeType": "UPSERT",
+    "entityType": "assertion",
+    "entityUrn": "urn:li:assertion:a0f25e74b5ce62c280b493f0fbeb64cd"
+  },
+  {
+    "aspect": {
+      "json": {
+        "platform": "urn:li:dataPlatform:odcs"
+      }
+    },
+    "aspectName": "dataPlatformInstance",
+    "changeType": "UPSERT",
+    "entityType": "assertion",
+    "entityUrn": "urn:li:assertion:a0f25e74b5ce62c280b493f0fbeb64cd"
+  },
+  {
+    "aspect": {
+      "json": {
+        "removed": false
+      }
+    },
+    "aspectName": "status",
+    "changeType": "UPSERT",
+    "entityType": "assertion",
+    "entityUrn": "urn:li:assertion:a0f25e74b5ce62c280b493f0fbeb64cd"
+  },
+  {
+    "aspect": {
+      "json": {
+        "customProperties": {
+          "odcs.assertion": "schema-compliance",
+          "odcs.id": "product-events",
+          "odcs.scope": "schema"
+        },
+        "description": "Schema compliance with ODCS contract 'product-events' schema 'events'",
+        "schemaAssertion": {
+          "compatibility": "SUPERSET",
+          "entity": "urn:li:dataset:(urn:li:dataPlatform:odcs,product-events.events,PROD)",
+          "schema": {
+            "created": {
+              "actor": "urn:li:corpuser:unknown",
+              "time": 0
+            },
+            "fields": [
+              {
+                "fieldPath": "event_id",
+                "isPartOfKey": false,
+                "nativeDataType": "string",
+                "nullable": true,
+                "recursive": false,
+                "type": {
+                  "type": {
+                    "com.linkedin.schema.StringType": {}
+                  }
+                }
+              },
+              {
+                "fieldPath": "occurred_at",
+                "isPartOfKey": false,
+                "nativeDataType": "date",
+                "nullable": true,
+                "recursive": false,
+                "type": {
+                  "type": {
+                    "com.linkedin.schema.DateType": {}
+                  }
+                }
+              }
+            ],
+            "hash": "",
+            "lastModified": {
+              "actor": "urn:li:corpuser:unknown",
+              "time": 0
+            },
+            "platform": "urn:li:dataPlatform:odcs",
+            "platformSchema": {
+              "com.linkedin.schema.OtherSchema": {
+                "rawSchema": ""
+              }
+            },
+            "schemaName": "events",
+            "version": 0
+          }
+        },
+        "source": {
+          "created": {
+            "actor": "urn:li:corpuser:__datahub_system",
+            "time": "<NOW>"
+          },
+          "type": "EXTERNAL"
+        },
+        "type": "DATA_SCHEMA"
+      }
+    },
+    "aspectName": "assertionInfo",
+    "changeType": "UPSERT",
+    "entityType": "assertion",
+    "entityUrn": "urn:li:assertion:a92efe69b0ee8783264b7ae9a3ca83de"
+  },
+  {
+    "aspect": {
+      "json": {
+        "platform": "urn:li:dataPlatform:odcs"
+      }
+    },
+    "aspectName": "dataPlatformInstance",
+    "changeType": "UPSERT",
+    "entityType": "assertion",
+    "entityUrn": "urn:li:assertion:a92efe69b0ee8783264b7ae9a3ca83de"
+  },
+  {
+    "aspect": {
+      "json": {
+        "removed": false
+      }
+    },
+    "aspectName": "status",
+    "changeType": "UPSERT",
+    "entityType": "assertion",
+    "entityUrn": "urn:li:assertion:a92efe69b0ee8783264b7ae9a3ca83de"
+  },
+  {
+    "aspect": {
+      "json": {
+        "dataQuality": [
+          {
+            "assertion": "urn:li:assertion:a0f25e74b5ce62c280b493f0fbeb64cd"
+          }
+        ],
+        "entity": "urn:li:dataset:(urn:li:dataPlatform:odcs,sales-accounts.accounts,PROD)",
+        "schema": [
+          {
+            "assertion": "urn:li:assertion:1ae552b75ad4f4cafea6e9d0c616f166"
+          }
+        ]
+      }
+    },
+    "aspectName": "dataContractProperties",
+    "changeType": "UPSERT",
+    "entityType": "dataContract",
+    "entityUrn": "urn:li:dataContract:2041e75383df832288c1354c0517427a"
+  },
+  {
+    "aspect": {
+      "json": {
+        "customProperties": {},
+        "state": "ACTIVE"
+      }
+    },
+    "aspectName": "dataContractStatus",
+    "changeType": "UPSERT",
+    "entityType": "dataContract",
+    "entityUrn": "urn:li:dataContract:2041e75383df832288c1354c0517427a"
+  },
+  {
+    "aspect": {
+      "json": {
+        "removed": false
+      }
+    },
+    "aspectName": "status",
+    "changeType": "UPSERT",
+    "entityType": "dataContract",
+    "entityUrn": "urn:li:dataContract:2041e75383df832288c1354c0517427a"
+  },
+  {
+    "aspect": {
+      "json": {
+        "entity": "urn:li:dataset:(urn:li:dataPlatform:odcs,product-events.events,PROD)",
+        "schema": [
+          {
+            "assertion": "urn:li:assertion:a92efe69b0ee8783264b7ae9a3ca83de"
+          }
+        ]
+      }
+    },
+    "aspectName": "dataContractProperties",
+    "changeType": "UPSERT",
+    "entityType": "dataContract",
+    "entityUrn": "urn:li:dataContract:5d143722c34e3693894496d8c04e74fe"
+  },
+  {
+    "aspect": {
+      "json": {
+        "customProperties": {},
+        "state": "PENDING"
+      }
+    },
+    "aspectName": "dataContractStatus",
+    "changeType": "UPSERT",
+    "entityType": "dataContract",
+    "entityUrn": "urn:li:dataContract:5d143722c34e3693894496d8c04e74fe"
+  },
+  {
+    "aspect": {
+      "json": {
+        "removed": false
+      }
+    },
+    "aspectName": "status",
+    "changeType": "UPSERT",
+    "entityType": "dataContract",
+    "entityUrn": "urn:li:dataContract:5d143722c34e3693894496d8c04e74fe"
+  },
+  {
+    "aspect": {
+      "json": {
+        "customProperties": {
+          "odcs.apiVersion": "v3.0.2",
+          "odcs.id": "product-events",
+          "odcs.physicalName": "events",
+          "odcs.qualityRuleCount": "0",
+          "odcs.schemaName": "events",
+          "odcs.sourceFile": "events.yaml",
+          "odcs.status": "draft",
+          "odcs.version": "0.3.0"
+        },
+        "name": "events",
+        "tags": []
+      }
+    },
+    "aspectName": "datasetProperties",
+    "changeType": "UPSERT",
+    "entityType": "dataset",
+    "entityUrn": "urn:li:dataset:(urn:li:dataPlatform:odcs,product-events.events,PROD)"
+  },
+  {
+    "aspect": {
+      "json": {
+        "created": {
+          "actor": "urn:li:corpuser:unknown",
+          "time": 0
+        },
+        "fields": [
+          {
+            "fieldPath": "event_id",
+            "isPartOfKey": false,
+            "nativeDataType": "string",
+            "nullable": true,
+            "recursive": false,
+            "type": {
+              "type": {
+                "com.linkedin.schema.StringType": {}
+              }
+            }
+          },
+          {
+            "fieldPath": "occurred_at",
+            "isPartOfKey": false,
+            "nativeDataType": "date",
+            "nullable": true,
+            "recursive": false,
+            "type": {
+              "type": {
+                "com.linkedin.schema.DateType": {}
+              }
+            }
+          }
+        ],
+        "hash": "",
+        "lastModified": {
+          "actor": "urn:li:corpuser:unknown",
+          "time": 0
+        },
+        "platform": "urn:li:dataPlatform:odcs",
+        "platformSchema": {
+          "com.linkedin.schema.OtherSchema": {
+            "rawSchema": ""
+          }
+        },
+        "schemaName": "events",
+        "version": 0
+      }
+    },
+    "aspectName": "schemaMetadata",
+    "changeType": "UPSERT",
+    "entityType": "dataset",
+    "entityUrn": "urn:li:dataset:(urn:li:dataPlatform:odcs,product-events.events,PROD)"
+  },
+  {
+    "aspect": {
+      "json": {
+        "removed": false
+      }
+    },
+    "aspectName": "status",
+    "changeType": "UPSERT",
+    "entityType": "dataset",
+    "entityUrn": "urn:li:dataset:(urn:li:dataPlatform:odcs,product-events.events,PROD)"
+  },
+  {
+    "aspect": {
+      "json": {
+        "customProperties": {
+          "odcs.apiVersion": "v3.1.0",
+          "odcs.domain": "sales",
+          "odcs.id": "sales-accounts",
+          "odcs.physicalName": "accounts",
+          "odcs.qualityRuleCount": "1",
+          "odcs.schemaName": "accounts",
+          "odcs.sourceFile": "accounts.yaml",
+          "odcs.status": "active",
+          "odcs.version": "1.0.0"
+        },
+        "description": "Customer accounts.\n\n**purpose**: One row per customer account, for pipeline reporting.",
+        "name": "Sales accounts \u2014 accounts",
+        "tags": []
+      }
+    },
+    "aspectName": "datasetProperties",
+    "changeType": "UPSERT",
+    "entityType": "dataset",
+    "entityUrn": "urn:li:dataset:(urn:li:dataPlatform:odcs,sales-accounts.accounts,PROD)"
+  },
+  {
+    "aspect": {
+      "json": {
+        "lastModified": {
+          "actor": "urn:li:corpuser:unknown",
+          "time": 0
+        },
+        "ownerTypes": {},
+        "owners": [
+          {
+            "owner": "urn:li:corpuser:sales@example.com",
+            "type": "TECHNICAL_OWNER"
+          }
+        ]
+      }
+    },
+    "aspectName": "ownership",
+    "changeType": "UPSERT",
+    "entityType": "dataset",
+    "entityUrn": "urn:li:dataset:(urn:li:dataPlatform:odcs,sales-accounts.accounts,PROD)"
+  },
+  {
+    "aspect": {
+      "json": {
+        "created": {
+          "actor": "urn:li:corpuser:unknown",
+          "time": 0
+        },
+        "fields": [
+          {
+            "fieldPath": "account_id",
+            "isPartOfKey": true,
+            "nativeDataType": "varchar",
+            "nullable": false,
+            "recursive": false,
+            "type": {
+              "type": {
+                "com.linkedin.schema.StringType": {}
+              }
+            }
+          },
+          {
+            "description": "Annual recurring revenue, in USD.",
+            "fieldPath": "arr",
+            "isPartOfKey": false,
+            "nativeDataType": "number(18,2)",
+            "nullable": true,
+            "recursive": false,
+            "type": {
+              "type": {
+                "com.linkedin.schema.NumberType": {}
+              }
+            }
+          }
+        ],
+        "hash": "",
+        "lastModified": {
+          "actor": "urn:li:corpuser:unknown",
+          "time": 0
+        },
+        "platform": "urn:li:dataPlatform:odcs",
+        "platformSchema": {
+          "com.linkedin.schema.OtherSchema": {
+            "rawSchema": ""
+          }
+        },
+        "schemaName": "accounts",
+        "version": 0
+      }
+    },
+    "aspectName": "schemaMetadata",
+    "changeType": "UPSERT",
+    "entityType": "dataset",
+    "entityUrn": "urn:li:dataset:(urn:li:dataPlatform:odcs,sales-accounts.accounts,PROD)"
+  },
+  {
+    "aspect": {
+      "json": {
+        "removed": false
+      }
+    },
+    "aspectName": "status",
+    "changeType": "UPSERT",
+    "entityType": "dataset",
+    "entityUrn": "urn:li:dataset:(urn:li:dataPlatform:odcs,sales-accounts.accounts,PROD)"
+  },
+  {
+    "aspect": {
+      "json": {
+        "parent": {
+          "destinationUrn": "urn:li:dataset:(urn:li:dataPlatform:odcs,sales-accounts.accounts,PROD)"
+        }
+      }
+    },
+    "aspectName": "logicalParent",
+    "changeType": "UPSERT",
+    "entityType": "dataset",
+    "entityUrn": "urn:li:dataset:(urn:li:dataPlatform:snowflake,db.s.accounts,PROD)"
+  },
+  {
+    "aspect": {
+      "json": {
+        "instance": "urn:li:dataPlatformInstance:(urn:li:dataPlatform:github,example-org/context)",
+        "platform": "urn:li:dataPlatform:github"
+      }
+    },
+    "aspectName": "dataPlatformInstance",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context._repo-53c606de143d373b"
+  },
+  {
+    "aspect": {
+      "json": {
+        "contents": {
+          "text": ""
+        },
+        "created": {
+          "actor": "urn:li:corpuser:__ingestion",
+          "time": "<NOW>"
+        },
+        "customProperties": {
+          "ctx_published_hash": "ddea2668b91282208d12e575a2d4350fedbf4dbc2b6556dc25a085ba816e6e1d",
+          "github_branch": "main",
+          "github_repo": "example-org/context",
+          "import_source": "github",
+          "import_source_id": "github.example-org.context._repo",
+          "is_repo_root_document": "true"
+        },
+        "lastModified": {
+          "actor": "urn:li:corpuser:__ingestion",
+          "time": "<NOW>"
+        },
+        "source": {
+          "externalId": "example-org/context",
+          "externalUrl": "https://github.com/example-org/context/blob/main/",
+          "sourceType": "EXTERNAL"
+        },
+        "status": {
+          "state": "PUBLISHED"
+        },
+        "title": "context"
+      }
+    },
+    "aspectName": "documentInfo",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context._repo-53c606de143d373b"
+  },
+  {
+    "aspect": {
+      "json": {
+        "removed": false
+      }
+    },
+    "aspectName": "status",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context._repo-53c606de143d373b"
+  },
+  {
+    "aspect": {
+      "json": {
+        "path": [
+          {
+            "id": "context",
+            "urn": "urn:li:document:github.example-org.context._repo-53c606de143d373b"
+          }
+        ]
+      }
+    },
+    "aspectName": "browsePathsV2",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.domains._dir-ff4547078f7a01ec"
+  },
+  {
+    "aspect": {
+      "json": {
+        "instance": "urn:li:dataPlatformInstance:(urn:li:dataPlatform:github,example-org/context)",
+        "platform": "urn:li:dataPlatform:github"
+      }
+    },
+    "aspectName": "dataPlatformInstance",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.domains._dir-ff4547078f7a01ec"
+  },
+  {
+    "aspect": {
+      "json": {
+        "contents": {
+          "text": ""
+        },
+        "created": {
+          "actor": "urn:li:corpuser:__ingestion",
+          "time": "<NOW>"
+        },
+        "customProperties": {
+          "ctx_published_hash": "f7c61657a9b1e76dd1a117a803df805108d7b05a8a04735634e2a3b6e05cbd41",
+          "github_branch": "main",
+          "github_directory_path": "domains",
+          "github_repo": "example-org/context",
+          "import_source": "github",
+          "import_source_id": "github.example-org.context.domains._dir",
+          "is_folder_document": "true"
+        },
+        "lastModified": {
+          "actor": "urn:li:corpuser:__ingestion",
+          "time": "<NOW>"
+        },
+        "parentDocument": {
+          "document": "urn:li:document:github.example-org.context._repo-53c606de143d373b"
+        },
+        "source": {
+          "externalId": "domains",
+          "externalUrl": "https://github.com/example-org/context/blob/main/domains",
+          "sourceType": "EXTERNAL"
+        },
+        "status": {
+          "state": "PUBLISHED"
+        },
+        "title": "domains"
+      }
+    },
+    "aspectName": "documentInfo",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.domains._dir-ff4547078f7a01ec"
+  },
+  {
+    "aspect": {
+      "json": {
+        "removed": false
+      }
+    },
+    "aspectName": "status",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.domains._dir-ff4547078f7a01ec"
+  },
+  {
+    "aspect": {
+      "json": {
+        "path": [
+          {
+            "id": "context",
+            "urn": "urn:li:document:github.example-org.context._repo-53c606de143d373b"
+          },
+          {
+            "id": "domains",
+            "urn": "urn:li:document:github.example-org.context.domains._dir-ff4547078f7a01ec"
+          }
+        ]
+      }
+    },
+    "aspectName": "browsePathsV2",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.domains.engagement._dir-e01ec9c8dab796b1"
+  },
+  {
+    "aspect": {
+      "json": {
+        "instance": "urn:li:dataPlatformInstance:(urn:li:dataPlatform:github,example-org/context)",
+        "platform": "urn:li:dataPlatform:github"
+      }
+    },
+    "aspectName": "dataPlatformInstance",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.domains.engagement._dir-e01ec9c8dab796b1"
+  },
+  {
+    "aspect": {
+      "json": {
+        "contents": {
+          "text": ""
+        },
+        "created": {
+          "actor": "urn:li:corpuser:__ingestion",
+          "time": "<NOW>"
+        },
+        "customProperties": {
+          "ctx_published_hash": "881d90fb992da9fb941a05a436d845469c7244e2d1ff21fb9943eb7ff90a0d4b",
+          "github_branch": "main",
+          "github_directory_path": "domains/engagement",
+          "github_repo": "example-org/context",
+          "import_source": "github",
+          "import_source_id": "github.example-org.context.domains.engagement._dir",
+          "is_folder_document": "true"
+        },
+        "lastModified": {
+          "actor": "urn:li:corpuser:__ingestion",
+          "time": "<NOW>"
+        },
+        "parentDocument": {
+          "document": "urn:li:document:github.example-org.context.domains._dir-ff4547078f7a01ec"
+        },
+        "source": {
+          "externalId": "domains/engagement",
+          "externalUrl": "https://github.com/example-org/context/blob/main/domains/engagement",
+          "sourceType": "EXTERNAL"
+        },
+        "status": {
+          "state": "PUBLISHED"
+        },
+        "title": "engagement"
+      }
+    },
+    "aspectName": "documentInfo",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.domains.engagement._dir-e01ec9c8dab796b1"
+  },
+  {
+    "aspect": {
+      "json": {
+        "removed": false
+      }
+    },
+    "aspectName": "status",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.domains.engagement._dir-e01ec9c8dab796b1"
+  },
+  {
+    "aspect": {
+      "json": {
+        "path": [
+          {
+            "id": "context",
+            "urn": "urn:li:document:github.example-org.context._repo-53c606de143d373b"
+          },
+          {
+            "id": "domains",
+            "urn": "urn:li:document:github.example-org.context.domains._dir-ff4547078f7a01ec"
+          },
+          {
+            "id": "engagement",
+            "urn": "urn:li:document:github.example-org.context.domains.engagement._dir-e01ec9c8dab796b1"
+          }
+        ]
+      }
+    },
+    "aspectName": "browsePathsV2",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.domains.engagement.decisions._dir-e14db31f5a083fc2"
+  },
+  {
+    "aspect": {
+      "json": {
+        "instance": "urn:li:dataPlatformInstance:(urn:li:dataPlatform:github,example-org/context)",
+        "platform": "urn:li:dataPlatform:github"
+      }
+    },
+    "aspectName": "dataPlatformInstance",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.domains.engagement.decisions._dir-e14db31f5a083fc2"
+  },
+  {
+    "aspect": {
+      "json": {
+        "contents": {
+          "text": ""
+        },
+        "created": {
+          "actor": "urn:li:corpuser:__ingestion",
+          "time": "<NOW>"
+        },
+        "customProperties": {
+          "ctx_published_hash": "7212458ad59331f4cb6dd99a8c81a233abda65070f397d22dde613a314102738",
+          "github_branch": "main",
+          "github_directory_path": "domains/engagement/decisions",
+          "github_repo": "example-org/context",
+          "import_source": "github",
+          "import_source_id": "github.example-org.context.domains.engagement.decisions._dir",
+          "is_folder_document": "true"
+        },
+        "lastModified": {
+          "actor": "urn:li:corpuser:__ingestion",
+          "time": "<NOW>"
+        },
+        "parentDocument": {
+          "document": "urn:li:document:github.example-org.context.domains.engagement._dir-e01ec9c8dab796b1"
+        },
+        "source": {
+          "externalId": "domains/engagement/decisions",
+          "externalUrl": "https://github.com/example-org/context/blob/main/domains/engagement/decisions",
+          "sourceType": "EXTERNAL"
+        },
+        "status": {
+          "state": "PUBLISHED"
+        },
+        "title": "decisions"
+      }
+    },
+    "aspectName": "documentInfo",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.domains.engagement.decisions._dir-e14db31f5a083fc2"
+  },
+  {
+    "aspect": {
+      "json": {
+        "removed": false
+      }
+    },
+    "aspectName": "status",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.domains.engagement.decisions._dir-e14db31f5a083fc2"
+  },
+  {
+    "aspect": {
+      "json": {
+        "path": [
+          {
+            "id": "context",
+            "urn": "urn:li:document:github.example-org.context._repo-53c606de143d373b"
+          },
+          {
+            "id": "domains",
+            "urn": "urn:li:document:github.example-org.context.domains._dir-ff4547078f7a01ec"
+          },
+          {
+            "id": "engagement",
+            "urn": "urn:li:document:github.example-org.context.domains.engagement._dir-e01ec9c8dab796b1"
+          },
+          {
+            "id": "decisions",
+            "urn": "urn:li:document:github.example-org.context.domains.engagement.decisions._dir-e14db31f5a083fc2"
+          }
+        ]
+      }
+    },
+    "aspectName": "browsePathsV2",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.domains.engagement.decisions.session-timeout-759652a09b93f2ec"
+  },
+  {
+    "aspect": {
+      "json": {
+        "instance": "urn:li:dataPlatformInstance:(urn:li:dataPlatform:github,example-org/context)",
+        "platform": "urn:li:dataPlatform:github"
+      }
+    },
+    "aspectName": "dataPlatformInstance",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.domains.engagement.decisions.session-timeout-759652a09b93f2ec"
+  },
+  {
+    "aspect": {
+      "json": {
+        "contents": {
+          "text": "\n# Session timeout\n\n## Context\n\nMobile and web disagreed on session length.\n\n## Decision\n\nSessions end after 30 minutes of inactivity on every platform.\n\n## Consequences\n\nSessionization and every session metric use 30 minutes.\n"
+        },
+        "created": {
+          "actor": "urn:li:corpuser:__ingestion",
+          "time": "<NOW>"
+        },
+        "customProperties": {
+          "content_hash": "4495abe3a2c8f913abfa57743b144511d60bc90d45804ac8a7f3e41fa1d8b132",
+          "ctx_published_hash": "42c447bee546b236af5f6cb8cf91c23f9f7825da4969bd2810eaaa167035ae54",
+          "extraction_algo_version": "2",
+          "fm.decision_status": "accepted",
+          "fm.domain": "domain:engagement",
+          "fm.id": "decision:session-timeout",
+          "fm.title": "Session timeout",
+          "fm.type": "Decision",
+          "github_blob_sha": "8a28754b680151f829d68c892182492a8e0402a3",
+          "github_branch": "main",
+          "github_commit_sha": "cfa442418e159e120603a4116fb96828c0a96fd4",
+          "github_file_path": "domains/engagement/decisions/session-timeout.md",
+          "github_repo": "example-org/context",
+          "import_source": "github",
+          "import_source_id": "github.example-org.context.domains.engagement.decisions.session-timeout",
+          "source_content_hash": "e6cdc39d2564fc8636e22cab7c39ac02f86bacb4f6fdb10599836241658f34ef"
+        },
+        "lastModified": {
+          "actor": "urn:li:corpuser:__ingestion",
+          "time": "<NOW>"
+        },
+        "parentDocument": {
+          "document": "urn:li:document:github.example-org.context.domains.engagement.decisions._dir-e14db31f5a083fc2"
+        },
+        "source": {
+          "externalId": "domains/engagement/decisions/session-timeout.md",
+          "externalUrl": "https://github.com/example-org/context/blob/main/domains/engagement/decisions/session-timeout.md",
+          "sourceType": "EXTERNAL"
+        },
+        "status": {
+          "state": "PUBLISHED"
+        },
+        "title": "Session timeout"
+      }
+    },
+    "aspectName": "documentInfo",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.domains.engagement.decisions.session-timeout-759652a09b93f2ec"
+  },
+  {
+    "aspect": {
+      "json": {
+        "bundle": {
+          "location": "https://github.com/example-org/context",
+          "okfVersion": "0.2",
+          "rootPath": "."
+        },
+        "conceptId": "domains/engagement/decisions/session-timeout",
+        "declaredId": "decision:session-timeout",
+        "raw": "---\nid: decision:session-timeout\ntype: Decision\ntitle: Session timeout\ndecision_status: accepted\ndomain: domain:engagement\n---\n",
+        "revision": {
+          "blobSha": "8a28754b680151f829d68c892182492a8e0402a3",
+          "commit": "cfa442418e159e120603a4116fb96828c0a96fd4",
+          "ref": "main"
+        },
+        "type": "Decision"
+      }
+    },
+    "aspectName": "okfProperties",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.domains.engagement.decisions.session-timeout-759652a09b93f2ec"
+  },
+  {
+    "aspect": {
+      "json": {
+        "removed": false
+      }
+    },
+    "aspectName": "status",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.domains.engagement.decisions.session-timeout-759652a09b93f2ec"
+  },
+  {
+    "aspect": {
+      "json": {
+        "typeNames": [
+          "Decision"
+        ]
+      }
+    },
+    "aspectName": "subTypes",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.domains.engagement.decisions.session-timeout-759652a09b93f2ec"
+  },
+  {
+    "aspect": {
+      "json": {
+        "path": [
+          {
+            "id": "context",
+            "urn": "urn:li:document:github.example-org.context._repo-53c606de143d373b"
+          },
+          {
+            "id": "domains",
+            "urn": "urn:li:document:github.example-org.context.domains._dir-ff4547078f7a01ec"
+          },
+          {
+            "id": "engagement",
+            "urn": "urn:li:document:github.example-org.context.domains.engagement._dir-e01ec9c8dab796b1"
+          }
+        ]
+      }
+    },
+    "aspectName": "browsePathsV2",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.domains.engagement.domain-01b747cc92302809"
+  },
+  {
+    "aspect": {
+      "json": {
+        "instance": "urn:li:dataPlatformInstance:(urn:li:dataPlatform:github,example-org/context)",
+        "platform": "urn:li:dataPlatform:github"
+      }
+    },
+    "aspectName": "dataPlatformInstance",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.domains.engagement.domain-01b747cc92302809"
+  },
+  {
+    "aspect": {
+      "json": {
+        "contents": {
+          "text": "\n# Engagement\n\nProduct usage: events, sessions and active users.\n"
+        },
+        "created": {
+          "actor": "urn:li:corpuser:__ingestion",
+          "time": "<NOW>"
+        },
+        "customProperties": {
+          "content_hash": "9d3be2758b68ef54d62d3024d8c3b21aedb6638e543c8664b1f6ad89be772e1e",
+          "ctx_published_hash": "1e5295d316622c0e72a0abadd0e631c1318692425945a4ad291323bad3defe20",
+          "extraction_algo_version": "2",
+          "fm.id": "domain:engagement",
+          "fm.owners": "[\"lead@example.com\"]",
+          "fm.title": "Engagement",
+          "fm.type": "Domain",
+          "github_blob_sha": "3939edfc813c5a0c15bf66bb43afad437ae4c543",
+          "github_branch": "main",
+          "github_commit_sha": "cfa442418e159e120603a4116fb96828c0a96fd4",
+          "github_file_path": "domains/engagement/domain.md",
+          "github_repo": "example-org/context",
+          "import_source": "github",
+          "import_source_id": "github.example-org.context.domains.engagement.domain",
+          "source_content_hash": "8695ea56ada1e5c94a48209fc629859d97006524bcb2f3b3dbd3080851095f18"
+        },
+        "lastModified": {
+          "actor": "urn:li:corpuser:__ingestion",
+          "time": "<NOW>"
+        },
+        "parentDocument": {
+          "document": "urn:li:document:github.example-org.context.domains.engagement._dir-e01ec9c8dab796b1"
+        },
+        "source": {
+          "externalId": "domains/engagement/domain.md",
+          "externalUrl": "https://github.com/example-org/context/blob/main/domains/engagement/domain.md",
+          "sourceType": "EXTERNAL"
+        },
+        "status": {
+          "state": "PUBLISHED"
+        },
+        "title": "Engagement"
+      }
+    },
+    "aspectName": "documentInfo",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.domains.engagement.domain-01b747cc92302809"
+  },
+  {
+    "aspect": {
+      "json": {
+        "bundle": {
+          "location": "https://github.com/example-org/context",
+          "okfVersion": "0.2",
+          "rootPath": "."
+        },
+        "conceptId": "domains/engagement/domain",
+        "declaredId": "domain:engagement",
+        "raw": "---\nid: domain:engagement\ntype: Domain\ntitle: Engagement\nowners:\n- lead@example.com\n---\n",
+        "revision": {
+          "blobSha": "3939edfc813c5a0c15bf66bb43afad437ae4c543",
+          "commit": "cfa442418e159e120603a4116fb96828c0a96fd4",
+          "ref": "main"
+        },
+        "type": "Domain"
+      }
+    },
+    "aspectName": "okfProperties",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.domains.engagement.domain-01b747cc92302809"
+  },
+  {
+    "aspect": {
+      "json": {
+        "arrayPrimaryKeys": {
+          "owners": [
+            "owner",
+            "type",
+            "typeUrn",
+            "attribution\u241fsource"
+          ]
+        },
+        "patch": [
+          {
+            "op": "add",
+            "path": "/owners/urn:li:corpuser:lead@example.com/TECHNICAL_OWNER//urn:li:dataHubIngestionSource:cli-d74427c7421fd5f02a770e522b78ea78",
+            "value": {
+              "attribution": {
+                "actor": "urn:li:corpuser:__datahub_system",
+                "source": "urn:li:dataHubIngestionSource:cli-d74427c7421fd5f02a770e522b78ea78",
+                "sourceDetail": {
+                  "bundle": "https://github.com/example-org/context",
+                  "commit": "cfa442418e159e120603a4116fb96828c0a96fd4",
+                  "conceptId": "domains/engagement/domain",
+                  "key": "owners",
+                  "mappingVersion": "6",
+                  "origin": "okf",
+                  "rootPath": "."
+                },
+                "time": "<NOW>"
+              },
+              "owner": "urn:li:corpuser:lead@example.com",
+              "type": "TECHNICAL_OWNER"
+            }
+          }
+        ]
+      }
+    },
+    "aspectName": "ownership",
+    "changeType": "PATCH",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.domains.engagement.domain-01b747cc92302809"
+  },
+  {
+    "aspect": {
+      "json": {
+        "removed": false
+      }
+    },
+    "aspectName": "status",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.domains.engagement.domain-01b747cc92302809"
+  },
+  {
+    "aspect": {
+      "json": {
+        "typeNames": [
+          "Domain"
+        ]
+      }
+    },
+    "aspectName": "subTypes",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.domains.engagement.domain-01b747cc92302809"
+  },
+  {
+    "aspect": {
+      "json": {
+        "path": [
+          {
+            "id": "context",
+            "urn": "urn:li:document:github.example-org.context._repo-53c606de143d373b"
+          },
+          {
+            "id": "domains",
+            "urn": "urn:li:document:github.example-org.context.domains._dir-ff4547078f7a01ec"
+          },
+          {
+            "id": "engagement",
+            "urn": "urn:li:document:github.example-org.context.domains.engagement._dir-e01ec9c8dab796b1"
+          }
+        ]
+      }
+    },
+    "aspectName": "browsePathsV2",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.domains.engagement.gotchas-35fcc45f212b148f"
+  },
+  {
+    "aspect": {
+      "json": {
+        "instance": "urn:li:dataPlatformInstance:(urn:li:dataPlatform:github,example-org/context)",
+        "platform": "urn:li:dataPlatform:github"
+      }
+    },
+    "aspectName": "dataPlatformInstance",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.domains.engagement.gotchas-35fcc45f212b148f"
+  },
+  {
+    "aspect": {
+      "json": {
+        "contents": {
+          "text": "\n# Engagement gotchas\n\n- Internal test accounts emit events: filter `is_internal = false`.\n"
+        },
+        "created": {
+          "actor": "urn:li:corpuser:__ingestion",
+          "time": "<NOW>"
+        },
+        "customProperties": {
+          "content_hash": "5a93be3d150c7f5141d7062056812127bf7238d500b56321c2221c25d4742a89",
+          "ctx_published_hash": "08bd32588d221448abe83c2a586b3a5a2fbcc9a0f41a8a9278f8ffbaf8028533",
+          "extraction_algo_version": "2",
+          "fm.domain": "domain:engagement",
+          "fm.id": "gotchas:engagement",
+          "fm.title": "Engagement gotchas",
+          "fm.type": "Gotcha",
+          "github_blob_sha": "3b2bc91dcdfadac2291c8708670edc2f129948a0",
+          "github_branch": "main",
+          "github_commit_sha": "cfa442418e159e120603a4116fb96828c0a96fd4",
+          "github_file_path": "domains/engagement/gotchas.md",
+          "github_repo": "example-org/context",
+          "import_source": "github",
+          "import_source_id": "github.example-org.context.domains.engagement.gotchas",
+          "source_content_hash": "7a265af34e8b4bcbda287957f6937a3eb9f886cc5b6a5e2fb866af68a56e96df"
+        },
+        "lastModified": {
+          "actor": "urn:li:corpuser:__ingestion",
+          "time": "<NOW>"
+        },
+        "parentDocument": {
+          "document": "urn:li:document:github.example-org.context.domains.engagement._dir-e01ec9c8dab796b1"
+        },
+        "source": {
+          "externalId": "domains/engagement/gotchas.md",
+          "externalUrl": "https://github.com/example-org/context/blob/main/domains/engagement/gotchas.md",
+          "sourceType": "EXTERNAL"
+        },
+        "status": {
+          "state": "PUBLISHED"
+        },
+        "title": "Engagement gotchas"
+      }
+    },
+    "aspectName": "documentInfo",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.domains.engagement.gotchas-35fcc45f212b148f"
+  },
+  {
+    "aspect": {
+      "json": {
+        "bundle": {
+          "location": "https://github.com/example-org/context",
+          "okfVersion": "0.2",
+          "rootPath": "."
+        },
+        "conceptId": "domains/engagement/gotchas",
+        "declaredId": "gotchas:engagement",
+        "raw": "---\nid: gotchas:engagement\ntype: Gotcha\ntitle: Engagement gotchas\ndomain: domain:engagement\n---\n",
+        "revision": {
+          "blobSha": "3b2bc91dcdfadac2291c8708670edc2f129948a0",
+          "commit": "cfa442418e159e120603a4116fb96828c0a96fd4",
+          "ref": "main"
+        },
+        "type": "Gotcha"
+      }
+    },
+    "aspectName": "okfProperties",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.domains.engagement.gotchas-35fcc45f212b148f"
+  },
+  {
+    "aspect": {
+      "json": {
+        "removed": false
+      }
+    },
+    "aspectName": "status",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.domains.engagement.gotchas-35fcc45f212b148f"
+  },
+  {
+    "aspect": {
+      "json": {
+        "typeNames": [
+          "Gotcha"
+        ]
+      }
+    },
+    "aspectName": "subTypes",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.domains.engagement.gotchas-35fcc45f212b148f"
+  },
+  {
+    "aspect": {
+      "json": {
+        "path": [
+          {
+            "id": "context",
+            "urn": "urn:li:document:github.example-org.context._repo-53c606de143d373b"
+          },
+          {
+            "id": "domains",
+            "urn": "urn:li:document:github.example-org.context.domains._dir-ff4547078f7a01ec"
+          },
+          {
+            "id": "engagement",
+            "urn": "urn:li:document:github.example-org.context.domains.engagement._dir-e01ec9c8dab796b1"
+          }
+        ]
+      }
+    },
+    "aspectName": "browsePathsV2",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.domains.engagement.guides._dir-8852660ab21cd951"
+  },
+  {
+    "aspect": {
+      "json": {
+        "instance": "urn:li:dataPlatformInstance:(urn:li:dataPlatform:github,example-org/context)",
+        "platform": "urn:li:dataPlatform:github"
+      }
+    },
+    "aspectName": "dataPlatformInstance",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.domains.engagement.guides._dir-8852660ab21cd951"
+  },
+  {
+    "aspect": {
+      "json": {
+        "contents": {
+          "text": ""
+        },
+        "created": {
+          "actor": "urn:li:corpuser:__ingestion",
+          "time": "<NOW>"
+        },
+        "customProperties": {
+          "ctx_published_hash": "2e4dbe9f73b4b91a7612e9d59367e488873c449128d453d50dbdbf007166b10e",
+          "github_branch": "main",
+          "github_directory_path": "domains/engagement/guides",
+          "github_repo": "example-org/context",
+          "import_source": "github",
+          "import_source_id": "github.example-org.context.domains.engagement.guides._dir",
+          "is_folder_document": "true"
+        },
+        "lastModified": {
+          "actor": "urn:li:corpuser:__ingestion",
+          "time": "<NOW>"
+        },
+        "parentDocument": {
+          "document": "urn:li:document:github.example-org.context.domains.engagement._dir-e01ec9c8dab796b1"
+        },
+        "source": {
+          "externalId": "domains/engagement/guides",
+          "externalUrl": "https://github.com/example-org/context/blob/main/domains/engagement/guides",
+          "sourceType": "EXTERNAL"
+        },
+        "status": {
+          "state": "PUBLISHED"
+        },
+        "title": "guides"
+      }
+    },
+    "aspectName": "documentInfo",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.domains.engagement.guides._dir-8852660ab21cd951"
+  },
+  {
+    "aspect": {
+      "json": {
+        "removed": false
+      }
+    },
+    "aspectName": "status",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.domains.engagement.guides._dir-8852660ab21cd951"
+  },
+  {
+    "aspect": {
+      "json": {
+        "path": [
+          {
+            "id": "context",
+            "urn": "urn:li:document:github.example-org.context._repo-53c606de143d373b"
+          },
+          {
+            "id": "domains",
+            "urn": "urn:li:document:github.example-org.context.domains._dir-ff4547078f7a01ec"
+          },
+          {
+            "id": "engagement",
+            "urn": "urn:li:document:github.example-org.context.domains.engagement._dir-e01ec9c8dab796b1"
+          },
+          {
+            "id": "guides",
+            "urn": "urn:li:document:github.example-org.context.domains.engagement.guides._dir-8852660ab21cd951"
+          }
+        ]
+      }
+    },
+    "aspectName": "browsePathsV2",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.domains.engagement.guides.mau-75d27e3db432d282"
+  },
+  {
+    "aspect": {
+      "json": {
+        "instance": "urn:li:dataPlatformInstance:(urn:li:dataPlatform:github,example-org/context)",
+        "platform": "urn:li:dataPlatform:github"
+      }
+    },
+    "aspectName": "dataPlatformInstance",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.domains.engagement.guides.mau-75d27e3db432d282"
+  },
+  {
+    "aspect": {
+      "json": {
+        "contents": {
+          "text": "\n# Monthly active users\n\nDistinct users with at least one qualifying event in the calendar month.\n\n## Rules\n\n- Count `user_id` from `db.s.events` where `is_internal = false`.\n\n## Cautions\n\n- Don't sum weekly actives: users repeat across weeks.\n"
+        },
+        "created": {
+          "actor": "urn:li:corpuser:__ingestion",
+          "time": "<NOW>"
+        },
+        "customProperties": {
+          "content_hash": "adbdcb7bb1e2c8b4a8012cae081b9559661e0d5f051cb7ec68cce0a6d3b86e62",
+          "ctx_published_hash": "8164ee6fed08c6bbbc03ae9e93c64861e96ce343ff2cee4fb86d856c15c3ab1a",
+          "extraction_algo_version": "2",
+          "fm.covers": "[\"table:db.s.events\"]",
+          "fm.defines": "[\"metric:engagement.mau\"]",
+          "fm.description": "What monthly active users measures, and how to compute it.",
+          "fm.domain": "domain:engagement",
+          "fm.glossary_terms": "[\"engagement.active_user\"]",
+          "fm.id": "guide:mau",
+          "fm.metric": "{\"name\":\"mau\",\"expression\":{\"dialects\":[{\"dialect\":\"SNOWFLAKE\",\"expression\":\"COUNT(DISTINCT events.user_id)\"}]},\"ai_context\":{\"synonyms\":[\"MAU\"]}}",
+          "fm.owners": "[\"analyst@example.com\",\"@example-org/engagement-owners\"]",
+          "fm.related": "[\"domain:engagement\",\"guide:sessionization\",\"metric:engagement.weekly_active_users\"]",
+          "fm.stale_after": "2027-06-30T00:00:00Z",
+          "fm.title": "Monthly active users",
+          "fm.type": "Guide",
+          "fm.verified": "[{\"by\":\"human:analyst@example.com\",\"at\":\"2026-10-02T00:00:00Z\"}]",
+          "github_blob_sha": "5db9c628fa72eaaf16909546a40622fb08f760ba",
+          "github_branch": "main",
+          "github_commit_sha": "cfa442418e159e120603a4116fb96828c0a96fd4",
+          "github_file_path": "domains/engagement/guides/mau.md",
+          "github_repo": "example-org/context",
+          "import_source": "github",
+          "import_source_id": "github.example-org.context.domains.engagement.guides.mau",
+          "source_content_hash": "86ee664ae27df07b4bc8a02096305e571107c61011e6ccbd572728ab9dfbd78f"
+        },
+        "lastModified": {
+          "actor": "urn:li:corpuser:__ingestion",
+          "time": "<NOW>"
+        },
+        "parentDocument": {
+          "document": "urn:li:document:github.example-org.context.domains.engagement.guides._dir-8852660ab21cd951"
+        },
+        "relatedAssets": [
+          {
+            "asset": "urn:li:dataset:(urn:li:dataPlatform:snowflake,db.s.events,PROD)"
+          }
+        ],
+        "relatedDocuments": [
+          {
+            "document": "urn:li:document:github.example-org.context.domains.engagement.domain-01b747cc92302809"
+          },
+          {
+            "document": "urn:li:document:github.example-org.context.domains.engagement.guides.sessionization-3c05966389404886"
+          },
+          {
+            "document": "urn:li:document:github.example-org.context.domains.engagement.tables.db.s.events-1b0a38a5466dc4f2"
+          }
+        ],
+        "source": {
+          "externalId": "domains/engagement/guides/mau.md",
+          "externalUrl": "https://github.com/example-org/context/blob/main/domains/engagement/guides/mau.md",
+          "sourceType": "EXTERNAL"
+        },
+        "status": {
+          "state": "PUBLISHED"
+        },
+        "title": "Monthly active users"
+      }
+    },
+    "aspectName": "documentInfo",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.domains.engagement.guides.mau-75d27e3db432d282"
+  },
+  {
+    "aspect": {
+      "json": {
+        "bundle": {
+          "location": "https://github.com/example-org/context",
+          "okfVersion": "0.2",
+          "rootPath": "."
+        },
+        "conceptId": "domains/engagement/guides/mau",
+        "declaredId": "guide:mau",
+        "description": "What monthly active users measures, and how to compute it.",
+        "raw": "---\nid: guide:mau\ntype: Guide\ntitle: Monthly active users\ndescription: What monthly active users measures, and how to compute it.\ndomain: domain:engagement\ncovers:\n- table:db.s.events\nowners: [analyst@example.com, \"@example-org/engagement-owners\"]\nrelated: [domain:engagement, guide:sessionization, metric:engagement.weekly_active_users]\nglossary_terms: [engagement.active_user]\nverified:\n- {by: \"human:analyst@example.com\", at: \"2026-10-02T00:00:00Z\"}\nstale_after: 2027-06-30T00:00:00Z\ndefines:\n- metric:engagement.mau\nmetric:\n  name: mau\n  expression:\n    dialects:\n    - {dialect: SNOWFLAKE, expression: COUNT(DISTINCT events.user_id)}\n  ai_context: {synonyms: [MAU]}\n---\n",
+        "revision": {
+          "blobSha": "5db9c628fa72eaaf16909546a40622fb08f760ba",
+          "commit": "cfa442418e159e120603a4116fb96828c0a96fd4",
+          "ref": "main"
+        },
+        "staleAfter": 1814313600000,
+        "type": "Guide",
+        "verified": [
+          {
+            "at": 1790899200000,
+            "by": "human:analyst@example.com"
+          }
+        ]
+      }
+    },
+    "aspectName": "okfProperties",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.domains.engagement.guides.mau-75d27e3db432d282"
+  },
+  {
+    "aspect": {
+      "json": {
+        "arrayPrimaryKeys": {
+          "owners": [
+            "owner",
+            "type",
+            "typeUrn",
+            "attribution\u241fsource"
+          ]
+        },
+        "patch": [
+          {
+            "op": "add",
+            "path": "/owners/urn:li:corpuser:analyst@example.com/TECHNICAL_OWNER//urn:li:dataHubIngestionSource:cli-d74427c7421fd5f02a770e522b78ea78",
+            "value": {
+              "attribution": {
+                "actor": "urn:li:corpuser:__datahub_system",
+                "source": "urn:li:dataHubIngestionSource:cli-d74427c7421fd5f02a770e522b78ea78",
+                "sourceDetail": {
+                  "bundle": "https://github.com/example-org/context",
+                  "commit": "cfa442418e159e120603a4116fb96828c0a96fd4",
+                  "conceptId": "domains/engagement/guides/mau",
+                  "key": "owners",
+                  "mappingVersion": "6",
+                  "origin": "okf",
+                  "rootPath": "."
+                },
+                "time": "<NOW>"
+              },
+              "owner": "urn:li:corpuser:analyst@example.com",
+              "type": "TECHNICAL_OWNER"
+            }
+          }
+        ]
+      }
+    },
+    "aspectName": "ownership",
+    "changeType": "PATCH",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.domains.engagement.guides.mau-75d27e3db432d282"
+  },
+  {
+    "aspect": {
+      "json": {
+        "removed": false
+      }
+    },
+    "aspectName": "status",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.domains.engagement.guides.mau-75d27e3db432d282"
+  },
+  {
+    "aspect": {
+      "json": {
+        "typeNames": [
+          "Guide"
+        ]
+      }
+    },
+    "aspectName": "subTypes",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.domains.engagement.guides.mau-75d27e3db432d282"
+  },
+  {
+    "aspect": {
+      "json": {
+        "path": [
+          {
+            "id": "context",
+            "urn": "urn:li:document:github.example-org.context._repo-53c606de143d373b"
+          },
+          {
+            "id": "domains",
+            "urn": "urn:li:document:github.example-org.context.domains._dir-ff4547078f7a01ec"
+          },
+          {
+            "id": "engagement",
+            "urn": "urn:li:document:github.example-org.context.domains.engagement._dir-e01ec9c8dab796b1"
+          },
+          {
+            "id": "guides",
+            "urn": "urn:li:document:github.example-org.context.domains.engagement.guides._dir-8852660ab21cd951"
+          }
+        ]
+      }
+    },
+    "aspectName": "browsePathsV2",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.domains.engagement.guides.sessionization-3c05966389404886"
+  },
+  {
+    "aspect": {
+      "json": {
+        "instance": "urn:li:dataPlatformInstance:(urn:li:dataPlatform:github,example-org/context)",
+        "platform": "urn:li:dataPlatform:github"
+      }
+    },
+    "aspectName": "dataPlatformInstance",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.domains.engagement.guides.sessionization-3c05966389404886"
+  },
+  {
+    "aspect": {
+      "json": {
+        "contents": {
+          "text": "\n# Sessionization\n\nHow to split events into sessions.\n\n## Rules\n\n- A session ends after 30 minutes without an event.\n- Use `event_ts` in UTC.\n\n## Cautions\n\n- Don't use `received_at`: it lags by hours on mobile.\n"
+        },
+        "created": {
+          "actor": "urn:li:corpuser:__ingestion",
+          "time": "<NOW>"
+        },
+        "customProperties": {
+          "content_hash": "caef26530e971ab2adf5ac39832d1b8cd35dc5ba8ec769e40bb998d2e1074a29",
+          "ctx_published_hash": "141cb003efb6048017f85f821f519423a0e5dd2f75378b1bc678b733277db743",
+          "extraction_algo_version": "2",
+          "fm.covers": "[\"table:db.s.events\"]",
+          "fm.description": "How to answer questions about sessionization.",
+          "fm.domain": "domain:engagement",
+          "fm.id": "guide:sessionization",
+          "fm.related": "[\"decision:session-timeout\"]",
+          "fm.status": "draft",
+          "fm.title": "Sessionization",
+          "fm.type": "Guide",
+          "github_blob_sha": "798fe01d220a0166c11b71197ac98da8013e1ee2",
+          "github_branch": "main",
+          "github_commit_sha": "cfa442418e159e120603a4116fb96828c0a96fd4",
+          "github_file_path": "domains/engagement/guides/sessionization.md",
+          "github_repo": "example-org/context",
+          "import_source": "github",
+          "import_source_id": "github.example-org.context.domains.engagement.guides.sessionization",
+          "source_content_hash": "72b0ef7d8ba4acf5e40b87e43886ac0a1358dcec76d9723222c5b1521d1b0ebf"
+        },
+        "lastModified": {
+          "actor": "urn:li:corpuser:__ingestion",
+          "time": "<NOW>"
+        },
+        "parentDocument": {
+          "document": "urn:li:document:github.example-org.context.domains.engagement.guides._dir-8852660ab21cd951"
+        },
+        "relatedAssets": [
+          {
+            "asset": "urn:li:dataset:(urn:li:dataPlatform:snowflake,db.s.events,PROD)"
+          }
+        ],
+        "relatedDocuments": [
+          {
+            "document": "urn:li:document:github.example-org.context.domains.engagement.decisions.session-timeout-759652a09b93f2ec"
+          },
+          {
+            "document": "urn:li:document:github.example-org.context.domains.engagement.tables.db.s.events-1b0a38a5466dc4f2"
+          }
+        ],
+        "source": {
+          "externalId": "domains/engagement/guides/sessionization.md",
+          "externalUrl": "https://github.com/example-org/context/blob/main/domains/engagement/guides/sessionization.md",
+          "sourceType": "EXTERNAL"
+        },
+        "status": {
+          "state": "PUBLISHED"
+        },
+        "title": "Sessionization"
+      }
+    },
+    "aspectName": "documentInfo",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.domains.engagement.guides.sessionization-3c05966389404886"
+  },
+  {
+    "aspect": {
+      "json": {
+        "bundle": {
+          "location": "https://github.com/example-org/context",
+          "okfVersion": "0.2",
+          "rootPath": "."
+        },
+        "conceptId": "domains/engagement/guides/sessionization",
+        "declaredId": "guide:sessionization",
+        "description": "How to answer questions about sessionization.",
+        "raw": "---\nid: guide:sessionization\ntype: Guide\ntitle: Sessionization\ndescription: How to answer questions about sessionization.\ndomain: domain:engagement\nstatus: draft\nrelated: [decision:session-timeout]\ncovers:\n- table:db.s.events\n---\n",
+        "revision": {
+          "blobSha": "798fe01d220a0166c11b71197ac98da8013e1ee2",
+          "commit": "cfa442418e159e120603a4116fb96828c0a96fd4",
+          "ref": "main"
+        },
+        "status": "draft",
+        "type": "Guide"
+      }
+    },
+    "aspectName": "okfProperties",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.domains.engagement.guides.sessionization-3c05966389404886"
+  },
+  {
+    "aspect": {
+      "json": {
+        "removed": false
+      }
+    },
+    "aspectName": "status",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.domains.engagement.guides.sessionization-3c05966389404886"
+  },
+  {
+    "aspect": {
+      "json": {
+        "typeNames": [
+          "Guide"
+        ]
+      }
+    },
+    "aspectName": "subTypes",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.domains.engagement.guides.sessionization-3c05966389404886"
+  },
+  {
+    "aspect": {
+      "json": {
+        "path": [
+          {
+            "id": "context",
+            "urn": "urn:li:document:github.example-org.context._repo-53c606de143d373b"
+          },
+          {
+            "id": "domains",
+            "urn": "urn:li:document:github.example-org.context.domains._dir-ff4547078f7a01ec"
+          },
+          {
+            "id": "engagement",
+            "urn": "urn:li:document:github.example-org.context.domains.engagement._dir-e01ec9c8dab796b1"
+          }
+        ]
+      }
+    },
+    "aspectName": "browsePathsV2",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.domains.engagement.tables._dir-ce9062919db15273"
+  },
+  {
+    "aspect": {
+      "json": {
+        "instance": "urn:li:dataPlatformInstance:(urn:li:dataPlatform:github,example-org/context)",
+        "platform": "urn:li:dataPlatform:github"
+      }
+    },
+    "aspectName": "dataPlatformInstance",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.domains.engagement.tables._dir-ce9062919db15273"
+  },
+  {
+    "aspect": {
+      "json": {
+        "contents": {
+          "text": ""
+        },
+        "created": {
+          "actor": "urn:li:corpuser:__ingestion",
+          "time": "<NOW>"
+        },
+        "customProperties": {
+          "ctx_published_hash": "e37c65a00152930bee2964962ca5ff3179f68f5ca2da563a39c39d9bfa1c2631",
+          "github_branch": "main",
+          "github_directory_path": "domains/engagement/tables",
+          "github_repo": "example-org/context",
+          "import_source": "github",
+          "import_source_id": "github.example-org.context.domains.engagement.tables._dir",
+          "is_folder_document": "true"
+        },
+        "lastModified": {
+          "actor": "urn:li:corpuser:__ingestion",
+          "time": "<NOW>"
+        },
+        "parentDocument": {
+          "document": "urn:li:document:github.example-org.context.domains.engagement._dir-e01ec9c8dab796b1"
+        },
+        "source": {
+          "externalId": "domains/engagement/tables",
+          "externalUrl": "https://github.com/example-org/context/blob/main/domains/engagement/tables",
+          "sourceType": "EXTERNAL"
+        },
+        "status": {
+          "state": "PUBLISHED"
+        },
+        "title": "tables"
+      }
+    },
+    "aspectName": "documentInfo",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.domains.engagement.tables._dir-ce9062919db15273"
+  },
+  {
+    "aspect": {
+      "json": {
+        "removed": false
+      }
+    },
+    "aspectName": "status",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.domains.engagement.tables._dir-ce9062919db15273"
+  },
+  {
+    "aspect": {
+      "json": {
+        "path": [
+          {
+            "id": "context",
+            "urn": "urn:li:document:github.example-org.context._repo-53c606de143d373b"
+          },
+          {
+            "id": "domains",
+            "urn": "urn:li:document:github.example-org.context.domains._dir-ff4547078f7a01ec"
+          },
+          {
+            "id": "engagement",
+            "urn": "urn:li:document:github.example-org.context.domains.engagement._dir-e01ec9c8dab796b1"
+          },
+          {
+            "id": "tables",
+            "urn": "urn:li:document:github.example-org.context.domains.engagement.tables._dir-ce9062919db15273"
+          }
+        ]
+      }
+    },
+    "aspectName": "browsePathsV2",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.domains.engagement.tables.db.s.events-1b0a38a5466dc4f2"
+  },
+  {
+    "aspect": {
+      "json": {
+        "instance": "urn:li:dataPlatformInstance:(urn:li:dataPlatform:github,example-org/context)",
+        "platform": "urn:li:dataPlatform:github"
+      }
+    },
+    "aspectName": "dataPlatformInstance",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.domains.engagement.tables.db.s.events-1b0a38a5466dc4f2"
+  },
+  {
+    "aspect": {
+      "json": {
+        "contents": {
+          "text": "\n# events\n\nOne row per tracked product event. Use it for usage counts, not billing.\n\n## Gotchas\n\n- `is_internal = true` rows are test traffic.\n"
+        },
+        "created": {
+          "actor": "urn:li:corpuser:__ingestion",
+          "time": "<NOW>"
+        },
+        "customProperties": {
+          "content_hash": "9f63417c3b38f59b12c9e938338a2874d66c9cf4c1783b78237d42fbcfed3571",
+          "ctx_published_hash": "804597a26b5f399673d8adaae36024b6fea0d2e08be1ecdc3fce5d104ef993f9",
+          "extraction_algo_version": "2",
+          "fm.domain": "domain:engagement",
+          "fm.grain": "one row per event",
+          "fm.hygiene_filter": "[\"is_internal = false\"]",
+          "fm.id": "table:db.s.events",
+          "fm.join_keys": "[]",
+          "fm.required_filters": "[]",
+          "fm.title": "events",
+          "fm.type": "Table",
+          "fm.verified": "{\"by\":\"human:lead@example.com\",\"at\":\"2026-09-15T00:00:00Z\"}",
+          "github_blob_sha": "1d330e0b518da745be156577b5920cc205618040",
+          "github_branch": "main",
+          "github_commit_sha": "cfa442418e159e120603a4116fb96828c0a96fd4",
+          "github_file_path": "domains/engagement/tables/db.s.events.md",
+          "github_repo": "example-org/context",
+          "import_source": "github",
+          "import_source_id": "github.example-org.context.domains.engagement.tables.db.s.events",
+          "source_content_hash": "ad55a028c52a336c574fe0eb80abcdd754c4844d5f1974f3d24e091ed382c8e0"
+        },
+        "lastModified": {
+          "actor": "urn:li:corpuser:__ingestion",
+          "time": "<NOW>"
+        },
+        "parentDocument": {
+          "document": "urn:li:document:github.example-org.context.domains.engagement.tables._dir-ce9062919db15273"
+        },
+        "relatedAssets": [
+          {
+            "asset": "urn:li:dataset:(urn:li:dataPlatform:snowflake,db.s.events,PROD)"
+          }
+        ],
+        "source": {
+          "externalId": "domains/engagement/tables/db.s.events.md",
+          "externalUrl": "https://github.com/example-org/context/blob/main/domains/engagement/tables/db.s.events.md",
+          "sourceType": "EXTERNAL"
+        },
+        "status": {
+          "state": "PUBLISHED"
+        },
+        "title": "events"
+      }
+    },
+    "aspectName": "documentInfo",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.domains.engagement.tables.db.s.events-1b0a38a5466dc4f2"
+  },
+  {
+    "aspect": {
+      "json": {
+        "bundle": {
+          "location": "https://github.com/example-org/context",
+          "okfVersion": "0.2",
+          "rootPath": "."
+        },
+        "conceptId": "domains/engagement/tables/db.s.events",
+        "declaredId": "table:db.s.events",
+        "raw": "---\nid: table:db.s.events\ntype: Table\ntitle: events\ndomain: domain:engagement\ngrain: one row per event\nhygiene_filter: [\"is_internal = false\"]\nrequired_filters: []\njoin_keys: []\nverified: {by: \"human:lead@example.com\", at: \"2026-09-15T00:00:00Z\"}\n---\n",
+        "revision": {
+          "blobSha": "1d330e0b518da745be156577b5920cc205618040",
+          "commit": "cfa442418e159e120603a4116fb96828c0a96fd4",
+          "ref": "main"
+        },
+        "type": "Table",
+        "verified": [
+          {
+            "at": 1789430400000,
+            "by": "human:lead@example.com"
+          }
+        ]
+      }
+    },
+    "aspectName": "okfProperties",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.domains.engagement.tables.db.s.events-1b0a38a5466dc4f2"
+  },
+  {
+    "aspect": {
+      "json": {
+        "removed": false
+      }
+    },
+    "aspectName": "status",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.domains.engagement.tables.db.s.events-1b0a38a5466dc4f2"
+  },
+  {
+    "aspect": {
+      "json": {
+        "typeNames": [
+          "Table"
+        ]
+      }
+    },
+    "aspectName": "subTypes",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.domains.engagement.tables.db.s.events-1b0a38a5466dc4f2"
+  },
+  {
+    "aspect": {
+      "json": {
+        "path": [
+          {
+            "id": "context",
+            "urn": "urn:li:document:github.example-org.context._repo-53c606de143d373b"
+          },
+          {
+            "id": "domains",
+            "urn": "urn:li:document:github.example-org.context.domains._dir-ff4547078f7a01ec"
+          }
+        ]
+      }
+    },
+    "aspectName": "browsePathsV2",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.domains.sales._dir-9aedb704ab0bfc32"
+  },
+  {
+    "aspect": {
+      "json": {
+        "instance": "urn:li:dataPlatformInstance:(urn:li:dataPlatform:github,example-org/context)",
+        "platform": "urn:li:dataPlatform:github"
+      }
+    },
+    "aspectName": "dataPlatformInstance",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.domains.sales._dir-9aedb704ab0bfc32"
+  },
+  {
+    "aspect": {
+      "json": {
+        "contents": {
+          "text": ""
+        },
+        "created": {
+          "actor": "urn:li:corpuser:__ingestion",
+          "time": "<NOW>"
+        },
+        "customProperties": {
+          "ctx_published_hash": "7a4a6e696b6a8069671f4e5103dee0d2ac6be12f0a67e08d3a8dc61db73b3286",
+          "github_branch": "main",
+          "github_directory_path": "domains/sales",
+          "github_repo": "example-org/context",
+          "import_source": "github",
+          "import_source_id": "github.example-org.context.domains.sales._dir",
+          "is_folder_document": "true"
+        },
+        "lastModified": {
+          "actor": "urn:li:corpuser:__ingestion",
+          "time": "<NOW>"
+        },
+        "parentDocument": {
+          "document": "urn:li:document:github.example-org.context.domains._dir-ff4547078f7a01ec"
+        },
+        "source": {
+          "externalId": "domains/sales",
+          "externalUrl": "https://github.com/example-org/context/blob/main/domains/sales",
+          "sourceType": "EXTERNAL"
+        },
+        "status": {
+          "state": "PUBLISHED"
+        },
+        "title": "sales"
+      }
+    },
+    "aspectName": "documentInfo",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.domains.sales._dir-9aedb704ab0bfc32"
+  },
+  {
+    "aspect": {
+      "json": {
+        "removed": false
+      }
+    },
+    "aspectName": "status",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.domains.sales._dir-9aedb704ab0bfc32"
+  },
+  {
+    "aspect": {
+      "json": {
+        "path": [
+          {
+            "id": "context",
+            "urn": "urn:li:document:github.example-org.context._repo-53c606de143d373b"
+          },
+          {
+            "id": "domains",
+            "urn": "urn:li:document:github.example-org.context.domains._dir-ff4547078f7a01ec"
+          },
+          {
+            "id": "sales",
+            "urn": "urn:li:document:github.example-org.context.domains.sales._dir-9aedb704ab0bfc32"
+          }
+        ]
+      }
+    },
+    "aspectName": "browsePathsV2",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.domains.sales.domain-14e9815d6da14812"
+  },
+  {
+    "aspect": {
+      "json": {
+        "instance": "urn:li:dataPlatformInstance:(urn:li:dataPlatform:github,example-org/context)",
+        "platform": "urn:li:dataPlatform:github"
+      }
+    },
+    "aspectName": "dataPlatformInstance",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.domains.sales.domain-14e9815d6da14812"
+  },
+  {
+    "aspect": {
+      "json": {
+        "contents": {
+          "text": "\n# Sales\n\nAccounts, pipeline and recurring revenue.\n"
+        },
+        "created": {
+          "actor": "urn:li:corpuser:__ingestion",
+          "time": "<NOW>"
+        },
+        "customProperties": {
+          "content_hash": "1585081092e0e955233182d38f64a99e8e99f2d2a0b13fa676507a29609ac1b1",
+          "ctx_published_hash": "82e94bf4b646c91fa2240a61602c71a81f6ff1469701a2c6f1ecf7c40d919d32",
+          "extraction_algo_version": "2",
+          "fm.id": "domain:sales",
+          "fm.owners": "[\"@example-org/sales-owners\"]",
+          "fm.title": "Sales",
+          "fm.type": "Domain",
+          "github_blob_sha": "c38bd689c65ebc892a2a1405ab656eece4fcd594",
+          "github_branch": "main",
+          "github_commit_sha": "cfa442418e159e120603a4116fb96828c0a96fd4",
+          "github_file_path": "domains/sales/domain.md",
+          "github_repo": "example-org/context",
+          "import_source": "github",
+          "import_source_id": "github.example-org.context.domains.sales.domain",
+          "source_content_hash": "ba0eea7254ba803afe885220fba3af4604cf4abadbaec3f2e0739e6995f33aea"
+        },
+        "lastModified": {
+          "actor": "urn:li:corpuser:__ingestion",
+          "time": "<NOW>"
+        },
+        "parentDocument": {
+          "document": "urn:li:document:github.example-org.context.domains.sales._dir-9aedb704ab0bfc32"
+        },
+        "source": {
+          "externalId": "domains/sales/domain.md",
+          "externalUrl": "https://github.com/example-org/context/blob/main/domains/sales/domain.md",
+          "sourceType": "EXTERNAL"
+        },
+        "status": {
+          "state": "PUBLISHED"
+        },
+        "title": "Sales"
+      }
+    },
+    "aspectName": "documentInfo",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.domains.sales.domain-14e9815d6da14812"
+  },
+  {
+    "aspect": {
+      "json": {
+        "bundle": {
+          "location": "https://github.com/example-org/context",
+          "okfVersion": "0.2",
+          "rootPath": "."
+        },
+        "conceptId": "domains/sales/domain",
+        "declaredId": "domain:sales",
+        "raw": "---\nid: domain:sales\ntype: Domain\ntitle: Sales\nowners:\n- \"@example-org/sales-owners\"\n---\n",
+        "revision": {
+          "blobSha": "c38bd689c65ebc892a2a1405ab656eece4fcd594",
+          "commit": "cfa442418e159e120603a4116fb96828c0a96fd4",
+          "ref": "main"
+        },
+        "type": "Domain"
+      }
+    },
+    "aspectName": "okfProperties",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.domains.sales.domain-14e9815d6da14812"
+  },
+  {
+    "aspect": {
+      "json": {
+        "removed": false
+      }
+    },
+    "aspectName": "status",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.domains.sales.domain-14e9815d6da14812"
+  },
+  {
+    "aspect": {
+      "json": {
+        "typeNames": [
+          "Domain"
+        ]
+      }
+    },
+    "aspectName": "subTypes",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.domains.sales.domain-14e9815d6da14812"
+  },
+  {
+    "aspect": {
+      "json": {
+        "path": [
+          {
+            "id": "context",
+            "urn": "urn:li:document:github.example-org.context._repo-53c606de143d373b"
+          },
+          {
+            "id": "domains",
+            "urn": "urn:li:document:github.example-org.context.domains._dir-ff4547078f7a01ec"
+          },
+          {
+            "id": "sales",
+            "urn": "urn:li:document:github.example-org.context.domains.sales._dir-9aedb704ab0bfc32"
+          }
+        ]
+      }
+    },
+    "aspectName": "browsePathsV2",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.domains.sales.gotchas-2b7cffe078e45d3b"
+  },
+  {
+    "aspect": {
+      "json": {
+        "instance": "urn:li:dataPlatformInstance:(urn:li:dataPlatform:github,example-org/context)",
+        "platform": "urn:li:dataPlatform:github"
+      }
+    },
+    "aspectName": "dataPlatformInstance",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.domains.sales.gotchas-2b7cffe078e45d3b"
+  },
+  {
+    "aspect": {
+      "json": {
+        "contents": {
+          "text": "\n# Sales gotchas\n\n- Closed-lost accounts keep their last ARR value.\n"
+        },
+        "created": {
+          "actor": "urn:li:corpuser:__ingestion",
+          "time": "<NOW>"
+        },
+        "customProperties": {
+          "content_hash": "9e36d067722982f0e980f14a427fbdd1e2e56ff86ab795b661fbc9752ad3a55a",
+          "ctx_published_hash": "c4c41fb296598626ce0d7da7e86fc3bf673d1fb5c0a92750c4f893d177a49252",
+          "extraction_algo_version": "2",
+          "fm.domain": "domain:sales",
+          "fm.id": "gotchas:sales",
+          "fm.title": "Sales gotchas",
+          "fm.type": "Gotcha",
+          "github_blob_sha": "783b0930abb442ea1794ff1bf1bfbf74cc3a8407",
+          "github_branch": "main",
+          "github_commit_sha": "cfa442418e159e120603a4116fb96828c0a96fd4",
+          "github_file_path": "domains/sales/gotchas.md",
+          "github_repo": "example-org/context",
+          "import_source": "github",
+          "import_source_id": "github.example-org.context.domains.sales.gotchas",
+          "source_content_hash": "e1887d54b32c2f840042d5033c10aff6b6e92175ba8ccc8d039db91184ca2316"
+        },
+        "lastModified": {
+          "actor": "urn:li:corpuser:__ingestion",
+          "time": "<NOW>"
+        },
+        "parentDocument": {
+          "document": "urn:li:document:github.example-org.context.domains.sales._dir-9aedb704ab0bfc32"
+        },
+        "source": {
+          "externalId": "domains/sales/gotchas.md",
+          "externalUrl": "https://github.com/example-org/context/blob/main/domains/sales/gotchas.md",
+          "sourceType": "EXTERNAL"
+        },
+        "status": {
+          "state": "PUBLISHED"
+        },
+        "title": "Sales gotchas"
+      }
+    },
+    "aspectName": "documentInfo",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.domains.sales.gotchas-2b7cffe078e45d3b"
+  },
+  {
+    "aspect": {
+      "json": {
+        "bundle": {
+          "location": "https://github.com/example-org/context",
+          "okfVersion": "0.2",
+          "rootPath": "."
+        },
+        "conceptId": "domains/sales/gotchas",
+        "declaredId": "gotchas:sales",
+        "raw": "---\nid: gotchas:sales\ntype: Gotcha\ntitle: Sales gotchas\ndomain: domain:sales\n---\n",
+        "revision": {
+          "blobSha": "783b0930abb442ea1794ff1bf1bfbf74cc3a8407",
+          "commit": "cfa442418e159e120603a4116fb96828c0a96fd4",
+          "ref": "main"
+        },
+        "type": "Gotcha"
+      }
+    },
+    "aspectName": "okfProperties",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.domains.sales.gotchas-2b7cffe078e45d3b"
+  },
+  {
+    "aspect": {
+      "json": {
+        "removed": false
+      }
+    },
+    "aspectName": "status",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.domains.sales.gotchas-2b7cffe078e45d3b"
+  },
+  {
+    "aspect": {
+      "json": {
+        "typeNames": [
+          "Gotcha"
+        ]
+      }
+    },
+    "aspectName": "subTypes",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.domains.sales.gotchas-2b7cffe078e45d3b"
+  },
+  {
+    "aspect": {
+      "json": {
+        "path": [
+          {
+            "id": "context",
+            "urn": "urn:li:document:github.example-org.context._repo-53c606de143d373b"
+          },
+          {
+            "id": "domains",
+            "urn": "urn:li:document:github.example-org.context.domains._dir-ff4547078f7a01ec"
+          },
+          {
+            "id": "sales",
+            "urn": "urn:li:document:github.example-org.context.domains.sales._dir-9aedb704ab0bfc32"
+          }
+        ]
+      }
+    },
+    "aspectName": "browsePathsV2",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.domains.sales.tables._dir-6a0550b938d7c371"
+  },
+  {
+    "aspect": {
+      "json": {
+        "instance": "urn:li:dataPlatformInstance:(urn:li:dataPlatform:github,example-org/context)",
+        "platform": "urn:li:dataPlatform:github"
+      }
+    },
+    "aspectName": "dataPlatformInstance",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.domains.sales.tables._dir-6a0550b938d7c371"
+  },
+  {
+    "aspect": {
+      "json": {
+        "contents": {
+          "text": ""
+        },
+        "created": {
+          "actor": "urn:li:corpuser:__ingestion",
+          "time": "<NOW>"
+        },
+        "customProperties": {
+          "ctx_published_hash": "e37c65a00152930bee2964962ca5ff3179f68f5ca2da563a39c39d9bfa1c2631",
+          "github_branch": "main",
+          "github_directory_path": "domains/sales/tables",
+          "github_repo": "example-org/context",
+          "import_source": "github",
+          "import_source_id": "github.example-org.context.domains.sales.tables._dir",
+          "is_folder_document": "true"
+        },
+        "lastModified": {
+          "actor": "urn:li:corpuser:__ingestion",
+          "time": "<NOW>"
+        },
+        "parentDocument": {
+          "document": "urn:li:document:github.example-org.context.domains.sales._dir-9aedb704ab0bfc32"
+        },
+        "source": {
+          "externalId": "domains/sales/tables",
+          "externalUrl": "https://github.com/example-org/context/blob/main/domains/sales/tables",
+          "sourceType": "EXTERNAL"
+        },
+        "status": {
+          "state": "PUBLISHED"
+        },
+        "title": "tables"
+      }
+    },
+    "aspectName": "documentInfo",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.domains.sales.tables._dir-6a0550b938d7c371"
+  },
+  {
+    "aspect": {
+      "json": {
+        "removed": false
+      }
+    },
+    "aspectName": "status",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.domains.sales.tables._dir-6a0550b938d7c371"
+  },
+  {
+    "aspect": {
+      "json": {
+        "path": [
+          {
+            "id": "context",
+            "urn": "urn:li:document:github.example-org.context._repo-53c606de143d373b"
+          },
+          {
+            "id": "domains",
+            "urn": "urn:li:document:github.example-org.context.domains._dir-ff4547078f7a01ec"
+          },
+          {
+            "id": "sales",
+            "urn": "urn:li:document:github.example-org.context.domains.sales._dir-9aedb704ab0bfc32"
+          },
+          {
+            "id": "tables",
+            "urn": "urn:li:document:github.example-org.context.domains.sales.tables._dir-6a0550b938d7c371"
+          }
+        ]
+      }
+    },
+    "aspectName": "browsePathsV2",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.domains.sales.tables.db.s.accounts-e8be70cf6c5524df"
+  },
+  {
+    "aspect": {
+      "json": {
+        "instance": "urn:li:dataPlatformInstance:(urn:li:dataPlatform:github,example-org/context)",
+        "platform": "urn:li:dataPlatform:github"
+      }
+    },
+    "aspectName": "dataPlatformInstance",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.domains.sales.tables.db.s.accounts-e8be70cf6c5524df"
+  },
+  {
+    "aspect": {
+      "json": {
+        "contents": {
+          "text": "\n# accounts\n\nOne row per customer account, current state.\n\n## Gotchas\n\n- `arr_usd` is null for free accounts.\n"
+        },
+        "created": {
+          "actor": "urn:li:corpuser:__ingestion",
+          "time": "<NOW>"
+        },
+        "customProperties": {
+          "content_hash": "fe15b80d293f7a45fe48d434cd64ba750ac3821828e449018b95c234b56bfdfd",
+          "ctx_published_hash": "5048cdf8b48aab1e0062b32edfea985f3fb2b3887253f1ae55a54da59ac97782",
+          "extraction_algo_version": "2",
+          "fm.domain": "domain:sales",
+          "fm.grain": "one row per account",
+          "fm.hygiene_filter": "[]",
+          "fm.id": "table:db.s.accounts",
+          "fm.join_keys": "[]",
+          "fm.required_filters": "[]",
+          "fm.title": "accounts",
+          "fm.type": "Table",
+          "github_blob_sha": "57b64fb04012b80d47edd4c0a14ee91c33542400",
+          "github_branch": "main",
+          "github_commit_sha": "cfa442418e159e120603a4116fb96828c0a96fd4",
+          "github_file_path": "domains/sales/tables/db.s.accounts.md",
+          "github_repo": "example-org/context",
+          "import_source": "github",
+          "import_source_id": "github.example-org.context.domains.sales.tables.db.s.accounts",
+          "source_content_hash": "4d527632814e464fe9b87cdd2abfe430610a6eaeb152e4e915f304f0fe254838"
+        },
+        "lastModified": {
+          "actor": "urn:li:corpuser:__ingestion",
+          "time": "<NOW>"
+        },
+        "parentDocument": {
+          "document": "urn:li:document:github.example-org.context.domains.sales.tables._dir-6a0550b938d7c371"
+        },
+        "relatedAssets": [
+          {
+            "asset": "urn:li:dataset:(urn:li:dataPlatform:snowflake,db.s.accounts,PROD)"
+          }
+        ],
+        "source": {
+          "externalId": "domains/sales/tables/db.s.accounts.md",
+          "externalUrl": "https://github.com/example-org/context/blob/main/domains/sales/tables/db.s.accounts.md",
+          "sourceType": "EXTERNAL"
+        },
+        "status": {
+          "state": "PUBLISHED"
+        },
+        "title": "accounts"
+      }
+    },
+    "aspectName": "documentInfo",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.domains.sales.tables.db.s.accounts-e8be70cf6c5524df"
+  },
+  {
+    "aspect": {
+      "json": {
+        "bundle": {
+          "location": "https://github.com/example-org/context",
+          "okfVersion": "0.2",
+          "rootPath": "."
+        },
+        "conceptId": "domains/sales/tables/db.s.accounts",
+        "declaredId": "table:db.s.accounts",
+        "raw": "---\nid: table:db.s.accounts\ntype: Table\ntitle: accounts\ndomain: domain:sales\ngrain: one row per account\nhygiene_filter: []\nrequired_filters: []\njoin_keys: []\n---\n",
+        "revision": {
+          "blobSha": "57b64fb04012b80d47edd4c0a14ee91c33542400",
+          "commit": "cfa442418e159e120603a4116fb96828c0a96fd4",
+          "ref": "main"
+        },
+        "type": "Table"
+      }
+    },
+    "aspectName": "okfProperties",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.domains.sales.tables.db.s.accounts-e8be70cf6c5524df"
+  },
+  {
+    "aspect": {
+      "json": {
+        "removed": false
+      }
+    },
+    "aspectName": "status",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.domains.sales.tables.db.s.accounts-e8be70cf6c5524df"
+  },
+  {
+    "aspect": {
+      "json": {
+        "typeNames": [
+          "Table"
+        ]
+      }
+    },
+    "aspectName": "subTypes",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.domains.sales.tables.db.s.accounts-e8be70cf6c5524df"
+  },
+  {
+    "aspect": {
+      "json": {
+        "path": [
+          {
+            "id": "context",
+            "urn": "urn:li:document:github.example-org.context._repo-53c606de143d373b"
+          }
+        ]
+      }
+    },
+    "aspectName": "browsePathsV2",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.runbooks._dir-31834a692b17c168"
+  },
+  {
+    "aspect": {
+      "json": {
+        "instance": "urn:li:dataPlatformInstance:(urn:li:dataPlatform:github,example-org/context)",
+        "platform": "urn:li:dataPlatform:github"
+      }
+    },
+    "aspectName": "dataPlatformInstance",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.runbooks._dir-31834a692b17c168"
+  },
+  {
+    "aspect": {
+      "json": {
+        "contents": {
+          "text": ""
+        },
+        "created": {
+          "actor": "urn:li:corpuser:__ingestion",
+          "time": "<NOW>"
+        },
+        "customProperties": {
+          "ctx_published_hash": "29ddadb7d9c1ff12d4be41483977832250030f21d127ce25781073bcc30c1030",
+          "github_branch": "main",
+          "github_directory_path": "runbooks",
+          "github_repo": "example-org/context",
+          "import_source": "github",
+          "import_source_id": "github.example-org.context.runbooks._dir",
+          "is_folder_document": "true"
+        },
+        "lastModified": {
+          "actor": "urn:li:corpuser:__ingestion",
+          "time": "<NOW>"
+        },
+        "parentDocument": {
+          "document": "urn:li:document:github.example-org.context._repo-53c606de143d373b"
+        },
+        "source": {
+          "externalId": "runbooks",
+          "externalUrl": "https://github.com/example-org/context/blob/main/runbooks",
+          "sourceType": "EXTERNAL"
+        },
+        "status": {
+          "state": "PUBLISHED"
+        },
+        "title": "runbooks"
+      }
+    },
+    "aspectName": "documentInfo",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.runbooks._dir-31834a692b17c168"
+  },
+  {
+    "aspect": {
+      "json": {
+        "removed": false
+      }
+    },
+    "aspectName": "status",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.runbooks._dir-31834a692b17c168"
+  },
+  {
+    "aspect": {
+      "json": {
+        "path": [
+          {
+            "id": "context",
+            "urn": "urn:li:document:github.example-org.context._repo-53c606de143d373b"
+          },
+          {
+            "id": "runbooks",
+            "urn": "urn:li:document:github.example-org.context.runbooks._dir-31834a692b17c168"
+          }
+        ]
+      }
+    },
+    "aspectName": "browsePathsV2",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.runbooks.events-late-6e3e3ae78a57cdb9"
+  },
+  {
+    "aspect": {
+      "json": {
+        "instance": "urn:li:dataPlatformInstance:(urn:li:dataPlatform:github,example-org/context)",
+        "platform": "urn:li:dataPlatform:github"
+      }
+    },
+    "aspectName": "dataPlatformInstance",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.runbooks.events-late-6e3e3ae78a57cdb9"
+  },
+  {
+    "aspect": {
+      "json": {
+        "contents": {
+          "text": "\n# Events late\n\n## How it works\n\n<!-- The system or process, briefly. -->\n\n## Steps\n\n<!-- Numbered steps to diagnose or operate it. -->\n"
+        },
+        "created": {
+          "actor": "urn:li:corpuser:__ingestion",
+          "time": "<NOW>"
+        },
+        "customProperties": {
+          "content_hash": "568c419503250bd67f252a2b0905bbb3e555025a3b8f1d4e709f7a459b51b560",
+          "ctx_published_hash": "339d80a4b6465b719122c0ea707542433fe818c0d1d24cd4ffa4b8e00d2070e5",
+          "extraction_algo_version": "2",
+          "fm.id": "runbook:events-late",
+          "fm.title": "Events late",
+          "fm.type": "Runbook",
+          "github_blob_sha": "c59ea566ec9b3355f2f10cdd3c88c1805084512c",
+          "github_branch": "main",
+          "github_commit_sha": "cfa442418e159e120603a4116fb96828c0a96fd4",
+          "github_file_path": "runbooks/events-late.md",
+          "github_repo": "example-org/context",
+          "import_source": "github",
+          "import_source_id": "github.example-org.context.runbooks.events-late",
+          "source_content_hash": "81fcfc1c4300a598fd681dbccd8a408f32b0af7f7f72a6147d20568da4f3eb1b"
+        },
+        "lastModified": {
+          "actor": "urn:li:corpuser:__ingestion",
+          "time": "<NOW>"
+        },
+        "parentDocument": {
+          "document": "urn:li:document:github.example-org.context.runbooks._dir-31834a692b17c168"
+        },
+        "source": {
+          "externalId": "runbooks/events-late.md",
+          "externalUrl": "https://github.com/example-org/context/blob/main/runbooks/events-late.md",
+          "sourceType": "EXTERNAL"
+        },
+        "status": {
+          "state": "PUBLISHED"
+        },
+        "title": "Events late"
+      }
+    },
+    "aspectName": "documentInfo",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.runbooks.events-late-6e3e3ae78a57cdb9"
+  },
+  {
+    "aspect": {
+      "json": {
+        "bundle": {
+          "location": "https://github.com/example-org/context",
+          "okfVersion": "0.2",
+          "rootPath": "."
+        },
+        "conceptId": "runbooks/events-late",
+        "declaredId": "runbook:events-late",
+        "raw": "---\nid: runbook:events-late\ntype: Runbook\ntitle: Events late\n---\n",
+        "revision": {
+          "blobSha": "c59ea566ec9b3355f2f10cdd3c88c1805084512c",
+          "commit": "cfa442418e159e120603a4116fb96828c0a96fd4",
+          "ref": "main"
+        },
+        "type": "Runbook"
+      }
+    },
+    "aspectName": "okfProperties",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.runbooks.events-late-6e3e3ae78a57cdb9"
+  },
+  {
+    "aspect": {
+      "json": {
+        "removed": false
+      }
+    },
+    "aspectName": "status",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.runbooks.events-late-6e3e3ae78a57cdb9"
+  },
+  {
+    "aspect": {
+      "json": {
+        "typeNames": [
+          "Runbook"
+        ]
+      }
+    },
+    "aspectName": "subTypes",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.runbooks.events-late-6e3e3ae78a57cdb9"
+  },
+  {
+    "aspect": {
+      "json": {
+        "path": [
+          {
+            "id": "context",
+            "urn": "urn:li:document:github.example-org.context._repo-53c606de143d373b"
+          }
+        ]
+      }
+    },
+    "aspectName": "browsePathsV2",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.shared._dir-24e49bcb29cc6787"
+  },
+  {
+    "aspect": {
+      "json": {
+        "instance": "urn:li:dataPlatformInstance:(urn:li:dataPlatform:github,example-org/context)",
+        "platform": "urn:li:dataPlatform:github"
+      }
+    },
+    "aspectName": "dataPlatformInstance",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.shared._dir-24e49bcb29cc6787"
+  },
+  {
+    "aspect": {
+      "json": {
+        "contents": {
+          "text": ""
+        },
+        "created": {
+          "actor": "urn:li:corpuser:__ingestion",
+          "time": "<NOW>"
+        },
+        "customProperties": {
+          "ctx_published_hash": "82694ef176a73643d4548a22a927f2813c78fe2b90d1b70c9aceeec06a01e327",
+          "github_branch": "main",
+          "github_directory_path": "shared",
+          "github_repo": "example-org/context",
+          "import_source": "github",
+          "import_source_id": "github.example-org.context.shared._dir",
+          "is_folder_document": "true"
+        },
+        "lastModified": {
+          "actor": "urn:li:corpuser:__ingestion",
+          "time": "<NOW>"
+        },
+        "parentDocument": {
+          "document": "urn:li:document:github.example-org.context._repo-53c606de143d373b"
+        },
+        "source": {
+          "externalId": "shared",
+          "externalUrl": "https://github.com/example-org/context/blob/main/shared",
+          "sourceType": "EXTERNAL"
+        },
+        "status": {
+          "state": "PUBLISHED"
+        },
+        "title": "shared"
+      }
+    },
+    "aspectName": "documentInfo",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.shared._dir-24e49bcb29cc6787"
+  },
+  {
+    "aspect": {
+      "json": {
+        "removed": false
+      }
+    },
+    "aspectName": "status",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.shared._dir-24e49bcb29cc6787"
+  },
+  {
+    "aspect": {
+      "json": {
+        "path": [
+          {
+            "id": "context",
+            "urn": "urn:li:document:github.example-org.context._repo-53c606de143d373b"
+          },
+          {
+            "id": "shared",
+            "urn": "urn:li:document:github.example-org.context.shared._dir-24e49bcb29cc6787"
+          }
+        ]
+      }
+    },
+    "aspectName": "browsePathsV2",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.shared.policies._dir-ca7e7b262be7c6f1"
+  },
+  {
+    "aspect": {
+      "json": {
+        "instance": "urn:li:dataPlatformInstance:(urn:li:dataPlatform:github,example-org/context)",
+        "platform": "urn:li:dataPlatform:github"
+      }
+    },
+    "aspectName": "dataPlatformInstance",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.shared.policies._dir-ca7e7b262be7c6f1"
+  },
+  {
+    "aspect": {
+      "json": {
+        "contents": {
+          "text": ""
+        },
+        "created": {
+          "actor": "urn:li:corpuser:__ingestion",
+          "time": "<NOW>"
+        },
+        "customProperties": {
+          "ctx_published_hash": "33adfcae186045335bdeb2c2edc1476fec82ae1b103affaaf8afd94cda96bf8e",
+          "github_branch": "main",
+          "github_directory_path": "shared/policies",
+          "github_repo": "example-org/context",
+          "import_source": "github",
+          "import_source_id": "github.example-org.context.shared.policies._dir",
+          "is_folder_document": "true"
+        },
+        "lastModified": {
+          "actor": "urn:li:corpuser:__ingestion",
+          "time": "<NOW>"
+        },
+        "parentDocument": {
+          "document": "urn:li:document:github.example-org.context.shared._dir-24e49bcb29cc6787"
+        },
+        "source": {
+          "externalId": "shared/policies",
+          "externalUrl": "https://github.com/example-org/context/blob/main/shared/policies",
+          "sourceType": "EXTERNAL"
+        },
+        "status": {
+          "state": "PUBLISHED"
+        },
+        "title": "policies"
+      }
+    },
+    "aspectName": "documentInfo",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.shared.policies._dir-ca7e7b262be7c6f1"
+  },
+  {
+    "aspect": {
+      "json": {
+        "removed": false
+      }
+    },
+    "aspectName": "status",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.shared.policies._dir-ca7e7b262be7c6f1"
+  },
+  {
+    "aspect": {
+      "json": {
+        "path": [
+          {
+            "id": "context",
+            "urn": "urn:li:document:github.example-org.context._repo-53c606de143d373b"
+          },
+          {
+            "id": "shared",
+            "urn": "urn:li:document:github.example-org.context.shared._dir-24e49bcb29cc6787"
+          },
+          {
+            "id": "policies",
+            "urn": "urn:li:document:github.example-org.context.shared.policies._dir-ca7e7b262be7c6f1"
+          }
+        ]
+      }
+    },
+    "aspectName": "browsePathsV2",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.shared.policies.pii-handling-df29c3b1403ac903"
+  },
+  {
+    "aspect": {
+      "json": {
+        "instance": "urn:li:dataPlatformInstance:(urn:li:dataPlatform:github,example-org/context)",
+        "platform": "urn:li:dataPlatform:github"
+      }
+    },
+    "aspectName": "dataPlatformInstance",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.shared.policies.pii-handling-df29c3b1403ac903"
+  },
+  {
+    "aspect": {
+      "json": {
+        "contents": {
+          "text": "\n# Pii handling\n\n<!-- What the policy governs and why it exists. -->\n\n## Rules\n\n<!-- One per line: \"must\" or \"must not\", then the reason where it is not obvious. -->\n"
+        },
+        "created": {
+          "actor": "urn:li:corpuser:__ingestion",
+          "time": "<NOW>"
+        },
+        "customProperties": {
+          "content_hash": "e9f7d3f89cd06ebec12c8e6634fc546d7457bae6ccfa20442e10a2c26bb12835",
+          "ctx_published_hash": "3191a1edea2f1a8ff7500bdc92bc5eeb3f15998a1a88770e72cbb8fa99eb6a5c",
+          "extraction_algo_version": "2",
+          "fm.applies_to": "[\"table:db.s.accounts\"]",
+          "fm.description": "What pii handling requires.",
+          "fm.id": "policy:pii-handling",
+          "fm.owners": "[\"TODO(owner)\"]",
+          "fm.policy_status": "proposed",
+          "fm.title": "Pii handling",
+          "fm.type": "Policy",
+          "github_blob_sha": "9bf30cf9c6e269eab36b8c551aca91f583097176",
+          "github_branch": "main",
+          "github_commit_sha": "cfa442418e159e120603a4116fb96828c0a96fd4",
+          "github_file_path": "shared/policies/pii-handling.md",
+          "github_repo": "example-org/context",
+          "import_source": "github",
+          "import_source_id": "github.example-org.context.shared.policies.pii-handling",
+          "source_content_hash": "7ba4f8a95c08a20bd65ed57d76097b6ef0fdfd0f14400f27ea89b36ab9cfe018"
+        },
+        "lastModified": {
+          "actor": "urn:li:corpuser:__ingestion",
+          "time": "<NOW>"
+        },
+        "parentDocument": {
+          "document": "urn:li:document:github.example-org.context.shared.policies._dir-ca7e7b262be7c6f1"
+        },
+        "relatedAssets": [
+          {
+            "asset": "urn:li:dataset:(urn:li:dataPlatform:snowflake,db.s.accounts,PROD)"
+          }
+        ],
+        "relatedDocuments": [
+          {
+            "document": "urn:li:document:github.example-org.context.domains.sales.tables.db.s.accounts-e8be70cf6c5524df"
+          }
+        ],
+        "source": {
+          "externalId": "shared/policies/pii-handling.md",
+          "externalUrl": "https://github.com/example-org/context/blob/main/shared/policies/pii-handling.md",
+          "sourceType": "EXTERNAL"
+        },
+        "status": {
+          "state": "PUBLISHED"
+        },
+        "title": "Pii handling"
+      }
+    },
+    "aspectName": "documentInfo",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.shared.policies.pii-handling-df29c3b1403ac903"
+  },
+  {
+    "aspect": {
+      "json": {
+        "bundle": {
+          "location": "https://github.com/example-org/context",
+          "okfVersion": "0.2",
+          "rootPath": "."
+        },
+        "conceptId": "shared/policies/pii-handling",
+        "declaredId": "policy:pii-handling",
+        "description": "What pii handling requires.",
+        "raw": "---\nid: policy:pii-handling\ntype: Policy\ntitle: Pii handling\ndescription: What pii handling requires.\nowners:\n- TODO(owner)\napplies_to:\n- table:db.s.accounts\npolicy_status: proposed\n---\n",
+        "revision": {
+          "blobSha": "9bf30cf9c6e269eab36b8c551aca91f583097176",
+          "commit": "cfa442418e159e120603a4116fb96828c0a96fd4",
+          "ref": "main"
+        },
+        "type": "Policy"
+      }
+    },
+    "aspectName": "okfProperties",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.shared.policies.pii-handling-df29c3b1403ac903"
+  },
+  {
+    "aspect": {
+      "json": {
+        "removed": false
+      }
+    },
+    "aspectName": "status",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.shared.policies.pii-handling-df29c3b1403ac903"
+  },
+  {
+    "aspect": {
+      "json": {
+        "typeNames": [
+          "Policy"
+        ]
+      }
+    },
+    "aspectName": "subTypes",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.shared.policies.pii-handling-df29c3b1403ac903"
+  },
+  {
+    "aspect": {
+      "json": {
+        "path": [
+          {
+            "id": "context",
+            "urn": "urn:li:document:github.example-org.context._repo-53c606de143d373b"
+          },
+          {
+            "id": "shared",
+            "urn": "urn:li:document:github.example-org.context.shared._dir-24e49bcb29cc6787"
+          }
+        ]
+      }
+    },
+    "aspectName": "browsePathsV2",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.shared.routing._dir-447bc7ea405c2be2"
+  },
+  {
+    "aspect": {
+      "json": {
+        "instance": "urn:li:dataPlatformInstance:(urn:li:dataPlatform:github,example-org/context)",
+        "platform": "urn:li:dataPlatform:github"
+      }
+    },
+    "aspectName": "dataPlatformInstance",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.shared.routing._dir-447bc7ea405c2be2"
+  },
+  {
+    "aspect": {
+      "json": {
+        "contents": {
+          "text": ""
+        },
+        "created": {
+          "actor": "urn:li:corpuser:__ingestion",
+          "time": "<NOW>"
+        },
+        "customProperties": {
+          "ctx_published_hash": "0ea7cb55e2b04d762e5f200d100b803c1d6f5900fca20a4411f6d65f453227f5",
+          "github_branch": "main",
+          "github_directory_path": "shared/routing",
+          "github_repo": "example-org/context",
+          "import_source": "github",
+          "import_source_id": "github.example-org.context.shared.routing._dir",
+          "is_folder_document": "true"
+        },
+        "lastModified": {
+          "actor": "urn:li:corpuser:__ingestion",
+          "time": "<NOW>"
+        },
+        "parentDocument": {
+          "document": "urn:li:document:github.example-org.context.shared._dir-24e49bcb29cc6787"
+        },
+        "source": {
+          "externalId": "shared/routing",
+          "externalUrl": "https://github.com/example-org/context/blob/main/shared/routing",
+          "sourceType": "EXTERNAL"
+        },
+        "status": {
+          "state": "PUBLISHED"
+        },
+        "title": "routing"
+      }
+    },
+    "aspectName": "documentInfo",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.shared.routing._dir-447bc7ea405c2be2"
+  },
+  {
+    "aspect": {
+      "json": {
+        "removed": false
+      }
+    },
+    "aspectName": "status",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.shared.routing._dir-447bc7ea405c2be2"
+  },
+  {
+    "aspect": {
+      "json": {
+        "path": [
+          {
+            "id": "context",
+            "urn": "urn:li:document:github.example-org.context._repo-53c606de143d373b"
+          },
+          {
+            "id": "shared",
+            "urn": "urn:li:document:github.example-org.context.shared._dir-24e49bcb29cc6787"
+          },
+          {
+            "id": "routing",
+            "urn": "urn:li:document:github.example-org.context.shared.routing._dir-447bc7ea405c2be2"
+          }
+        ]
+      }
+    },
+    "aspectName": "browsePathsV2",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.shared.routing.decks-271434bf69b8dfb4"
+  },
+  {
+    "aspect": {
+      "json": {
+        "instance": "urn:li:dataPlatformInstance:(urn:li:dataPlatform:github,example-org/context)",
+        "platform": "urn:li:dataPlatform:github"
+      }
+    },
+    "aspectName": "dataPlatformInstance",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.shared.routing.decks-271434bf69b8dfb4"
+  },
+  {
+    "aspect": {
+      "json": {
+        "contents": {
+          "text": "\n# Decks\n\nStart with the sales hub; escalate to marketing when a deck is missing.\n"
+        },
+        "created": {
+          "actor": "urn:li:corpuser:__ingestion",
+          "time": "<NOW>"
+        },
+        "customProperties": {
+          "content_hash": "e456cd0ff1197b72c0c1559baa5fe574601477bbe1a88f6dcc4d6dc8ddd902f3",
+          "ctx_published_hash": "66368d86e2200e0d8f1160c4dd65bc7de8b2e693b4d3340cf974b626b430225a",
+          "extraction_algo_version": "2",
+          "fm.description": "Where to look for decks.",
+          "fm.id": "routing:decks",
+          "fm.title": "Decks",
+          "fm.type": "Routing",
+          "github_blob_sha": "3d81470f2a1f88114192976314675bcbc605d8cb",
+          "github_branch": "main",
+          "github_commit_sha": "cfa442418e159e120603a4116fb96828c0a96fd4",
+          "github_file_path": "shared/routing/decks.md",
+          "github_repo": "example-org/context",
+          "import_source": "github",
+          "import_source_id": "github.example-org.context.shared.routing.decks",
+          "source_content_hash": "79963450df80866e43bd2fd581ccbe8d8abcb566b8fd448b0a22ded8d4df14f6"
+        },
+        "lastModified": {
+          "actor": "urn:li:corpuser:__ingestion",
+          "time": "<NOW>"
+        },
+        "parentDocument": {
+          "document": "urn:li:document:github.example-org.context.shared.routing._dir-447bc7ea405c2be2"
+        },
+        "source": {
+          "externalId": "shared/routing/decks.md",
+          "externalUrl": "https://github.com/example-org/context/blob/main/shared/routing/decks.md",
+          "sourceType": "EXTERNAL"
+        },
+        "status": {
+          "state": "PUBLISHED"
+        },
+        "title": "Decks"
+      }
+    },
+    "aspectName": "documentInfo",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.shared.routing.decks-271434bf69b8dfb4"
+  },
+  {
+    "aspect": {
+      "json": {
+        "bundle": {
+          "location": "https://github.com/example-org/context",
+          "okfVersion": "0.2",
+          "rootPath": "."
+        },
+        "conceptId": "shared/routing/decks",
+        "declaredId": "routing:decks",
+        "description": "Where to look for decks.",
+        "raw": "---\nid: routing:decks\ntype: Routing\ntitle: Decks\ndescription: Where to look for decks.\n---\n",
+        "revision": {
+          "blobSha": "3d81470f2a1f88114192976314675bcbc605d8cb",
+          "commit": "cfa442418e159e120603a4116fb96828c0a96fd4",
+          "ref": "main"
+        },
+        "type": "Routing"
+      }
+    },
+    "aspectName": "okfProperties",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.shared.routing.decks-271434bf69b8dfb4"
+  },
+  {
+    "aspect": {
+      "json": {
+        "removed": false
+      }
+    },
+    "aspectName": "status",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.shared.routing.decks-271434bf69b8dfb4"
+  },
+  {
+    "aspect": {
+      "json": {
+        "typeNames": [
+          "Routing"
+        ]
+      }
+    },
+    "aspectName": "subTypes",
+    "changeType": "UPSERT",
+    "entityType": "document",
+    "entityUrn": "urn:li:document:github.example-org.context.shared.routing.decks-271434bf69b8dfb4"
+  },
+  {
+    "aspect": {
+      "json": {
+        "name": "engagement.active_user"
+      }
+    },
+    "aspectName": "glossaryTermKey",
+    "changeType": "UPSERT",
+    "entityType": "glossaryTerm",
+    "entityUrn": "urn:li:glossaryTerm:engagement.active_user"
+  },
+  {
+    "aspect": {
+      "json": {
+        "synonyms": [
+          "MAU"
+        ]
+      }
+    },
+    "aspectName": "aiContext",
+    "changeType": "UPSERT",
+    "entityType": "metric",
+    "entityUrn": "urn:li:metric:(urn:li:dataPlatform:datahub,engagement,mau)"
+  },
+  {
+    "aspect": {
+      "json": {
+        "platform": "urn:li:dataPlatform:datahub"
+      }
+    },
+    "aspectName": "dataPlatformInstance",
+    "changeType": "UPSERT",
+    "entityType": "metric",
+    "entityUrn": "urn:li:metric:(urn:li:dataPlatform:datahub,engagement,mau)"
+  },
+  {
+    "aspect": {
+      "json": {
+        "auditStamp": {
+          "actor": "urn:li:corpuser:__ingestion",
+          "time": 0
+        },
+        "terms": [
+          {
+            "urn": "urn:li:glossaryTerm:engagement.active_user"
+          }
+        ]
+      }
+    },
+    "aspectName": "glossaryTerms",
+    "changeType": "UPSERT",
+    "entityType": "metric",
+    "entityUrn": "urn:li:metric:(urn:li:dataPlatform:datahub,engagement,mau)"
+  },
+  {
+    "aspect": {
+      "json": {
+        "elements": [
+          {
+            "createStamp": {
+              "actor": "urn:li:corpuser:__ingestion",
+              "time": 0
+            },
+            "description": "Defined in git: domains/engagement/guides/mau.md",
+            "url": "https://github.com/example-org/context/blob/main/domains/engagement/guides/mau.md"
+          }
+        ]
+      }
+    },
+    "aspectName": "institutionalMemory",
+    "changeType": "UPSERT",
+    "entityType": "metric",
+    "entityUrn": "urn:li:metric:(urn:li:dataPlatform:datahub,engagement,mau)"
+  },
+  {
+    "aspect": {
+      "json": {
+        "description": "# Monthly active users\n\nDistinct users with at least one qualifying event in the calendar month.\n\n## Rules\n\n- Count `user_id` from `db.s.events` where `is_internal = false`.\n\n## Cautions\n\n- Don't sum weekly actives: users repeat across weeks.",
+        "expression": {
+          "dialects": [
+            {
+              "dialect": "SNOWFLAKE",
+              "expression": "COUNT(DISTINCT events.user_id)"
+            }
+          ]
+        },
+        "name": "Monthly active users",
+        "semanticModel": "urn:li:semanticModel:(urn:li:dataPlatform:datahub,engagement,engagement_pages)"
+      }
+    },
+    "aspectName": "metricInfo",
+    "changeType": "UPSERT",
+    "entityType": "metric",
+    "entityUrn": "urn:li:metric:(urn:li:dataPlatform:datahub,engagement,mau)"
+  },
+  {
+    "aspect": {
+      "json": {
+        "derivedFrom": [],
+        "relatedMetrics": []
+      }
+    },
+    "aspectName": "metricRelationships",
+    "changeType": "UPSERT",
+    "entityType": "metric",
+    "entityUrn": "urn:li:metric:(urn:li:dataPlatform:datahub,engagement,mau)"
+  },
+  {
+    "aspect": {
+      "json": {
+        "datasetUpstreams": [
+          {
+            "destinationUrn": "urn:li:dataset:(urn:li:dataPlatform:snowflake,db.s.events,PROD)"
+          }
+        ]
+      }
+    },
+    "aspectName": "metricUpstreams",
+    "changeType": "UPSERT",
+    "entityType": "metric",
+    "entityUrn": "urn:li:metric:(urn:li:dataPlatform:datahub,engagement,mau)"
+  },
+  {
+    "aspect": {
+      "json": {
+        "lastModified": {
+          "actor": "urn:li:corpuser:unknown",
+          "time": 0
+        },
+        "ownerTypes": {},
+        "owners": [
+          {
+            "owner": "urn:li:corpuser:analyst@example.com",
+            "type": "TECHNICAL_OWNER"
+          }
+        ]
+      }
+    },
+    "aspectName": "ownership",
+    "changeType": "UPSERT",
+    "entityType": "metric",
+    "entityUrn": "urn:li:metric:(urn:li:dataPlatform:datahub,engagement,mau)"
+  },
+  {
+    "aspect": {
+      "json": {
+        "removed": false
+      }
+    },
+    "aspectName": "status",
+    "changeType": "UPSERT",
+    "entityType": "metric",
+    "entityUrn": "urn:li:metric:(urn:li:dataPlatform:datahub,engagement,mau)"
+  },
+  {
+    "aspect": {
+      "json": {
+        "instructions": "Count users with a qualifying event in the week."
+      }
+    },
+    "aspectName": "aiContext",
+    "changeType": "UPSERT",
+    "entityType": "metric",
+    "entityUrn": "urn:li:metric:(urn:li:dataPlatform:datahub,engagement,weekly_active_users)"
+  },
+  {
+    "aspect": {
+      "json": {
+        "platform": "urn:li:dataPlatform:datahub"
+      }
+    },
+    "aspectName": "dataPlatformInstance",
+    "changeType": "UPSERT",
+    "entityType": "metric",
+    "entityUrn": "urn:li:metric:(urn:li:dataPlatform:datahub,engagement,weekly_active_users)"
+  },
+  {
+    "aspect": {
+      "json": {
+        "auditStamp": {
+          "actor": "urn:li:corpuser:__ingestion",
+          "time": 0
+        },
+        "terms": [
+          {
+            "urn": "urn:li:glossaryTerm:engagement.active_user"
+          }
+        ]
+      }
+    },
+    "aspectName": "glossaryTerms",
+    "changeType": "UPSERT",
+    "entityType": "metric",
+    "entityUrn": "urn:li:metric:(urn:li:dataPlatform:datahub,engagement,weekly_active_users)"
+  },
+  {
+    "aspect": {
+      "json": {
+        "elements": [
+          {
+            "createStamp": {
+              "actor": "urn:li:corpuser:__ingestion",
+              "time": 0
+            },
+            "description": "Defined in git: domains/engagement/semantic/engagement.yaml",
+            "url": "https://github.com/example-org/context/blob/main/domains/engagement/semantic/engagement.yaml"
+          }
+        ]
+      }
+    },
+    "aspectName": "institutionalMemory",
+    "changeType": "UPSERT",
+    "entityType": "metric",
+    "entityUrn": "urn:li:metric:(urn:li:dataPlatform:datahub,engagement,weekly_active_users)"
+  },
+  {
+    "aspect": {
+      "json": {
+        "expression": {
+          "dialects": [
+            {
+              "dialect": "ANSI_SQL",
+              "expression": "COUNT(DISTINCT events.user_id)"
+            }
+          ]
+        },
+        "name": "Weekly active users",
+        "semanticModel": "urn:li:semanticModel:(urn:li:dataPlatform:datahub,engagement,engagement)"
+      }
+    },
+    "aspectName": "metricInfo",
+    "changeType": "UPSERT",
+    "entityType": "metric",
+    "entityUrn": "urn:li:metric:(urn:li:dataPlatform:datahub,engagement,weekly_active_users)"
+  },
+  {
+    "aspect": {
+      "json": {
+        "derivedFrom": [],
+        "relatedMetrics": []
+      }
+    },
+    "aspectName": "metricRelationships",
+    "changeType": "UPSERT",
+    "entityType": "metric",
+    "entityUrn": "urn:li:metric:(urn:li:dataPlatform:datahub,engagement,weekly_active_users)"
+  },
+  {
+    "aspect": {
+      "json": {
+        "datasetUpstreams": [
+          {
+            "destinationUrn": "urn:li:dataset:(urn:li:dataPlatform:snowflake,db.s.events,PROD)"
+          }
+        ]
+      }
+    },
+    "aspectName": "metricUpstreams",
+    "changeType": "UPSERT",
+    "entityType": "metric",
+    "entityUrn": "urn:li:metric:(urn:li:dataPlatform:datahub,engagement,weekly_active_users)"
+  },
+  {
+    "aspect": {
+      "json": {
+        "lastModified": {
+          "actor": "urn:li:corpuser:unknown",
+          "time": 0
+        },
+        "ownerTypes": {},
+        "owners": [
+          {
+            "owner": "urn:li:corpuser:growth@example.com",
+            "type": "TECHNICAL_OWNER"
+          }
+        ]
+      }
+    },
+    "aspectName": "ownership",
+    "changeType": "UPSERT",
+    "entityType": "metric",
+    "entityUrn": "urn:li:metric:(urn:li:dataPlatform:datahub,engagement,weekly_active_users)"
+  },
+  {
+    "aspect": {
+      "json": {
+        "removed": false
+      }
+    },
+    "aspectName": "status",
+    "changeType": "UPSERT",
+    "entityType": "metric",
+    "entityUrn": "urn:li:metric:(urn:li:dataPlatform:datahub,engagement,weekly_active_users)"
+  },
+  {
+    "aspect": {
+      "json": {
+        "platform": "urn:li:dataPlatform:datahub"
+      }
+    },
+    "aspectName": "dataPlatformInstance",
+    "changeType": "UPSERT",
+    "entityType": "metric",
+    "entityUrn": "urn:li:metric:(urn:li:dataPlatform:datahub,sales,arr)"
+  },
+  {
+    "aspect": {
+      "json": {
+        "elements": [
+          {
+            "createStamp": {
+              "actor": "urn:li:corpuser:__ingestion",
+              "time": 0
+            },
+            "description": "Defined in git: domains/sales/semantic/pipeline.yaml",
+            "url": "https://github.com/example-org/context/blob/main/domains/sales/semantic/pipeline.yaml"
+          }
+        ]
+      }
+    },
+    "aspectName": "institutionalMemory",
+    "changeType": "UPSERT",
+    "entityType": "metric",
+    "entityUrn": "urn:li:metric:(urn:li:dataPlatform:datahub,sales,arr)"
+  },
+  {
+    "aspect": {
+      "json": {
+        "expression": {
+          "dialects": [
+            {
+              "dialect": "ANSI_SQL",
+              "expression": "SUM(accounts.arr_usd)"
+            }
+          ]
+        },
+        "name": "Annual recurring revenue",
+        "semanticModel": "urn:li:semanticModel:(urn:li:dataPlatform:datahub,sales,pipeline)"
+      }
+    },
+    "aspectName": "metricInfo",
+    "changeType": "UPSERT",
+    "entityType": "metric",
+    "entityUrn": "urn:li:metric:(urn:li:dataPlatform:datahub,sales,arr)"
+  },
+  {
+    "aspect": {
+      "json": {
+        "derivedFrom": [],
+        "relatedMetrics": []
+      }
+    },
+    "aspectName": "metricRelationships",
+    "changeType": "UPSERT",
+    "entityType": "metric",
+    "entityUrn": "urn:li:metric:(urn:li:dataPlatform:datahub,sales,arr)"
+  },
+  {
+    "aspect": {
+      "json": {
+        "datasetUpstreams": [
+          {
+            "destinationUrn": "urn:li:dataset:(urn:li:dataPlatform:snowflake,db.s.accounts,PROD)"
+          }
+        ]
+      }
+    },
+    "aspectName": "metricUpstreams",
+    "changeType": "UPSERT",
+    "entityType": "metric",
+    "entityUrn": "urn:li:metric:(urn:li:dataPlatform:datahub,sales,arr)"
+  },
+  {
+    "aspect": {
+      "json": {
+        "lastModified": {
+          "actor": "urn:li:corpuser:unknown",
+          "time": 0
+        },
+        "ownerTypes": {},
+        "owners": [
+          {
+            "owner": "urn:li:corpuser:finance@example.com",
+            "type": "TECHNICAL_OWNER"
+          }
+        ]
+      }
+    },
+    "aspectName": "ownership",
+    "changeType": "UPSERT",
+    "entityType": "metric",
+    "entityUrn": "urn:li:metric:(urn:li:dataPlatform:datahub,sales,arr)"
+  },
+  {
+    "aspect": {
+      "json": {
+        "removed": false
+      }
+    },
+    "aspectName": "status",
+    "changeType": "UPSERT",
+    "entityType": "metric",
+    "entityUrn": "urn:li:metric:(urn:li:dataPlatform:datahub,sales,arr)"
+  },
+  {
+    "aspect": {
+      "json": {
+        "platform": "urn:li:dataPlatform:datahub"
+      }
+    },
+    "aspectName": "dataPlatformInstance",
+    "changeType": "UPSERT",
+    "entityType": "semanticModel",
+    "entityUrn": "urn:li:semanticModel:(urn:li:dataPlatform:datahub,engagement,engagement)"
+  },
+  {
+    "aspect": {
+      "json": {
+        "elements": [
+          {
+            "createStamp": {
+              "actor": "urn:li:corpuser:__ingestion",
+              "time": 0
+            },
+            "description": "Defined in git: domains/engagement/semantic/engagement.yaml",
+            "url": "https://github.com/example-org/context/blob/main/domains/engagement/semantic/engagement.yaml"
+          }
+        ]
+      }
+    },
+    "aspectName": "institutionalMemory",
+    "changeType": "UPSERT",
+    "entityType": "semanticModel",
+    "entityUrn": "urn:li:semanticModel:(urn:li:dataPlatform:datahub,engagement,engagement)"
+  },
+  {
+    "aspect": {
+      "json": {
+        "datasets": [],
+        "description": "Semantic model in example-org/context/domains/engagement/semantic/engagement.yaml",
+        "name": "engagement",
+        "nativeDefinition": "# An Apache Ossie 0.2.0.dev0 semantic model. ctx check validates it; ctx deploy publishes it\n# as a DataHub Semantic Model and each metric as a DataHub Metric.\nversion: \"0.2.0.dev0\"\nname: engagement\ndatasets:\n  # One per table the metrics read: source is the table's database.schema.table, linked to its DataHub\n  # dataset through sync.table_dataset_urn in ctx.yaml.\n  - name: events\n    source: db.s.events\n    custom_extensions:\n      - vendor_name: DATAHUB\n        data: |\n          platform: snowflake\nmetrics:\n  - name: weekly_active_users\n    # The measure: an aggregate over the model's datasets, fields named <dataset>.<field>, such as\n    # COUNT(DISTINCT accounts.account_id). A worked query belongs in ai_context.examples.\n    expression:\n      sql: COUNT(DISTINCT events.user_id)\n    ai_context: Count users with a qualifying event in the week.\n    custom_extensions:\n      # What DataHub needs and Ossie does not model: display_name, owners, glossary_terms, upstream_datasets.\n      - vendor_name: DATAHUB\n        data: |\n          display_name: Weekly active users\n          owners: [growth@example.com]\n          glossary_terms: [engagement.active_user]\n          verified: {by: \"human:growth@example.com\", at: \"2026-10-01T00:00:00Z\"}\n"
+      }
+    },
+    "aspectName": "semanticModelInfo",
+    "changeType": "UPSERT",
+    "entityType": "semanticModel",
+    "entityUrn": "urn:li:semanticModel:(urn:li:dataPlatform:datahub,engagement,engagement)"
+  },
+  {
+    "aspect": {
+      "json": {
+        "removed": false
+      }
+    },
+    "aspectName": "status",
+    "changeType": "UPSERT",
+    "entityType": "semanticModel",
+    "entityUrn": "urn:li:semanticModel:(urn:li:dataPlatform:datahub,engagement,engagement)"
+  },
+  {
+    "aspect": {
+      "json": {
+        "platform": "urn:li:dataPlatform:datahub"
+      }
+    },
+    "aspectName": "dataPlatformInstance",
+    "changeType": "UPSERT",
+    "entityType": "semanticModel",
+    "entityUrn": "urn:li:semanticModel:(urn:li:dataPlatform:datahub,engagement,engagement_pages)"
+  },
+  {
+    "aspect": {
+      "json": {
+        "datasets": [],
+        "description": "Metrics defined on pages in example-org/context, domain Engagement.",
+        "name": "Engagement (defined on pages)"
+      }
+    },
+    "aspectName": "semanticModelInfo",
+    "changeType": "UPSERT",
+    "entityType": "semanticModel",
+    "entityUrn": "urn:li:semanticModel:(urn:li:dataPlatform:datahub,engagement,engagement_pages)"
+  },
+  {
+    "aspect": {
+      "json": {
+        "removed": false
+      }
+    },
+    "aspectName": "status",
+    "changeType": "UPSERT",
+    "entityType": "semanticModel",
+    "entityUrn": "urn:li:semanticModel:(urn:li:dataPlatform:datahub,engagement,engagement_pages)"
+  },
+  {
+    "aspect": {
+      "json": {
+        "platform": "urn:li:dataPlatform:datahub"
+      }
+    },
+    "aspectName": "dataPlatformInstance",
+    "changeType": "UPSERT",
+    "entityType": "semanticModel",
+    "entityUrn": "urn:li:semanticModel:(urn:li:dataPlatform:datahub,sales,pipeline)"
+  },
+  {
+    "aspect": {
+      "json": {
+        "elements": [
+          {
+            "createStamp": {
+              "actor": "urn:li:corpuser:__ingestion",
+              "time": 0
+            },
+            "description": "Defined in git: domains/sales/semantic/pipeline.yaml",
+            "url": "https://github.com/example-org/context/blob/main/domains/sales/semantic/pipeline.yaml"
+          }
+        ]
+      }
+    },
+    "aspectName": "institutionalMemory",
+    "changeType": "UPSERT",
+    "entityType": "semanticModel",
+    "entityUrn": "urn:li:semanticModel:(urn:li:dataPlatform:datahub,sales,pipeline)"
+  },
+  {
+    "aspect": {
+      "json": {
+        "datasets": [],
+        "description": "Semantic model in example-org/context/domains/sales/semantic/pipeline.yaml",
+        "name": "pipeline",
+        "nativeDefinition": "# An Apache Ossie 0.2.0.dev0 semantic model. ctx check validates it; ctx deploy publishes it\n# as a DataHub Semantic Model and each metric as a DataHub Metric.\nversion: \"0.2.0.dev0\"\nname: pipeline\ndatasets:\n  # One per table the metrics read: source is the table's database.schema.table, linked to its DataHub\n  # dataset through sync.table_dataset_urn in ctx.yaml.\n  - name: accounts\n    source: db.s.accounts\nmetrics:\n  - name: arr\n    # The measure: an aggregate over the model's datasets, fields named <dataset>.<field>, such as\n    # COUNT(DISTINCT accounts.account_id). A worked query belongs in ai_context.examples.\n    expression:\n      sql: SUM(accounts.arr_usd)\n    custom_extensions:\n      # What DataHub needs and Ossie does not model: display_name, owners, glossary_terms, upstream_datasets.\n      - vendor_name: DATAHUB\n        data: |\n          display_name: Annual recurring revenue\n          owners: [finance@example.com]\n"
+      }
+    },
+    "aspectName": "semanticModelInfo",
+    "changeType": "UPSERT",
+    "entityType": "semanticModel",
+    "entityUrn": "urn:li:semanticModel:(urn:li:dataPlatform:datahub,sales,pipeline)"
+  },
+  {
+    "aspect": {
+      "json": {
+        "removed": false
+      }
+    },
+    "aspectName": "status",
+    "changeType": "UPSERT",
+    "entityType": "semanticModel",
+    "entityUrn": "urn:li:semanticModel:(urn:li:dataPlatform:datahub,sales,pipeline)"
+  }
+]

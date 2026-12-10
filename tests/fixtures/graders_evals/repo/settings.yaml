@@ -1,0 +1,3 @@
+# The eval runner's own settings: not an eval.
+model: default
+concurrency: 4

@@ -1,0 +1,135 @@
+name: ctx deploy
+
+# On every merge to main: what ctx.yaml `deploy` says (SPEC.md 7.5). Under `deploy: dry_run` (what ctx init writes)
+# the merge is a dry run: nothing is published, and the job summary lists what would be. When it looks right, set
+# `deploy: merge`, and each merge publishes the pages to DataHub (`ctx deploy`). Run it by hand with `publish`
+# checked to publish once, whatever the setting says; unchecked, a hand run is a dry run. Before the secrets are set,
+# a dry run lists the pages from the repo alone and passes.
+# `ctx deploy` runs DataHub's GitHub documents source over this checkout, so documents get the connector's URNs;
+# frontmatter becomes fm.* properties, and pages removed from the repo are removed from DataHub. Needs the secrets
+# DATAHUB_GMS_URL and DATAHUB_GMS_TOKEN (a service account that can create and edit documents). Don't also run a
+# GitHub documents source for this repo on the server: one writer per repo.
+# To install datahub-context from a private index, set the repository variable CTX_INDEX_URL (a PEP 503 simple
+# index). The tenant's own index takes DATAHUB_GMS_TOKEN; any other index takes the secrets CTX_INDEX_USERNAME and
+# CTX_INDEX_PASSWORD. Unset, it installs from PyPI.
+# Plugins in the repository variable CTX_PLUGINS (space-separated) are installed next to ctx, so their deploy
+# hooks run after the pages are published: on DataHub Cloud, `write_back` in ctx.yaml needs the Cloud plugin.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: "Publish to DataHub (not just a dry run)"
+        required: false
+        default: false
+        type: boolean
+      max_retire:
+        description: "Most superseded copies this run may unpublish (the default is 25). Raise it for a first deploy or a cutover; run `ctx deploy --dry-run` first. The run publishes only with `publish` checked."
+        required: false
+        default: "25"
+        type: string
+      keep:
+        description: "Pages changed in DataHub to keep this run instead of replacing them with the repo's version: space-separated paths, or `all`."
+        required: false
+        default: ""
+        type: string
+
+permissions:
+  contents: read
+  # With write_back: ctx deploy keeps the DataHub edits an open write-back pull request proposes.
+  pull-requests: read
+
+concurrency:
+  group: ctx-deploy
+  cancel-in-progress: false
+
+jobs:
+  ctx-deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      # Tells ctx's telemetry this is the repo's own ctx workflow (ctx explain telemetry).
+      CTX_WORKFLOW: deploy
+      DATAHUB_GMS_URL: ${{ secrets.DATAHUB_GMS_URL }}
+      DATAHUB_GMS_TOKEN: ${{ secrets.DATAHUB_GMS_TOKEN }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - uses: astral-sh/setup-uv@v7
+
+      - name: Install ctx
+        env:
+          CTX_INDEX_URL: ${{ vars.CTX_INDEX_URL }}
+          CTX_PLUGINS: ${{ vars.CTX_PLUGINS }}
+          CTX_INDEX_USERNAME: ${{ secrets.CTX_INDEX_USERNAME }}
+          CTX_INDEX_PASSWORD: ${{ secrets.CTX_INDEX_PASSWORD }}
+        run: |
+          # The tenant's own index (same host as DATAHUB_GMS_URL) takes the tenant's DataHub token, so a DataHub
+          # Cloud repo needs no other secret; the token never goes to any other host. CTX_INDEX_PASSWORD wins if set.
+          host() { printf '%s' "$1" | sed -E 's#^[a-zA-Z]+://##; s#[/:?].*##' | tr 'A-Z' 'a-z'; }
+          if [ -z "$CTX_INDEX_PASSWORD" ] && [ -n "$DATAHUB_GMS_TOKEN" ] && [ -n "$CTX_INDEX_URL" ] \
+             && [ "$(host "$CTX_INDEX_URL")" = "$(host "$DATAHUB_GMS_URL")" ]; then
+            export UV_INDEX_CTX_USERNAME=__token__ UV_INDEX_CTX_PASSWORD="$DATAHUB_GMS_TOKEN"
+          else
+            export UV_INDEX_CTX_USERNAME="$CTX_INDEX_USERNAME" UV_INDEX_CTX_PASSWORD="$CTX_INDEX_PASSWORD"
+          fi
+          with=()
+          for p in $CTX_PLUGINS; do with+=(--with "$p"); done
+          if [ -n "$CTX_INDEX_URL" ]; then
+            uv tool install --python 3.12 --index "ctx=$CTX_INDEX_URL" "${with[@]}" "datahub-context[deploy]{{CTX_SPEC}}"
+          else
+            uv tool install --python 3.12 "${with[@]}" "datahub-context[deploy]{{CTX_SPEC}}"
+          fi
+          ctx plugins
+
+      - name: ctx check
+        run: ctx check --repo .
+
+      - name: ctx deploy
+        env:
+          MAX_RETIRE: ${{ inputs.max_retire }}
+          KEEP: ${{ inputs.keep }}
+          PUBLISH: ${{ inputs.publish }}
+          EVENT: ${{ github.event_name }}
+          REPO_TOKEN: ${{ github.token }}
+        run: |
+          # With write_back, an edit an open write-back pull request proposes waits for its review.
+          # The token goes to these calls, not to ctx or its plugins. They save the open pull requests from
+          # write-back branches and each one's files; ctx keeps the ones a GitHub App opened in this repo.
+          wb="$RUNNER_TEMP/write-back"
+          if err=$( {
+                mkdir -p "$wb" &&
+                GH_TOKEN="$REPO_TOKEN" gh api --paginate \
+                  "repos/$GITHUB_REPOSITORY/pulls?state=open&sort=created&direction=asc&per_page=100" \
+                  --jq '.[] | select(.head.ref == "datahub-sync-back" or (.head.ref | startswith("datahub/proposal/")))' \
+                  > "$wb/pulls.jsonl" || exit 1
+                for n in $(jq -r .number "$wb/pulls.jsonl"); do
+                  GH_TOKEN="$REPO_TOKEN" gh api --paginate "repos/$GITHUB_REPOSITORY/pulls/$n/files?per_page=100" \
+                    --jq '.[] | {filename, previous_filename}' > "$wb/$n.files.jsonl" || exit 1
+                done
+              } 2>&1 ); then
+            export CTX_WRITE_BACK_DIR="$wb"
+          else
+            export CTX_WRITE_BACK_PR_ERROR="$err"
+          fi
+          unset REPO_TOKEN
+          # Git wins: pages changed in DataHub get the repo's version back, listed in the log (DataHub keeps the
+          # replaced version in each page's history). The `keep` input keeps those changes for one run.
+          args=()
+          # A merge: ctx reads `deploy` in ctx.yaml (--on-merge): dry_run previews, merge publishes.
+          # A hand run: `publish` checked publishes, unchecked is a dry run, whatever the setting says.
+          if [ "$EVENT" != "workflow_dispatch" ]; then
+            args+=(--on-merge)
+          elif [ "$PUBLISH" != "true" ]; then
+            args+=(--dry-run)
+          fi
+          if [ "$KEEP" = "all" ]; then
+            args+=(--keep-edits)
+          else
+            for path in $KEEP; do args+=(--keep "$path"); done
+          fi
+          ctx deploy --repo . --ref "${{ github.sha }}" --max-retire "${MAX_RETIRE:-25}" "${args[@]}"

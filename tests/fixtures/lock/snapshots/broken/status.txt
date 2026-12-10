@@ -1,0 +1,83 @@
+exit 0
+Example context  profile 0.8 (okf 0.2, ossie 0.2.0.dev0, rdf 1.1, odcs 3.0.2)
+  pages    1 decision, 4 guide, 1 policy, 1 routing, 2 runbook, 2 table
+  metrics  4 (2 semantic models)
+  evals    2 (2 candidate)
+  check    19 errors, 3 warnings
+  branch   no changes
+  deploy   dry_run: merges dry-run; set deploy: merge to publish
+  tooling  current
+todo: deploy is dry_run: merges dry-run; set deploy: merge to publish (once a dry run's summary looks right) (ctx.yaml)
+next: ctx check --fix
+next: ctx upgrade
+
+=== --json (exit 0)
+{
+  "branch": {
+    "affected_evals": [],
+    "base": "24122657f2067f28eb5da50342ded45219ecf68c",
+    "changed": [],
+    "mixed": false,
+    "untested": []
+  },
+  "check": {
+    "errors": 19,
+    "warnings": 3
+  },
+  "command": "status",
+  "copies": null,
+  "deploy_mode": "dry_run",
+  "evals": {
+    "candidate": 2
+  },
+  "metrics": 4,
+  "next": [
+    "ctx check --fix",
+    "ctx upgrade"
+  ],
+  "ok": false,
+  "pages": {
+    "decision": 1,
+    "guide": 4,
+    "policy": 1,
+    "routing": 1,
+    "runbook": 2,
+    "table": 2
+  },
+  "profile": {
+    "name": "context-as-code",
+    "odcs": "3.0.2",
+    "okf": "0.2",
+    "ossie": "0.2.0.dev0",
+    "rdf": "1.1",
+    "version": "0.8"
+  },
+  "project": "Example context",
+  "root": ".",
+  "rules": {
+    "active": 49,
+    "error": null,
+    "presets": [
+      "recommended-2026.11"
+    ],
+    "source": "ctx.yaml",
+    "summary": "49 of 66 ctx rules run (ctx.yaml rules: recommended-2026.11)"
+  },
+  "schema": "ctx/v1",
+  "semantic_models": 2,
+  "test": {
+    "affected": 0,
+    "runs": 0
+  },
+  "todo": [
+    {
+      "detail": "deploy is dry_run: merges dry-run; set deploy: merge to publish (once a dry run's summary looks right)",
+      "kind": "review",
+      "path": "ctx.yaml"
+    }
+  ],
+  "tooling": {
+    "current": true,
+    "stale": []
+  }
+}

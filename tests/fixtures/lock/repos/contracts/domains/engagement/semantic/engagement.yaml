@@ -1,0 +1,28 @@
+# An Apache Ossie 0.2.0.dev0 semantic model. ctx check validates it; ctx deploy publishes it
+# as a DataHub Semantic Model and each metric as a DataHub Metric.
+version: "0.2.0.dev0"
+name: engagement
+datasets:
+  # One per table the metrics read: source is the table's database.schema.table, linked to its DataHub
+  # dataset through sync.table_dataset_urn in ctx.yaml.
+  - name: events
+    source: db.s.events
+    custom_extensions:
+      - vendor_name: DATAHUB
+        data: |
+          platform: snowflake
+metrics:
+  - name: weekly_active_users
+    # The measure: an aggregate over the model's datasets, fields named <dataset>.<field>, such as
+    # COUNT(DISTINCT accounts.account_id). A worked query belongs in ai_context.examples.
+    expression:
+      sql: COUNT(DISTINCT events.user_id)
+    ai_context: Count users with a qualifying event in the week.
+    custom_extensions:
+      # What DataHub needs and Ossie does not model: display_name, owners, glossary_terms, upstream_datasets.
+      - vendor_name: DATAHUB
+        data: |
+          display_name: Weekly active users
+          owners: [growth@example.com]
+          glossary_terms: [engagement.active_user]
+          verified: {by: "human:growth@example.com", at: "2026-10-01T00:00:00Z"}
